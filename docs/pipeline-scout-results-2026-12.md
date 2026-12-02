@@ -83,3 +83,65 @@ Added after the scout: www.arcgis.com, commercehub.maps.arcgis.com, services.arc
 deptofcommerce.box.com, files.nc.gov. A 20-host request (ArcGIS services1–8, Box CDN, cedky.com,
 Texas city sites, web.archive.org, development.ohio.gov, governor.wv.gov) was rejected by the
 environments service without a reason; small requests go through.
+
+## ArcGIS sweep (2026-12-02, after ArcGIS was allowed)
+
+Two agents searched ArcGIS Online (open search plus the scouts' links):
+`data/pipeline/arcgis/{discovery,leads}.yaml`. Twelve public layers plus Washington were harvested
+by `scripts/ingest_arcgis_nominations.py` → `data/pipeline/nomination_records.{parquet,csv}`
+(11,131 rows). Only allowlisted fields are read. Contact names, emails and phones never reach
+disk, and Alabama's "Name - Org" submitter field is cut down to the organization. A
+regex check found no email or phone strings in the output.
+
+| Source | Rows | What it adds |
+|---|---|---|
+| WI WEDC community applications | 141 | Narrative (median ~3,300 chars), summary, applicant's own priority, 5 readiness yes/no, supporting docs |
+| WA Commerce dashboard | 123 | Application narrative |
+| FL public-input submissions | 1,233 | Submitting organization and type (incl. developers), area description |
+| AL ADECA submissions | 219 | Submitting org, rank, support letters |
+| SC Commerce tracts | 1,323 | Submitted (294), who submitted + their rank, Commerce and Governor recommendation |
+| AR AEDC nominations | 823 | Nominated, up to 4 nominators with priorities |
+| IL omnibus (state, inferred) | 3,265 | Selected, reason (Pipeline, Housing, Economic Anchors, Stackability, Recommendations, Flexible, Below Thresholds), notes |
+| IL recommendation survey | 3,265 | Recommended by Illinois EDC / Cook County / Chicago, with priority |
+| GA designated tracts | 238 | One-category justification |
+| Louisville, Pittsburgh, Dallas, Advantage Valley WV | 501 | Local recommendation, reasoning, tiers |
+
+### First result: the application is the filter
+
+In the six states where we have every application (or every submission), nearly every
+designated tract had been put forward by someone, and tracts nobody put forward almost never
+got in:
+
+| State | Eligible | Designated | Put forward | Designated among those put forward | Designated tracts that were put forward | Designation rate, not put forward |
+|---|---|---|---|---|---|---|
+| WI | 308 | 77 | 131 | 56% | 96% | 1.7% |
+| FL | 1,367 | 342 | 715 | 43% | 89% | 5.7% |
+| AL | 563 | 141 | 219 | 57% | 88% | 4.9% |
+| SC | 449 | 113 | 262 | 42% | 98% | 1.1% |
+| AR | 310 | 78 | 154 | 47% | 94% | 3.2% |
+| WA | 396 | 99 | 123* | 80% | 100% | 0.0% |
+
+\*WA: tracts with a narrative on the dashboard (about 123 of 152 applications).
+
+The census-variable model (pseudo-R² 0.09) was trying to predict a choice that was mostly made
+upstream, by who applied. The next question is what separated the applications that were
+chosen from the ones that were not, and here the narratives and readiness fields come in.
+
+### Not harvested, needs a decision
+- **NJ Community Survey responses** (`service_84ef7de40dff495c9c9e01c0cc86d7f1`, layer 1: 229
+  tract recommendations with written answers, 170 tracts, 112 designated / 58 not). Publicly
+  queryable, but layer 0 of the same service holds respondents' names and emails, which suggests
+  the exposure is accidental. Not downloaded.
+- NJ OZ projects (102 OZ 1.0 points), GA and OK OZ 1.0 project listings: useful for the
+  transition-affected priority, not this question.
+- DC "OZ Project Submissions" (Survey123): submit-only, not readable. Still a records-request target.
+
+### Records requests, revised
+SC, AL, WI, FL, AR and IL no longer need one for the basic who-applied question. Remaining
+targets: Maryland (168 nominations with Planned Project Tables), Oregon (106 applications),
+North Carolina (340), Indiana, Missouri, California, Arizona, DC, and the scoring sheets
+anywhere the layers show only outcomes.
+
+### Security note for WA Commerce
+The draft layer `2025_Opp_Zone_WA` (services6.arcgis.com/tboeqGwETr5ppr5Q) allows anonymous
+add, edit and delete. Not touched. Worth telling WA Commerce.

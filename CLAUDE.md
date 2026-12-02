@@ -19,6 +19,11 @@ data:** `scripts/ingest_wa_oz_narratives.py` → `data/pipeline/wa_oz2_narrative
 24 applied-not-chosen tract narratives from WA Commerce's ArcGIS layer). 7 states partial, 33 hold
 applications reachable by records request (drafts only; Jason sends). The oz2 environment now allows
 ~55 state agency hosts plus ArcGIS and Box; a dozen agency sites still 403 on bot protection.
+**ArcGIS harvest:** `scripts/ingest_arcgis_nominations.py` → `data/pipeline/nomination_records.parquet`
+(12 public state/local layers + WA; allowlisted fields only, no contact details). In WI, FL, AL, SC, AR
+and WA, 88–100% of designated tracts had been put forward by someone; tracts nobody put forward were
+designated 0–6% of the time. The census model was predicting a choice mostly made by who applied.
+NJ survey responses are public but sit beside respondent PII: not harvested pending Jason's call.
 
 ## Native lands lens on the designations (2026-11-21)
 
