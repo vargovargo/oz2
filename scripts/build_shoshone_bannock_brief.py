@@ -287,7 +287,7 @@ story.append(Paragraph(
     "Sources: IRS Rev. Proc. 2026-14 · FFIEC Census Flat File 2025 (two-track CRA) · "
     "EIG DCI 2023 · Census TIGER/ACS 2023 (AIAN population) · P.L. 119-21 (QROF provisions) · "
     "CDFI Fund NMTC 2024 · Shoshone-Bannock Tribes (shoshonebannocktribes.com) · "
-    "Generated oz2.vargo.city — June 2026",
+    "Generated oz2.vargo.city — June 2026 · A personal project by Jason Vargo, independent of his employer",
     FOOT))
 
 # ── BUILD ──────────────────────────────────────────────────────────

@@ -532,6 +532,11 @@ Source: IRC §§ 1400Z-1, 1400Z-2 as amended by P.L. 119-21.
 
 ## Audience and stance
 
+- **This is Jason's personal project, independent of his work** (2026-12-02). The site says so in
+  the footer of every page (`Layout.astro`), on `/about`, the home hero and README. Keep it that
+  way: never imply an employer or organizational affiliation, sponsorship or review, and add the
+  same line to any new PDF, export or study-pack material that leaves the site.
+
 - **Primary audience (MVP)**: local officials, EDD staff, community
   development directors in rural-eligible jurisdictions.
 - **Phase 2 audiences**: impact investors, community organizations /
