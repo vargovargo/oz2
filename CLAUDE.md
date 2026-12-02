@@ -10,6 +10,16 @@ You are working on a state-by-state Opportunity Zone 2.0 resource for local
 planners and nonprofits. The full spec is in SPEC.md; the bibliography is
 in references.md. Read both before substantive edits.
 
+## Project-pipeline layer (2026-12-02)
+
+Goal: find the projects behind governors' picks (census data explains little; pseudo-R² 0.09).
+Plan: `docs/project-pipeline-plan-2026-12.md`. 51-state disclosure scout: `data/pipeline/scout/*.yaml`,
+synthesis in `docs/pipeline-scout-results-2026-12.md`. **Only Washington published project-level
+data:** `scripts/ingest_wa_oz_narratives.py` → `data/pipeline/wa_oz2_narratives.csv` (99 nominated +
+24 applied-not-chosen tract narratives from WA Commerce's ArcGIS layer). 7 states partial, 33 hold
+applications reachable by records request (drafts only; Jason sends). The oz2 environment now allows
+~55 state agency hosts plus ArcGIS and Box; a dozen agency sites still 403 on bot protection.
+
 ## Native lands lens on the designations (2026-11-21)
 
 Pipeline (after step 4 below): `ingest_native_lands.py` → `data/native_lands.parquet` (area shares from

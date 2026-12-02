@@ -6,16 +6,18 @@ Step 1 of `docs/project-pipeline-plan-2026-12.md`. Four agents covered all 51 ju
 
 ## Headline
 
-**No state published project-level information for its nominated tracts.** Washington included:
-its "Summary OZ Dashboard" lists nominations, but whether it has project fields is unconfirmed
-(ArcGIS was blocked). The project layer exists. It sits in application files that states
+**Only Washington published project-level information**, and the scouts missed it because ArcGIS
+was blocked. Its dashboard layer carries the application narrative for every tract: all 99
+nominated tracts (median ~1,340 characters, naming specific projects) plus 24 tracts that applied
+and were not chosen. Pulled 2026-12-02 by `scripts/ingest_wa_oz_narratives.py` →
+`data/pipeline/wa_oz2_narratives.csv`. Every other state is below. The project layer exists. It sits in application files that states
 collected and kept, and in a few places in governors' releases and local documents.
 
 | Tier | n | States |
 |---|---|---|
-| published | 0 | |
+| published | 1 | WA (found after the scout, once ArcGIS was allowed) |
 | partial | 7 | DC, ID, MD, MA, OR, SD (low confidence, may be the 2018 round), WV |
-| requestable | 34 | AL, AZ, AR, CA, CO, DE, FL, GA, IL, IN, IA, KS, KY, LA, ME, MI, MS, MO, MT, NE, NH, NJ, NM, NY, NC, OH, OK, PA, SC, TX, UT, VA, WA, WI |
+| requestable | 33 | AL, AZ, AR, CA, CO, DE, FL, GA, IL, IN, IA, KS, KY, LA, ME, MI, MS, MO, MT, NE, NH, NJ, NM, NY, NC, OH, OK, PA, SC, TX, UT, VA, WA, WI |
 | unknown | 8 | CT, HI, MN, NV, ND, RI, TN, VT |
 | none | 2 | AK, WY (no real choice: the 25-tract floor covered most or all eligible tracts) |
 
@@ -35,13 +37,13 @@ existing QOF deals.
 - **DC.** The DMPED July 15 webinar deck names the corridors and sites behind each preliminary tract.
 - **Maryland.** The 114-tract roster carries a site label per tract (Tradepoint, Landover Mall, FDA Campus).
 - **Kansas.** The scoring matrix, plus the local nominating contact for each of the 53 designated tracts.
-- **Washington.** The dashboard (ArcGIS item `8646d648e13347d48bd0792026cb9582`) once ArcGIS is reachable.
+- **Washington.** Done: 123 narratives (99 nominated, 24 applied but not chosen). Next: structure them into project records.
 - **Texas, by city.** Dallas, San Antonio and Austin council memos and a Dallas ArcGIS layer.
 
 **Records requests (drafts only; Jason decides and sends):** ranked by how precisely the
 records can be named and whether a not-chosen comparison set comes with them.
 1. Maryland: 168 nominations with Planned Project Tables (54 not designated). PIA route known.
-2. Washington: 152 applications + scoring sheets. GovQA portal, RCW 42.56.
+2. Washington: only the ~29 applications with no narrative on the dashboard, plus the scoring sheets. GovQA portal, RCW 42.56.
 3. South Carolina: Commerce's July 1 "executive summary and ranking of nominated tracts" and
    its list of high-potential tracts not recommended. FOIA procedures published.
 4. Oregon: the 106 applications' Investment Readiness sections and the scores.
@@ -74,3 +76,10 @@ www.floridajobs.org, opportunityiowa.gov. These need a real browser (a local ses
 - Iowa ran a July 2026 application process; `contact_only` is wrong as history.
 - Virginia's November 2026 announcement came from Governor Spanberger; the entry names Youngkin.
 - Minnesota's "counties, first-class cities and tribes rank tracts" language may be from 2018.
+
+## Allowlist note
+
+Added after the scout: www.arcgis.com, commercehub.maps.arcgis.com, services.arcgis.com,
+deptofcommerce.box.com, files.nc.gov. A 20-host request (ArcGIS services1–8, Box CDN, cedky.com,
+Texas city sites, web.archive.org, development.ohio.gov, governor.wv.gov) was rejected by the
+environments service without a reason; small requests go through.
