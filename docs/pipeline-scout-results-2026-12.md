@@ -1,0 +1,76 @@
+# Disclosure scout results (2026-12-02)
+
+Step 1 of `docs/project-pipeline-plan-2026-12.md`. Four agents covered all 51 jurisdictions
+(WebSearch plus direct reads where the network allowed). Per-state detail, URLs and quotes:
+`data/pipeline/scout/{west,midwest,south,northeast}.yaml`.
+
+## Headline
+
+**No state published project-level information for its nominated tracts.** Washington included:
+its "Summary OZ Dashboard" lists nominations, but whether it has project fields is unconfirmed
+(ArcGIS was blocked). The project layer exists. It sits in application files that states
+collected and kept, and in a few places in governors' releases and local documents.
+
+| Tier | n | States |
+|---|---|---|
+| published | 0 | |
+| partial | 7 | DC, ID, MD, MA, OR, SD (low confidence, may be the 2018 round), WV |
+| requestable | 34 | AL, AZ, AR, CA, CO, DE, FL, GA, IL, IN, IA, KS, KY, LA, ME, MI, MS, MO, MT, NE, NH, NJ, NM, NY, NC, OH, OK, PA, SC, TX, UT, VA, WA, WI |
+| unknown | 8 | CT, HI, MN, NV, ND, RI, TN, VT |
+| none | 2 | AK, WY (no real choice: the 25-tract floor covered most or all eligible tracts) |
+
+At least 19 states' applications explicitly asked for projects, pipeline or readiness. Several
+weighted them heavily: Maryland said its Planned Project Table would "carry the greatest weight".
+Washington's rubric reportedly gives up to 104 of 185 points to market and investment readiness
+(snippet, unverified). Kansas gave 15 points for a "proposed and scoped project" and 20 for
+existing QOF deals.
+
+## Best leads
+
+**Harvest now (public material):**
+- **Oregon.** Every application received (106 tracts, GEOID, nominating organization) and the
+  58 picks. A ready applied-vs-chosen comparison. Project text is in the applications.
+- **West Virginia.** The Governor's 2026-11-05 certification release names about 10 projects and sites
+  by county. They need geocoding to tracts.
+- **DC.** The DMPED July 15 webinar deck names the corridors and sites behind each preliminary tract.
+- **Maryland.** The 114-tract roster carries a site label per tract (Tradepoint, Landover Mall, FDA Campus).
+- **Kansas.** The scoring matrix, plus the local nominating contact for each of the 53 designated tracts.
+- **Washington.** The dashboard (ArcGIS item `8646d648e13347d48bd0792026cb9582`) once ArcGIS is reachable.
+- **Texas, by city.** Dallas, San Antonio and Austin council memos and a Dallas ArcGIS layer.
+
+**Records requests (drafts only; Jason decides and sends):** ranked by how precisely the
+records can be named and whether a not-chosen comparison set comes with them.
+1. Maryland: 168 nominations with Planned Project Tables (54 not designated). PIA route known.
+2. Washington: 152 applications + scoring sheets. GovQA portal, RCW 42.56.
+3. South Carolina: Commerce's July 1 "executive summary and ranking of nominated tracts" and
+   its list of high-potential tracts not recommended. FOIA procedures published.
+4. Oregon: the 106 applications' Investment Readiness sections and the scores.
+5. North Carolina: 340 nominations on a standard Excel form.
+6. Indiana (350 recommendations / 234 tracts / 126 designated), Illinois (500+), Missouri
+   (Submittable "pipeline indicators"), Arizona (per-tract justification and rank),
+   California (1,232 local forms), Georgia (portal export + quantitative model), Kentucky.
+
+Statute names for several states come from general knowledge, not a fetched page. Confirm before
+drafting.
+
+## Network
+
+Worked: www.commerce.wa.gov, www.oregon.gov, business.utah.gov, commerce.mt.gov,
+wyomingbusiness.org, invest.hawaii.gov, dmped.dc.gov, dhcd.maryland.gov, www.kansascommerce.gov,
+others. Blocked by the proxy and requested in a second batch: ArcGIS (most state maps and
+dashboards), Box (WA application and rubric), files.nc.gov, cedky.com, Texas city sites,
+web.archive.org, the Ohio redirect host.
+
+**Blocked by the site's own bot protection (a proxy change cannot fix these):** www.azcommerce.com,
+commerce.idaho.gov, oedit.colorado.gov, www.commerce.alaska.gov, www.mass.gov,
+business.delaware.gov, commerceri.com, accd.vermont.gov, www.maine.gov, www.tn.gov,
+www.floridajobs.org, opportunityiowa.gov. These need a real browser (a local session).
+
+## Metadata corrections found (not yet applied to `state_metadata.yaml`)
+
+- Connecticut's page URL now 404s; live page is
+  `portal.ct.gov/decd/content/community-development/04_incentives_liabilityrelief/location-based-incentives/opportunity-zones`.
+- Kansas criteria weights are public (scoring matrix PDF); the note saying otherwise is stale.
+- Iowa ran a July 2026 application process; `contact_only` is wrong as history.
+- Virginia's November 2026 announcement came from Governor Spanberger; the entry names Youngkin.
+- Minnesota's "counties, first-class cities and tribes rank tracts" language may be from 2018.
