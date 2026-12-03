@@ -106,6 +106,28 @@ const waOz1 = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'is_oz1
 const waRural = rateOf(sel.wa_rural_applicants, true);
 const prof = sel.narrative_profile;
 const share = (k: string) => p100(prof?.sector_share?.[k] ?? null);
+const EXAMPLE_PAIRS = [
+  {
+    title: 'Green Bay, Wisconsin: one applicant, one template, two tracts',
+    note: 'Both applications came from the City of Green Bay and follow the same outline, and both checked all five readiness boxes. Neither tract was an OZ 1.0 zone, and their poverty rates are close (24% and 20%). Tract 9 also has a prior NMTC investment.',
+    items: [
+      { tract: 'Tract 9 (55009000900)', chosen: true, spec: 4,
+        quote: "The tract's defining redevelopment opportunity is the 44-acre former Georgia-Pacific mill property at 500 Day Street. … Recognizing the site's transformational potential, the City proactively rezoned portions of the property to allow downtown-oriented mixed-use development, supporting future residential, commercial, hospitality, recreational, and public waterfront uses while preserving industrial development opportunities on the northern portion of the site." },
+      { tract: 'Tract 4.01 (55009000401)', chosen: false, spec: 2,
+        quote: "The City has identified the Military Avenue and Shawano Avenue corridors as priorities for long-term reinvestment. Numerous underutilized commercial properties and infill sites provide opportunities for mixed-use redevelopment, adaptive reuse, neighborhood-serving businesses, healthcare and office uses, and new multifamily housing that will help address Green Bay's growing demand for workforce and market-rate housing." },
+    ],
+  },
+  {
+    title: 'Spokane, Washington: two tracts in the same city',
+    note: "Neither tract was an OZ 1.0 zone. The tract that was not chosen had twice the poverty rate (48% against 24%) and a prior NMTC investment, and its application cites a $160 million public transit project. That is public investment nearby, not a private project in the tract.",
+    items: [
+      { tract: 'Tract 20 (53063002000)', chosen: true, spec: 4,
+        quote: "Anchoring the neighborhood's growth with the $10 million Millennium Monroe project, additional residential development will further support local businesses and build on the community's momentum. This can further leverage and complement the City of Spokane's $7.1 million North Monroe infrastructure project to enhance the commercial corridor …" },
+      { tract: 'Tract 25.01 (53063002501)', chosen: false, spec: 2,
+        quote: "Census tract 25.01 is directly served by the Division Bus Rapid Transit (BRT) project, a transformative investment of over $160 million in major transit service. The BRT will create new pressure for redevelopment in a vibrant, transit-oriented area near major jobs and housing centers. … Mirroring its sister tracts, this tract features a depressed MFI $48,493 and a high poverty rate of 48.4%." },
+    ],
+  },
+];
 const narrDone = (sel.intercoder?.n ?? 0) >= 15 && sel.narrative_model && !sel.narrative_model.error;
 
 const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
@@ -411,8 +433,8 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
             {firstPick.map((x, i) => (
               <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
                 <td class="px-3 py-2">{STATE_NAMES[x.st]}</td>
-                <td class="px-3 py-2 text-right font-mono text-oz-neutral-900">{p100(x.first.rate)} <span class="text-oz-neutral-400">of {x.first.n}</span></td>
-                <td class="px-3 py-2 text-right font-mono">{p100(x.rest.rate)} <span class="text-oz-neutral-400">of {x.rest.n}</span></td>
+                <td class="px-3 py-2 text-right font-mono text-oz-neutral-900">{p100(x.first.rate)}{' '}<span class="text-oz-neutral-400">of {x.first.n}</span></td>
+                <td class="px-3 py-2 text-right font-mono">{p100(x.rest.rate)}{' '}<span class="text-oz-neutral-400">of {x.rest.n}</span></td>
               </tr>
             ))}
           </tbody>
@@ -493,7 +515,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
                   <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
                     <td class="px-3 py-2">{row.label}</td>
                     {row.cells.map((c: any) => (
-                      <td class="px-3 py-2 text-right font-mono">{c ? <>{p100(c.rate)} <span class="text-oz-neutral-400">of {c.n}</span></> : '—'}</td>
+                      <td class="px-3 py-2 text-right font-mono">{c ? <>{p100(c.rate)}{' '}<span class="text-oz-neutral-400">of {c.n}</span></> : '—'}</td>
                     ))}
                   </tr>
                 ))}
@@ -516,6 +538,35 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
             pointed the same way as specificity, but neither was reliable alone. Former OZ 1.0
             status still mattered after all of this (odds ratio {wiSpec2.odds_ratio} in Wisconsin,{' '}
             {waOz1.odds_ratio} in Washington).
+          </p>
+
+          <h3 class="font-semibold mb-2">Two pairs, side by side</h3>
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            The tables pool hundreds of applications. These two pairs show the difference in the applicants' own
+            words. In each pair the place, the author and most tract traits are held close, and the application that
+            named a site and what was happening on it was chosen. The excerpts are from public applications, cut for
+            length. Two pairs illustrate the pattern; they do not prove it.
+          </p>
+          {EXAMPLE_PAIRS.map((pair) => (
+            <div class="mb-5">
+              <p class="text-sm font-semibold text-oz-neutral-900 mb-1">{pair.title}</p>
+              <p class="text-xs text-oz-neutral-500 mb-2">{pair.note}</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                {pair.items.map((it) => (
+                  <figure class={`bg-white border rounded p-3 ${it.chosen ? 'border-oz-blue' : 'border-oz-neutral-200'}`}>
+                    <figcaption class="text-xs font-mono uppercase tracking-wide mb-2 flex flex-col gap-0.5">
+                      <span class={it.chosen ? 'text-oz-blue' : 'text-oz-neutral-500'}>{it.chosen ? 'Designated' : 'Not designated'}</span>
+                      <span class="text-oz-neutral-400">{it.tract} · specificity {it.spec}</span>
+                    </figcaption>
+                    <blockquote class="text-sm text-oz-neutral-700 italic">“{it.quote}”</blockquote>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p class="text-xs text-oz-neutral-500 mb-6">
+            Sources: WEDC community application layer (Green Bay) and Washington Commerce OZ dashboard (Spokane),
+            read December 2, 2026. Specificity scores are the blind codes used in the analysis above.
           </p>
           {prof && (
             <p class="text-sm text-oz-neutral-700 mb-3">

@@ -54,9 +54,16 @@ the TIF district. The specificity table uses a plain five-step scale, and every 
 Gaps fixed: the section never said what the findings mean now that the map is set, so a closing
 paragraph was added (what the application is good for in a designated tract, in one that applied
 and was not chosen, and in the next cycle). Wisconsin's #1-rank row (n = 8) gets a small-sample note.
-Not fixed: no example narratives side by side (a strong one and a weak one). Quoting local
-applications is fine because they are public records, but picking examples is an editorial call
-for Jason.
+Example narratives added afterwards at Jason's request: "Two pairs, side by side". The pairs
+are chosen to hold everything except specificity close.
+- **Green Bay** (tract 9 vs 4.01): same applicant, same template, both at 5 of 5 readiness,
+  neither OZ 1.0.
+- **Spokane** (tract 20 vs 25.01): same city, neither OZ 1.0. The tract not chosen had twice the
+  poverty rate.
+
+All quotes were checked as verbatim against the harvested text. Wausau was the first candidate but
+was dropped: its designated tract was a former OZ 1.0 zone, which would have confounded the
+contrast.
 
 **oz2-impact-investor — Refine → Ship after fixes.** Works: it separates raw eligibility from
 pipeline more directly than anything else on the site, which is this reader's first priority, and
