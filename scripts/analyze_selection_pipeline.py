@@ -284,6 +284,12 @@ def main() -> None:
         out["narrative_model_alt"] = logit(n, "y", ["nar_named_project", "nar_has_dollars", "nar_developer_named",
                                                     "nar_stage_advanced", "is_oz1", "is_rural", "poverty_rate_z"])
         out["intercoder"] = intercoder()
+        wi_n, wa_n = n[n.state == "WI"], n[n.state == "WA"]
+        out["narrative_model_wi"] = logit(wi_n, "y", ["nar_specificity", "wi_readiness_count", "is_oz1"], fe=False)
+        out["narrative_model_wi_named"] = logit(wi_n, "y", ["nar_named_project", "wi_readiness_count", "is_oz1"], fe=False)
+        # WA designated every rural applicant (perfect separation), so is_rural is left out here.
+        out["narrative_model_wa"] = logit(wa_n, "y", ["nar_specificity", "is_oz1"], fe=False)
+        out["wa_rural_applicants"] = rate_by(pf[pf.state == "WA"], "is_rural")
 
     # Illinois: who recommended, and the state's stated reasons
     il = rec[rec.source == "il_rec_survey"].copy()

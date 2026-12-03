@@ -89,6 +89,21 @@ const ilReasons = Object.entries(sel.il_reason_among_designated as Record<string
 const oz1Stage2 = sel.stage2_model_pooled.terms.find((t: any) => t.term === 'is_oz1');
 const oz1Stage1 = sel.stage1_put_forward.terms.find((t: any) => t.term === 'is_oz1');
 const nmtcStage1 = sel.stage1_put_forward.terms.find((t: any) => t.term === 'has_nmtc');
+const narrN = (sel.narrative_n?.WA ?? 0) + (sel.narrative_n?.WI ?? 0);
+const ic = sel.intercoder ?? {};
+const SPEC_LABELS: Record<string, string> = { '1': '1–2 · general need or opportunity areas', '3': '3 · an identifiable site or project', '4': '4 · named project with scale or stage', '5': '5 · several named projects, scale and partners' };
+const specCell = (st: string, vals: number[]) => {
+  const rows = (sel.narrative_rates?.nar_specificity?.[st] ?? []).filter((r: any) => vals.includes(r.value));
+  const n = rows.reduce((t: number, r: any) => t + r.n, 0), d = rows.reduce((t: number, r: any) => t + Math.round(r.rate * r.n), 0);
+  return n ? { n, rate: d / n } : null;
+};
+const specRows = [[1, 2], [3], [4], [5]].map((vals) => ({ label: SPEC_LABELS[String(vals[0])], cells: ['WI', 'WA'].map((st) => specCell(st, vals)) }));
+const namedWI = { yes: rateOf(sel.narrative_rates?.nar_named_project?.WI, true), no: rateOf(sel.narrative_rates?.nar_named_project?.WI, false) };
+const wiSpec = sel.narrative_model_wi?.terms?.find((t: any) => t.term === 'nar_specificity');
+const wiSpec2 = sel.narrative_model_wi?.terms?.find((t: any) => t.term === 'is_oz1');
+const waSpec = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'nar_specificity');
+const waOz1 = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'is_oz1');
+const waRural = rateOf(sel.wa_rural_applicants, true);
 const narrDone = (sel.intercoder?.n ?? 0) >= 15 && sel.narrative_model && !sel.narrative_model.error;
 
 const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
@@ -173,7 +188,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
           Everything above, combined in one model with state fixed effects, explains little of which tracts were
           picked (pseudo-R² {a.logit.pseudo_r2}). In the six states that published who applied, the missing piece is
           plain: a tract almost never got in unless a city, county or development group put it forward, and states
-          largely took each applicant's first choice.{' '}
+          largely took each applicant's first choice. Where the applications' text is public, the ones that named specific projects won more often.{' '}
           <a href="#pipeline" class="text-oz-blue underline">Behind the map →</a>
         </li>
       </ol>
@@ -454,19 +469,60 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         {ilReasons.map(([k, v]) => `${k.toLowerCase()} (${v})`).join(', ')}.
       </p>
 
-      {narrDone ? (
+      {narrDone && (
         <>
-          <h3 class="font-semibold mb-2">What the application narratives said</h3>
+          <h3 class="font-semibold mb-2">A concrete project made the difference</h3>
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            Washington and Wisconsin published the written case each applicant made. All {narrN} narratives were
+            coded, without knowing which tracts were chosen, for named projects, project stage, dollar figures,
+            named developers, investor interest, public investment and plans, and scored for specificity on a
+            five-point scale, from generic need (1) to several named projects with scale, stage and partners (5).
+            Applications with named, specific projects were chosen more often in both states:
+          </p>
+          <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto mb-3">
+            <table class="w-full text-sm">
+              <thead class="bg-oz-neutral-100 text-oz-neutral-500 text-xs uppercase tracking-wide">
+                <tr><th class="px-3 py-2 text-left">Specificity of the application</th>
+                  {['WI', 'WA'].map((st) => <th class="px-3 py-2 text-right">{STATE_NAMES[st]}</th>)}</tr>
+              </thead>
+              <tbody>
+                {specRows.map((row, i) => (
+                  <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                    <td class="px-3 py-2">{row.label}</td>
+                    {row.cells.map((c: any) => (
+                      <td class="px-3 py-2 text-right font-mono">{c ? <>{p100(c.rate)} <span class="text-oz-neutral-400">of {c.n}</span></> : '—'}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            In Wisconsin, applications that named at least one specific project or site were designated{' '}
+            {p100(namedWI.yes.rate)} of the time, against {p100(namedWI.no.rate)} for those that did not. Each
+            step up the specificity scale roughly doubled the odds (odds ratio {wiSpec.odds_ratio}), and once
+            specificity is counted, the readiness checklist adds little. In Washington, which chose{' '}
+            {p100(sel.funnel.find((f: any) => f.state === 'WA').designated_among_put_forward)} of the applications
+            on its dashboard, the gradient is shallower but present (odds ratio {waSpec.odds_ratio} per step), and
+            every one of the {waRural.n} rural tracts that applied was designated.
+          </p>
           <p class="text-sm text-oz-neutral-700 mb-6">
-            Narrative findings for Washington and Wisconsin: see <code>docs/selection-pipeline-2026-12.md</code>.
+            Once specificity is counted, a stated dollar figure, a later project stage, distress statistics and
+            community-benefit language added nothing. Taken alone, a later stage did go with selection in Wisconsin,
+            but it travels with naming the project. Naming a developer and saying investors were interested
+            pointed the same way as specificity, but neither was reliable alone. Former OZ 1.0
+            status still mattered after all of this (odds ratio {wiSpec2.odds_ratio} in Wisconsin,{' '}
+            {waOz1.odds_ratio} in Washington).
+          </p>
+          <p class="text-xs text-oz-neutral-500 mb-6">
+            Coding: four coders working from a written codebook, blind to outcomes, with items shuffled. Twenty
+            narratives were coded twice; the coders agreed on {p100(ic.named_project)} of named-project calls,{' '}
+            {p100(ic.stage)} of stage calls and were within one point on specificity {p100(ic.specificity_within_1)}{' '}
+            of the time. Coders differed on whether a named transit or road project counts as a project, which
+            makes "named project" the noisier measure; specificity is the more stable one. Several Wisconsin cities
+            submitted the same text for multiple tracts, so the effective sample is smaller than the tract count.
           </p>
         </>
-      ) : (
-        <p class="text-sm text-oz-neutral-500 mb-6">
-          The written narratives in Washington's and Wisconsin's applications — {(sel.narrative_n?.WA ?? 0) + (sel.narrative_n?.WI ?? 0) > 0 ? 'partly coded so far' : 'not yet coded'} —
-          are being coded for named projects, dollar figures, investor interest and readiness, to test
-          whether a concrete project is what separated the applications that were chosen.
-        </p>
       )}
 
       <p class="text-xs text-oz-neutral-500">

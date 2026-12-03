@@ -24,6 +24,11 @@ applications reachable by records request (drafts only; Jason sends). The oz2 en
 and WA, 88–100% of designated tracts had been put forward by someone; tracts nobody put forward were
 designated 0–6% of the time. The census model was predicting a choice mostly made by who applied.
 NJ survey responses are public but sit beside respondent PII: not harvested pending Jason's call.
+**Selection analysis (2026-12-03):** `scripts/analyze_selection_pipeline.py` → `data/pipeline/selection_analysis.json`,
+shown at `/designations#pipeline` (loader `getSelectionAnalysis()`). Put-forward lifts pseudo-R² 0.09 → 0.32;
+states largely took each submitter's #1; commercial co-submitters and multiple sponsors helped; 254 WA/WI
+narratives coded blind (`data/pipeline/coding/`) — specificity OR 2.24/step in WI, 1.84 in WA. Notes:
+`docs/selection-pipeline-2026-12.md`. Re-run the analysis script after any change to the ingests or codes.
 
 ## Native lands lens on the designations (2026-11-21)
 

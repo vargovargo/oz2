@@ -1035,37 +1035,37 @@
   }
  ],
  "narrative_n": {
-  "WA": 86,
-  "WI": 82
+  "WA": 123,
+  "WI": 131
  },
  "narrative_rates": {
   "nar_named_project": {
    "WA": [
     {
      "value": false,
-     "n": 42,
-     "designated": 30,
-     "rate": 0.71
+     "n": 54,
+     "designated": 39,
+     "rate": 0.72
     },
     {
      "value": true,
-     "n": 44,
-     "designated": 39,
-     "rate": 0.89
+     "n": 69,
+     "designated": 60,
+     "rate": 0.87
     }
    ],
    "WI": [
     {
      "value": false,
-     "n": 14,
-     "designated": 3,
-     "rate": 0.21
+     "n": 22,
+     "designated": 4,
+     "rate": 0.18
     },
     {
      "value": true,
-     "n": 68,
-     "designated": 46,
-     "rate": 0.68
+     "n": 109,
+     "designated": 70,
+     "rate": 0.64
     }
    ]
   },
@@ -1073,9 +1073,69 @@
    "WA": [
     {
      "value": false,
-     "n": 62,
-     "designated": 48,
-     "rate": 0.77
+     "n": 87,
+     "designated": 70,
+     "rate": 0.8
+    },
+    {
+     "value": true,
+     "n": 36,
+     "designated": 29,
+     "rate": 0.81
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 42,
+     "designated": 13,
+     "rate": 0.31
+    },
+    {
+     "value": true,
+     "n": 89,
+     "designated": 61,
+     "rate": 0.69
+    }
+   ]
+  },
+  "nar_has_dollars": {
+   "WA": [
+    {
+     "value": false,
+     "n": 104,
+     "designated": 82,
+     "rate": 0.79
+    },
+    {
+     "value": true,
+     "n": 19,
+     "designated": 17,
+     "rate": 0.89
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 91,
+     "designated": 51,
+     "rate": 0.56
+    },
+    {
+     "value": true,
+     "n": 40,
+     "designated": 23,
+     "rate": 0.57
+    }
+   ]
+  },
+  "nar_developer_named": {
+   "WA": [
+    {
+     "value": false,
+     "n": 99,
+     "designated": 78,
+     "rate": 0.79
     },
     {
      "value": true,
@@ -1087,25 +1147,115 @@
    "WI": [
     {
      "value": false,
-     "n": 31,
-     "designated": 12,
-     "rate": 0.39
+     "n": 83,
+     "designated": 40,
+     "rate": 0.48
     },
     {
      "value": true,
-     "n": 51,
-     "designated": 37,
-     "rate": 0.73
+     "n": 48,
+     "designated": 34,
+     "rate": 0.71
     }
    ]
   },
-  "nar_has_dollars": {
+  "nar_investor_interest": {
    "WA": [
     {
      "value": false,
-     "n": 71,
-     "designated": 55,
+     "n": 97,
+     "designated": 75,
      "rate": 0.77
+    },
+    {
+     "value": true,
+     "n": 26,
+     "designated": 24,
+     "rate": 0.92
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 77,
+     "designated": 36,
+     "rate": 0.47
+    },
+    {
+     "value": true,
+     "n": 54,
+     "designated": 38,
+     "rate": 0.7
+    }
+   ]
+  },
+  "nar_public_investment": {
+   "WA": [
+    {
+     "value": false,
+     "n": 52,
+     "designated": 40,
+     "rate": 0.77
+    },
+    {
+     "value": true,
+     "n": 71,
+     "designated": 59,
+     "rate": 0.83
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 6,
+     "designated": 1,
+     "rate": 0.17
+    },
+    {
+     "value": true,
+     "n": 125,
+     "designated": 73,
+     "rate": 0.58
+    }
+   ]
+  },
+  "nar_plan": {
+   "WA": [
+    {
+     "value": false,
+     "n": 83,
+     "designated": 68,
+     "rate": 0.82
+    },
+    {
+     "value": true,
+     "n": 40,
+     "designated": 31,
+     "rate": 0.78
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 3,
+     "designated": 0,
+     "rate": 0.0
+    },
+    {
+     "value": true,
+     "n": 128,
+     "designated": 74,
+     "rate": 0.58
+    }
+   ]
+  },
+  "nar_site_control": {
+   "WA": [
+    {
+     "value": false,
+     "n": 108,
+     "designated": 85,
+     "rate": 0.79
     },
     {
      "value": true,
@@ -1117,165 +1267,15 @@
    "WI": [
     {
      "value": false,
-     "n": 61,
-     "designated": 35,
-     "rate": 0.57
+     "n": 85,
+     "designated": 41,
+     "rate": 0.48
     },
     {
      "value": true,
-     "n": 21,
-     "designated": 14,
-     "rate": 0.67
-    }
-   ]
-  },
-  "nar_developer_named": {
-   "WA": [
-    {
-     "value": false,
-     "n": 70,
-     "designated": 54,
-     "rate": 0.77
-    },
-    {
-     "value": true,
-     "n": 16,
-     "designated": 15,
-     "rate": 0.94
-    }
-   ],
-   "WI": [
-    {
-     "value": false,
-     "n": 57,
-     "designated": 32,
-     "rate": 0.56
-    },
-    {
-     "value": true,
-     "n": 25,
-     "designated": 17,
-     "rate": 0.68
-    }
-   ]
-  },
-  "nar_investor_interest": {
-   "WA": [
-    {
-     "value": false,
-     "n": 69,
-     "designated": 52,
-     "rate": 0.75
-    },
-    {
-     "value": true,
-     "n": 17,
-     "designated": 17,
-     "rate": 1.0
-    }
-   ],
-   "WI": [
-    {
-     "value": false,
-     "n": 44,
-     "designated": 22,
-     "rate": 0.5
-    },
-    {
-     "value": true,
-     "n": 38,
-     "designated": 27,
-     "rate": 0.71
-    }
-   ]
-  },
-  "nar_public_investment": {
-   "WA": [
-    {
-     "value": false,
-     "n": 31,
-     "designated": 23,
-     "rate": 0.74
-    },
-    {
-     "value": true,
-     "n": 55,
-     "designated": 46,
-     "rate": 0.84
-    }
-   ],
-   "WI": [
-    {
-     "value": false,
-     "n": 3,
-     "designated": 1,
-     "rate": 0.33
-    },
-    {
-     "value": true,
-     "n": 79,
-     "designated": 48,
-     "rate": 0.61
-    }
-   ]
-  },
-  "nar_plan": {
-   "WA": [
-    {
-     "value": false,
-     "n": 56,
-     "designated": 46,
-     "rate": 0.82
-    },
-    {
-     "value": true,
-     "n": 30,
-     "designated": 23,
-     "rate": 0.77
-    }
-   ],
-   "WI": [
-    {
-     "value": false,
-     "n": 2,
-     "designated": 0,
-     "rate": 0.0
-    },
-    {
-     "value": true,
-     "n": 80,
-     "designated": 49,
-     "rate": 0.61
-    }
-   ]
-  },
-  "nar_site_control": {
-   "WA": [
-    {
-     "value": false,
-     "n": 75,
-     "designated": 58,
-     "rate": 0.77
-    },
-    {
-     "value": true,
-     "n": 11,
-     "designated": 11,
-     "rate": 1.0
-    }
-   ],
-   "WI": [
-    {
-     "value": false,
-     "n": 49,
-     "designated": 25,
-     "rate": 0.51
-    },
-    {
-     "value": true,
-     "n": 33,
-     "designated": 24,
-     "rate": 0.73
+     "n": 46,
+     "designated": 33,
+     "rate": 0.72
     }
    ]
   },
@@ -1283,29 +1283,29 @@
    "WA": [
     {
      "value": false,
-     "n": 65,
-     "designated": 51,
-     "rate": 0.78
+     "n": 95,
+     "designated": 75,
+     "rate": 0.79
     },
     {
      "value": true,
-     "n": 21,
-     "designated": 18,
+     "n": 28,
+     "designated": 24,
      "rate": 0.86
     }
    ],
    "WI": [
     {
      "value": false,
-     "n": 18,
-     "designated": 12,
-     "rate": 0.67
+     "n": 25,
+     "designated": 16,
+     "rate": 0.64
     },
     {
      "value": true,
-     "n": 64,
-     "designated": 37,
-     "rate": 0.58
+     "n": 106,
+     "designated": 58,
+     "rate": 0.55
     }
    ]
   },
@@ -1313,29 +1313,29 @@
    "WA": [
     {
      "value": false,
-     "n": 74,
-     "designated": 58,
-     "rate": 0.78
+     "n": 105,
+     "designated": 84,
+     "rate": 0.8
     },
     {
      "value": true,
-     "n": 12,
-     "designated": 11,
-     "rate": 0.92
+     "n": 18,
+     "designated": 15,
+     "rate": 0.83
     }
    ],
    "WI": [
     {
      "value": false,
-     "n": 73,
-     "designated": 44,
-     "rate": 0.6
+     "n": 119,
+     "designated": 68,
+     "rate": 0.57
     },
     {
      "value": true,
-     "n": 9,
-     "designated": 5,
-     "rate": 0.56
+     "n": 12,
+     "designated": 6,
+     "rate": 0.5
     }
    ]
   },
@@ -1349,166 +1349,252 @@
     },
     {
      "value": 2.0,
-     "n": 36,
-     "designated": 25,
-     "rate": 0.69
+     "n": 46,
+     "designated": 33,
+     "rate": 0.72
     },
     {
      "value": 3.0,
-     "n": 16,
-     "designated": 14,
-     "rate": 0.88
+     "n": 22,
+     "designated": 19,
+     "rate": 0.86
     },
     {
      "value": 4.0,
-     "n": 27,
-     "designated": 24,
-     "rate": 0.89
+     "n": 46,
+     "designated": 40,
+     "rate": 0.87
     },
     {
      "value": 5.0,
-     "n": 6,
-     "designated": 6,
-     "rate": 1.0
+     "n": 8,
+     "designated": 7,
+     "rate": 0.88
     }
    ],
    "WI": [
     {
+     "value": 1.0,
+     "n": 2,
+     "designated": 0,
+     "rate": 0.0
+    },
+    {
      "value": 2.0,
-     "n": 14,
-     "designated": 3,
+     "n": 19,
+     "designated": 4,
      "rate": 0.21
     },
     {
      "value": 3.0,
-     "n": 10,
-     "designated": 5,
-     "rate": 0.5
+     "n": 15,
+     "designated": 6,
+     "rate": 0.4
     },
     {
      "value": 4.0,
-     "n": 44,
-     "designated": 29,
-     "rate": 0.66
+     "n": 67,
+     "designated": 41,
+     "rate": 0.61
     },
     {
      "value": 5.0,
-     "n": 14,
-     "designated": 12,
-     "rate": 0.86
+     "n": 28,
+     "designated": 23,
+     "rate": 0.82
     }
    ]
   }
  },
  "narrative_model": {
-  "n": 168,
-  "pseudo_r2": 0.238,
+  "n": 254,
+  "pseudo_r2": 0.202,
   "terms": [
    {
     "term": "nar_specificity",
-    "odds_ratio": 2.63,
-    "ame_pp": 14.7,
-    "p": 0.00055
+    "odds_ratio": 2.09,
+    "ame_pp": 12.2,
+    "p": 0.00014
    },
    {
     "term": "nar_investor_interest",
-    "odds_ratio": 2.03,
-    "ame_pp": 10.8,
-    "p": 0.17
+    "odds_ratio": 1.96,
+    "ame_pp": 11.2,
+    "p": 0.14
    },
    {
     "term": "nar_public_investment",
-    "odds_ratio": 1.43,
-    "ame_pp": 5.4,
-    "p": 0.61
+    "odds_ratio": 1.33,
+    "ame_pp": 4.8,
+    "p": 0.67
    },
    {
     "term": "nar_need",
-    "odds_ratio": 1.06,
-    "ame_pp": 1.0,
-    "p": 0.9
+    "odds_ratio": 1.01,
+    "ame_pp": 0.2,
+    "p": 0.97
    },
    {
     "term": "is_oz1",
-    "odds_ratio": 3.35,
-    "ame_pp": 18.4,
-    "p": 0.0045
+    "odds_ratio": 2.51,
+    "ame_pp": 15.3,
+    "p": 0.0015
    },
    {
     "term": "is_rural",
-    "odds_ratio": 2.21,
-    "ame_pp": 12.1,
-    "p": 0.18
+    "odds_ratio": 2.03,
+    "ame_pp": 11.7,
+    "p": 0.083
    },
    {
     "term": "poverty_rate_z",
-    "odds_ratio": 0.98,
-    "ame_pp": -0.4,
-    "p": 0.93
+    "odds_ratio": 1.17,
+    "ame_pp": 2.6,
+    "p": 0.4
    }
   ]
  },
  "narrative_model_alt": {
-  "n": 168,
-  "pseudo_r2": 0.187,
+  "n": 254,
+  "pseudo_r2": 0.169,
   "terms": [
    {
     "term": "nar_named_project",
-    "odds_ratio": 3.58,
-    "ame_pp": 20.8,
-    "p": 0.036
+    "odds_ratio": 3.19,
+    "ame_pp": 20.1,
+    "p": 0.0077
    },
    {
     "term": "nar_has_dollars",
-    "odds_ratio": 1.4,
-    "ame_pp": 5.5,
-    "p": 0.44
+    "odds_ratio": 0.83,
+    "ame_pp": -3.3,
+    "p": 0.52
    },
    {
     "term": "nar_developer_named",
-    "odds_ratio": 0.99,
-    "ame_pp": -0.1,
-    "p": 0.99
+    "odds_ratio": 1.7,
+    "ame_pp": 9.2,
+    "p": 0.12
    },
    {
     "term": "nar_stage_advanced",
-    "odds_ratio": 1.69,
-    "ame_pp": 8.6,
-    "p": 0.15
+    "odds_ratio": 1.22,
+    "ame_pp": 3.5,
+    "p": 0.62
    },
    {
     "term": "is_oz1",
-    "odds_ratio": 3.35,
-    "ame_pp": 19.7,
-    "p": 0.0018
+    "odds_ratio": 2.58,
+    "ame_pp": 16.4,
+    "p": 0.00081
    },
    {
     "term": "is_rural",
-    "odds_ratio": 2.23,
-    "ame_pp": 13.1,
-    "p": 0.16
+    "odds_ratio": 1.9,
+    "ame_pp": 11.1,
+    "p": 0.1
    },
    {
     "term": "poverty_rate_z",
-    "odds_ratio": 0.99,
-    "ame_pp": -0.2,
-    "p": 0.97
+    "odds_ratio": 1.22,
+    "ame_pp": 3.5,
+    "p": 0.27
    }
   ]
  },
  "intercoder": {
-  "n": 0,
-  "named_project": null,
-  "developer_or_investor_named": null,
-  "investor_interest_stated": null,
-  "public_investment_cited": null,
-  "plan_cited": null,
-  "site_control": null,
-  "need_framing": null,
-  "stage": null,
-  "specificity_within_1": null,
-  "specificity_exact": null
+  "n": 20,
+  "named_project": 0.85,
+  "developer_or_investor_named": 1.0,
+  "investor_interest_stated": 1.0,
+  "public_investment_cited": 0.95,
+  "plan_cited": 0.95,
+  "site_control": 1.0,
+  "need_framing": 1.0,
+  "stage": 0.8,
+  "specificity_within_1": 0.9,
+  "specificity_exact": 0.7
  },
+ "narrative_model_wi": {
+  "n": 131,
+  "pseudo_r2": 0.175,
+  "terms": [
+   {
+    "term": "nar_specificity",
+    "odds_ratio": 2.24,
+    "ame_pp": 15.4,
+    "p": 0.0012
+   },
+   {
+    "term": "wi_readiness_count",
+    "odds_ratio": 1.33,
+    "ame_pp": 5.4,
+    "p": 0.31
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.76,
+    "ame_pp": 19.4,
+    "p": 0.0089
+   }
+  ]
+ },
+ "narrative_model_wi_named": {
+  "n": 131,
+  "pseudo_r2": 0.144,
+  "terms": [
+   {
+    "term": "nar_named_project",
+    "odds_ratio": 4.7,
+    "ame_pp": 30.9,
+    "p": 0.024
+   },
+   {
+    "term": "wi_readiness_count",
+    "odds_ratio": 1.56,
+    "ame_pp": 8.9,
+    "p": 0.15
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.72,
+    "ame_pp": 20.0,
+    "p": 0.011
+   }
+  ]
+ },
+ "narrative_model_wa": {
+  "n": 123,
+  "pseudo_r2": 0.069,
+  "terms": [
+   {
+    "term": "nar_specificity",
+    "odds_ratio": 1.84,
+    "ame_pp": 8.9,
+    "p": 0.012
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.46,
+    "ame_pp": 13.2,
+    "p": 0.028
+   }
+  ]
+ },
+ "wa_rural_applicants": [
+  {
+   "value": false,
+   "n": 87,
+   "designated": 63,
+   "rate": 0.72
+  },
+  {
+   "value": true,
+   "n": 36,
+   "designated": 36,
+   "rate": 1.0
+  }
+ ],
  "il_recommenders": {
   "Illinois_EDC_Recommended": [
    {
