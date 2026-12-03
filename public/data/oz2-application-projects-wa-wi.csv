@@ -1,0 +1,255 @@
+state,county_name,geoid,designated,specificity_1_5,named_projects,most_advanced_stage,investment_stated_usd,jobs_stated,housing_units_stated,sectors,developer_or_investor_named
+WA,Adams County,53001950100,True,2,,none,,,,agriculture_food; energy; industrial_manufacturing; infrastructure,False
+WA,Adams County,53001950301,True,3,,none,750000000.0,500.0,,agriculture_food; energy; industrial_manufacturing,False
+WA,Benton County,53005010204,True,3,,none,300000000.0,700.0,480.0,affordable_housing; childcare; commercial_retail; healthcare; housing; infrastructure; mixed_use,False
+WA,Clallam County,53009000700,True,2,,none,,200.0,,industrial_manufacturing; infrastructure,False
+WA,Clallam County,53009000900,True,2,,none,,200.0,,industrial_manufacturing,False
+WA,Clallam County,53009002400,True,2,,none,,200.0,,industrial_manufacturing; infrastructure,False
+WA,Clark County,53011040507,True,4,Washougal Town Center; Steigerwald Commerce Center,planning,,300.0,780.0,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WA,Clark County,53011041005,True,3,,none,300000000.0,1000.0,,industrial_manufacturing,False
+WA,Clark County,53011041600,True,4,Old public works operations center campus; 2575 Falk Road affordable housing prototype,planning,,,,affordable_housing; commercial_retail; housing; mixed_use,False
+WA,Clark County,53011042602,True,4,Clark College Gateway project; Historic Trust Reuse Strategy (Fort Vancouver buildings); Vancouver Police Department site redevelopment,planning,,,,commercial_retail; hospitality_tourism; housing; mixed_use,False
+WA,Ferry County,53019940000,True,4,Inchelium Wellness Center,planning,3000000.0,40.0,,healthcare; housing; infrastructure,True
+WA,Franklin County,53021020202,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Grant County,53025010800,True,2,,none,1000000000.0,2500.0,,housing; industrial_manufacturing; infrastructure; other,False
+WA,Grays Harbor County,53027001500,True,3,Alta wood products facility modernization,concept,,,,industrial_manufacturing,True
+WA,Jefferson County,53031950603,True,4,Evans Vista; Peace Hill; Hastings Building rehabilitation; Passenger ferry terminal,financing,200000000.0,,500.0,affordable_housing; hospitality_tourism; housing; industrial_manufacturing; infrastructure,False
+WA,Jefferson County,53031950702,True,4,Pleasant Harbor Master Planned Resort,entitled,300000000.0,225.0,890.0,agriculture_food; commercial_retail; hospitality_tourism; housing,False
+WA,King County,53033001201,True,4,Northgate Commons,concept,,900.0,1400.0,affordable_housing; childcare; commercial_retail; housing,False
+WA,King County,53033005303,True,3,W27 Building; UW decarbonization P3,concept,,,,education_workforce; energy,False
+WA,King County,53033005305,True,4,University Temple; 4140 Roosevelt Way NE; B45,entitled,,,359.0,affordable_housing; housing; other,False
+WA,King County,53033005306,True,4,4522 Roosevelt Way NE; Nuovo Tower; B45,entitled,,,342.0,commercial_retail; hospitality_tourism; housing; mixed_use; other,False
+WA,King County,53033008600,True,3,Seattle University clean energy infrastructure project,planning,,,700.0,affordable_housing; energy; housing,False
+WA,King County,53033009000,True,2,,none,,,,affordable_housing; housing,False
+WA,King County,53033009100,False,4,701 South Jackson Street,financing,75000000.0,,202.0,affordable_housing; commercial_retail; housing; other,False
+WA,King County,53033011802,True,4,9416 Rainier Ave S; 9420 Rainier Ave S; 9280 Waters Ave S,entitled,,,,housing; mixed_use,False
+WA,King County,53033026102,True,2,,none,,,,affordable_housing; commercial_retail; housing,False
+WA,King County,53033026200,True,3,Former Longacres racetrack; Seattle Children's Hospital campus; PMB outpatient medical facility,concept,,,,healthcare; housing; mixed_use,True
+WA,King County,53033026400,False,2,,none,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing,False
+WA,King County,53033026500,True,2,,none,,,,affordable_housing; commercial_retail; housing,False
+WA,King County,53033026700,False,2,,none,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing,False
+WA,King County,53033026801,False,2,,none,,,,affordable_housing; commercial_retail; housing,False
+WA,King County,53033027200,True,2,,none,,,,housing,False
+WA,King County,53033027600,True,4,Mary's Place / Mercy Housing Northwest shelter and housing campus,construction,,600.0,90.0,affordable_housing; housing; other,True
+WA,King County,53033027902,True,5,Burien Town Square; Kinect@Burien; International public market; SeaMar Clinic,construction,80000000.0,450.0,300.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WA,King County,53033028100,True,4,African Diaspora Housing; Port-owned L-Shape site; Housing Parcels,planning,400000000.0,500.0,200.0,affordable_housing; commercial_retail; housing,False
+WA,King County,53033028200,True,2,,none,,,,housing,False
+WA,King County,53033028402,True,4,SR-509 completion; Port of Seattle capital program,construction,3700000000.0,2500.0,,housing; infrastructure,False
+WA,King County,53033028403,True,4,Patterson Place; FIFA Activation Brewery Taproom; Port of Seattle airport expansion,construction,,,,commercial_retail; hospitality_tourism; other,False
+WA,King County,53033028802,True,5,Synergy Construction 726-unit development; Angle Lake Housing TOD; Child Care Center; Civic campus build-out,construction,,,2500.0,affordable_housing; childcare; housing; mixed_use; other,True
+WA,King County,53033028902,True,2,,none,,,,housing; mixed_use,False
+WA,King County,53033029004,True,5,Kent Des Moines TOD north block; Kent Des Moines TOD south block; Pahlisch Commercial six-acre development; SPU-owned landfill site,construction,,,550.0,housing; mixed_use,True
+WA,King County,53033029203,True,4,Sounder Commuter system upgrades and parking garage,construction,,,,childcare; commercial_retail; housing; mixed_use,False
+WA,King County,53033029206,True,3,,none,,,800.0,commercial_retail; energy; housing; industrial_manufacturing,False
+WA,King County,53033029505,True,4,"Former Fred Meyer retail complex, Kent East Hill",entitled,,,200.0,affordable_housing; housing,False
+WA,King County,53033029701,True,4,Mortenson Development 9+ acre industrial site,financing,,,,industrial_manufacturing,True
+WA,King County,53033030006,True,2,,none,1000000000.0,1000.0,3000.0,affordable_housing; commercial_retail; housing; mixed_use,False
+WA,King County,53033030501,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,King County,53033030700,False,2,,none,,,,affordable_housing; mixed_use,False
+WA,King County,53033030801,False,5,Outlet Collection redevelopment; Former GSA property (Industrial Realty Group),construction,,,,commercial_retail; industrial_manufacturing,True
+WA,Kitsap County,53035080300,True,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Kitsap County,53035092300,True,3,,none,,,116.0,commercial_retail; housing,False
+WA,Kitsap County,53035092801,True,2,,none,,,,affordable_housing; commercial_retail; housing; infrastructure,False
+WA,Kittitas County,53037975103,True,5,Bullfrog Flats/Pine Ranch; Wildwood Ranch; Teanaway Court,financing,7800000.0,,1334.0,affordable_housing; childcare; education_workforce; housing; infrastructure; other,True
+WA,Kittitas County,53037975402,True,4,Mallard Meadows; Pathways Place; Mallard Industrial,planning,,,170.0,affordable_housing; housing; industrial_manufacturing; infrastructure,False
+WA,Kittitas County,53037975403,True,4,Gateway II; Odd Fellows Lodge #20; Catherine Cottages,construction,,,24.0,affordable_housing; commercial_retail; housing; infrastructure,False
+WA,Kittitas County,53037975404,True,4,Sanders Mill Phases 9 & 10,planning,,,29.0,housing,False
+WA,Kittitas County,53037975600,True,4,The Fieldhouse at Rotary Park; WinCo Distribution Center; CWU Old Heat facility,construction,,200.0,,education_workforce; industrial_manufacturing; other,True
+WA,Klickitat County,53039950103,True,3,Former Goldendale Aluminum Smelter Site; Goldendale Energy Storage Project,concept,,,,energy; industrial_manufacturing,False
+WA,Klickitat County,53039950200,True,2,,none,,,,,False
+WA,Lewis County,53041970300,True,5,Project 1 (Logistics Property Company); Project 2 (Port tenant expansion),financing,,761.0,,industrial_manufacturing,True
+WA,Mason County,53045960800,True,2,,none,,,,commercial_retail; housing,False
+WA,Okanogan County,53047940100,True,2,,none,,,,education_workforce; energy; hospitality_tourism; housing; industrial_manufacturing; infrastructure,False
+WA,Pacific County,53049950200,True,4,Riverview Landing; Willapa Harbor Hospital new facility,planning,,,,commercial_retail; healthcare; housing,True
+WA,Pacific County,53049950302,True,3,Bendiksen Landing Business Accelerator; Golden Fleece additions; South Bend Boat Repair expansion,concept,,,,education_workforce; industrial_manufacturing,False
+WA,Pend Oreille County,53051970100,True,4,Kaniksu Village renovation; Sullivan Lake Lodge,construction,,,22.0,affordable_housing; hospitality_tourism,False
+WA,Pend Oreille County,53051970300,True,5,Wolfred Business Park; Newport Crossing; Newport Hospital expansion,financing,51000000.0,140.0,,commercial_retail; healthcare; hospitality_tourism; industrial_manufacturing,True
+WA,Pierce County,53053061400,True,2,,none,,,,affordable_housing; commercial_retail,False
+WA,Pierce County,53053061601,True,3,Sound Transit Tacoma Dome Link Extension,financing,,,,housing; mixed_use,False
+WA,Pierce County,53053061602,True,4,Sound Transit Light Rail Extension,planning,,55.0,400.0,affordable_housing; hospitality_tourism; housing,False
+WA,Pierce County,53053062600,True,2,,none,,,,commercial_retail; energy; housing; industrial_manufacturing,False
+WA,Pierce County,53053063302,False,3,Eastside Training Center,concept,,,,education_workforce,False
+WA,Pierce County,53053063401,True,3,"Former Fred Meyer site, South Tacoma",concept,,,,affordable_housing; commercial_retail,False
+WA,Pierce County,53053071408,False,4,WSDOT State Route 7 safety project,financing,,,,commercial_retail; housing; infrastructure,False
+WA,Pierce County,53053071409,False,2,,none,,,35.0,commercial_retail; housing,False
+WA,Pierce County,53053071416,False,4,Copper Way Apartments; Copper Lake project; WSDOT State Route 7 safety project,construction,,,288.0,affordable_housing; commercial_retail; housing; infrastructure,False
+WA,Pierce County,53053071504,True,4,MultiCare-Pacific Lutheran University Health Center,financing,,,175.0,healthcare; housing,True
+WA,Pierce County,53053071603,False,4,MultiCare-Pacific Lutheran University Health Center,financing,,,60.0,healthcare; housing,True
+WA,Pierce County,53053071604,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Pierce County,53053071705,False,4,MultiCare-Pacific Lutheran University Health Center,financing,,,70.0,affordable_housing; healthcare; housing; mixed_use,True
+WA,Pierce County,53053071707,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Pierce County,53053073405,True,2,,none,,,,commercial_retail; healthcare; housing; infrastructure; mixed_use,False
+WA,Pierce County,53053940002,True,2,,none,,,,commercial_retail; healthcare; hospitality_tourism; housing; industrial_manufacturing; mixed_use,False
+WA,Pierce County,53053940007,True,3,Tacoma Dome Link Extension station,planning,,,,commercial_retail; hospitality_tourism; housing; mixed_use,True
+WA,Skagit County,53057952500,True,2,,none,,,,affordable_housing; commercial_retail; hospitality_tourism; housing,False
+WA,Snohomish County,53061040700,True,3,Outdoor Events Center,planning,,,,hospitality_tourism; housing; mixed_use,False
+WA,Snohomish County,53061041808,True,4,Mariner light rail station (Everett Link Extension),planning,,480.0,,affordable_housing; childcare; commercial_retail; housing,False
+WA,Snohomish County,53061041904,True,3,Former Fred Meyer site redevelopment; Evergreen Link light rail station,financing,,,,commercial_retail; energy; hospitality_tourism; housing; industrial_manufacturing,True
+WA,Snohomish County,53061041906,True,3,Walter Hall golf course redevelopment; Boeing 737 assembly line addition,planning,,,,commercial_retail; energy; hospitality_tourism; housing; industrial_manufacturing,True
+WA,Snohomish County,53061051401,True,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Snohomish County,53061051402,True,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Snohomish County,53061052903,True,2,,none,,,1764.0,commercial_retail; housing; mixed_use,False
+WA,Snohomish County,53061053509,False,1,,none,,,,,False
+WA,Spokane County,53063002000,True,4,Millennium Monroe; North Monroe infrastructure project,construction,10000000.0,,,commercial_retail; housing; mixed_use,False
+WA,Spokane County,53063002400,True,4,Division St bus rapid transit line; Kendall Yards; NoDo mixed-use district; The Falls Tower; Wonder Building,construction,160000000.0,100.0,280.0,commercial_retail; hospitality_tourism; housing; mixed_use,False
+WA,Spokane County,53063002501,False,2,,none,,,,housing; mixed_use,False
+WA,Spokane County,53063002502,True,2,,none,,,,housing,False
+WA,Spokane County,53063002503,False,4,Division Bus Rapid Transit,planning,160000000.0,,,housing; infrastructure,False
+WA,Spokane County,53063003000,True,2,,none,,,,commercial_retail; housing; infrastructure; mixed_use,False
+WA,Spokane County,53063003200,True,5,508 West (QualMed building redevelopment); Providence Heart Institute modernization,construction,40000000.0,,,commercial_retail; healthcare; housing; mixed_use,True
+WA,Spokane County,53063003500,True,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Spokane County,53063010401,True,2,,none,,,,commercial_retail; industrial_manufacturing,False
+WA,Spokane County,53063012300,True,4,Strip mall parcel 35232.0504; Parcels 35231.0514/35231.0506; Healthcare medical facility parcel 35231.0807; 6-unit apartments parcel 35241.3621,construction,25000000.0,200.0,100.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,False
+WA,Spokane County,53063014500,True,2,,none,,,,affordable_housing; commercial_retail; energy; healthcare; housing,False
+WA,Stevens County,53065941000,True,4,Two Rivers Resort,planning,,100.0,,childcare; energy; healthcare; hospitality_tourism; housing; infrastructure,False
+WA,Thurston County,53067010510,True,4,The Landing; Devco Apartments; Friendly Village,construction,,277.0,272.0,affordable_housing; housing; other,True
+WA,Thurston County,53067010520,True,4,Evergreen Park Apartments; Westwater Village,construction,,90.0,196.0,housing; mixed_use,False
+WA,Thurston County,53067010801,True,2,,none,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WA,Thurston County,53067010802,False,3,Tumwater Brewery redevelopment; Craft District,construction,,,,education_workforce; hospitality_tourism; mixed_use,False
+WA,Thurston County,53067011200,True,3,,none,,,41.0,affordable_housing; commercial_retail; housing; mixed_use,False
+WA,Thurston County,53067012223,False,2,,none,,,,housing; mixed_use,False
+WA,Walla Walla County,53071920500,True,2,,none,,60.0,58.0,affordable_housing; agriculture_food; housing; industrial_manufacturing,False
+WA,Walla Walla County,53071920701,True,4,Terragon-owned building boutique hotel; Odd Fellows Building boutique hotel; Vacant grocery store mixed use,planning,,,,affordable_housing; commercial_retail; hospitality_tourism; mixed_use,True
+WA,Whatcom County,53073000201,True,4,Salish Village Phases,planning,,,,commercial_retail; energy; hospitality_tourism; housing; infrastructure; mixed_use,False
+WA,Whatcom County,53073000600,True,2,,none,,,,housing; mixed_use,False
+WA,Whatcom County,53073001000,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WA,Whitman County,53075000602,True,4,Port technology transfer and commercialization facility; Port 113-acre Pullman-Moscow corridor parcel,planning,,500.0,,commercial_retail; education_workforce; energy; industrial_manufacturing,False
+WA,Whitman County,53075000900,True,4,Tekoa Mountain Business Park; St. John medical clinic; Former Tekoa roundhouse,planning,,217.0,,healthcare; hospitality_tourism; housing; industrial_manufacturing,True
+WA,Yakima County,53077000100,False,3,,none,,,,agriculture_food; commercial_retail; hospitality_tourism,False
+WA,Yakima County,53077000200,True,4,Yakima Mill Site redevelopment,planning,,300.0,,commercial_retail; industrial_manufacturing,False
+WA,Yakima County,53077001503,False,2,,none,,,,commercial_retail; infrastructure,False
+WA,Yakima County,53077940002,True,4,Adams View Community Center/Cultural Community hub; Culturally aligned skatepark,concept,,,13.0,housing; infrastructure; other,False
+WA,Yakima County,53077940003,True,4,Totus Housing Park rehabilitation; Wilbur Memorial United Methodist Church reuse,concept,,,40.0,affordable_housing; infrastructure; other,False
+WA,Yakima County,53077940006,True,3,YNHA workforce townhouses; Housing park water and sewer upgrades,planning,,,,affordable_housing; infrastructure,False
+WA,Yakima County,53077940007,True,4,Pahto Village solar project; Apas-Goudy and Pahto Village rehabilitation,concept,,,40.0,affordable_housing; energy; housing,False
+WI,Adams County,55001950400,False,1,,none,,,,commercial_retail; housing; infrastructure; mixed_use,False
+WI,Ashland County,55003950400,True,4,Tamarack Health expansion and adjacent parcels,construction,14000000.0,,151.0,commercial_retail; healthcare; hospitality_tourism; housing; mixed_use,True
+WI,Barron County,55005000200,True,2,,none,,,,commercial_retail; education_workforce; housing; infrastructure,False
+WI,Barron County,55005000601,True,4,Birchwood Manufacturing plant redevelopment,financing,40000000.0,,,affordable_housing; childcare; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Brown County,55009000100,False,5,Port of Green Bay expansion (former Pulliam Power Plant site); The Rail Yard; The Fort,construction,100000000.0,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,True
+WI,Brown County,55009000303,False,4,Harvest Hall,financing,,,,agriculture_food; commercial_retail; housing; mixed_use,False
+WI,Brown County,55009000401,False,2,,none,,,,commercial_retail; healthcare; housing; mixed_use,False
+WI,Brown County,55009000800,True,5,C. Reiss coal site riverfront redevelopment; W.E. Hoban (former Green Bay Drop Forge) property; Shipyard redevelopment; Fire station with affordable housing (General Capital Group); C. Reiss site (100 W. Mason Street),construction,50000000.0,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,True
+WI,Brown County,55009000900,True,4,Former Georgia-Pacific mill (500 Day Street),entitled,,,,commercial_retail; hospitality_tourism; housing; industrial_manufacturing; mixed_use,False
+WI,Brown County,55009001200,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WI,Brown County,55009001600,False,4,JBS Neighborhood Development Project,entitled,,,,commercial_retail; housing; mixed_use,False
+WI,Brown County,55009001701,False,2,,none,,,,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Brown County,55009001702,False,5,Gorman & Company 48-unit affordable housing; Elevate (Toonen Development),construction,,,199.0,commercial_retail; housing; industrial_manufacturing; mixed_use,True
+WI,Brown County,55009021303,True,4,Aldon Station; Berkshire-Ashwaubenon Workforce and Senior Housing; Bellin (Emplify) Health Youth and Adolescent Clinic; Odyssey Climbing + Fitness; The Common Place II,construction,,,297.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Buffalo County,55011960200,False,3,Mondovi industrial park,concept,,,,housing; industrial_manufacturing,False
+WI,Columbia County,55021970401,False,2,,none,,,,commercial_retail; industrial_manufacturing,False
+WI,Columbia County,55021970500,True,4,PRE/3 apartments; Albert Street Apartments; Rivers Crossing; Rolling Prairie subdivision,construction,,,280.0,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Crawford County,55023960100,True,4,North Mills subdivision (Site A); Uptown district; Applewood Business Park,entitled,,,17.0,commercial_retail; housing; mixed_use,False
+WI,Crawford County,55023960500,True,3,Port of Prairie du Chien / Dillman Harbor rehabilitation,concept,,,,affordable_housing; commercial_retail; housing; infrastructure,False
+WI,Dane County,55025001200,True,5,"Taking Shape, Our Triangle; Bayview campus redevelopment",construction,,,1200.0,affordable_housing; commercial_retail; housing; mixed_use,True
+WI,Dane County,55025001401,True,5,Alliant Energy Center Exhibition Hall expansion; Veterans Memorial Coliseum redevelopment; Park Badger Redevelopment; Home 2 Suites / Liberty Station / Starbucks,construction,99000000.0,,,affordable_housing; commercial_retail; hospitality_tourism; housing; mixed_use,True
+WI,Dane County,55025001405,False,3,270-unit mixed-use office conversion on Fish Hatchery Road,construction,,,,childcare; commercial_retail; healthcare; housing; mixed_use,False
+WI,Dane County,55025001502,False,2,,none,,,500.0,childcare; commercial_retail; healthcare; housing; mixed_use,False
+WI,Dane County,55025002100,True,4,"Former Oscar Mayer campus redevelopment; Realta Fusion R&D facility; Former Hooper property, 2030 Pennsylvania Ave",financing,,,,affordable_housing; commercial_retail; energy; housing; industrial_manufacturing; mixed_use,True
+WI,Dane County,55025003002,False,4,Former American Family 41-acre office campus; City-owned 3.3-acre shelter site,planning,,,,affordable_housing; housing; mixed_use,True
+WI,Dane County,55025011505,True,4,McHenry; Landing at 818,construction,,,,affordable_housing; housing; mixed_use,False
+WI,Dodge County,55027960300,True,4,Former skilled nursing facility redevelopment (TID 10); City-acquired workforce housing land,planning,,,,affordable_housing; housing,False
+WI,Douglas County,55031021100,True,4,City-owned 2.5-acre affordable housing site; Former car dealership mixed-use site (TID 14),planning,,,20.0,affordable_housing; housing; mixed_use,False
+WI,Dunn County,55033970801,True,5,Estover Terrace; Hygge Properties downtown buildings; 42-acre municipal affordable housing parcel; LumberJax Bakehouse; UW-Stout Innovation Center,construction,27350000.0,,,affordable_housing; childcare; commercial_retail; housing; mixed_use,True
+WI,Eau Claire County,55035001101,True,4,Andante apartments; B7 apartments; Menomonie Food Coop expansion; Haymarket Landing,construction,,,,commercial_retail; housing,True
+WI,Eau Claire County,55035001200,False,3,Sonnentaag Center; Mogensen-Aspenson building,construction,,,,commercial_retail; housing,True
+WI,Fond du Lac County,55039040300,False,4,Former Forest Mall site redevelopment; Former Home Depot renovation; New hospital and clinic,construction,,,,commercial_retail; healthcare; housing,False
+WI,Fond du Lac County,55039040500,True,2,,none,,,,commercial_retail; housing; mixed_use,False
+WI,Fond du Lac County,55039041500,True,4,Sandmar development; Eastown development; STH 23 corridor reconstruction,construction,,,,commercial_retail; hospitality_tourism; housing; industrial_manufacturing; mixed_use,False
+WI,Kenosha County,55059001200,True,5,Kenosha Innovation Neighborhood (KIN); LakeView Technology Academy; Kenosha Innovation Center; State Bank of the Lakes branch,construction,26000000.0,,1300.0,commercial_retail; education_workforce; healthcare; housing; mixed_use; other,True
+WI,Kenosha County,55059001600,False,5,Brass Redevelopment Project (American Brass / Frost sites); Frost Flats; Brass Community School; KTEC school (former grocery); Mixed-use retail and apartment building,construction,6500000.0,,,affordable_housing; commercial_retail; housing; mixed_use,True
+WI,La Crosse County,55063000200,True,5,River Point District; The Driftless (MSP Real Estate); River Point public market,construction,,,800.0,commercial_retail; housing; mixed_use,True
+WI,La Crosse County,55063000900,False,2,,none,,,,affordable_housing; housing; industrial_manufacturing; infrastructure,False
+WI,Langlade County,55067960600,True,3,Duplex development; 18-unit single-family plat,construction,,,18.0,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Langlade County,55067960700,False,2,,none,,,18.0,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Manitowoc County,55071000500,True,4,Maritime Lofts (former Mirro site); Remaining half of former Mirro site; Former Manitowoc Crane facility,construction,1200000.0,,59.0,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,True
+WI,Manitowoc County,55071000600,False,4,Maritime Lofts (former Mirro site),financing,1200000.0,,59.0,commercial_retail; housing; industrial_manufacturing,False
+WI,Manitowoc County,55071005100,False,3,Former Hamilton's property; Former St. Mark's Church and School site,concept,,,,housing; industrial_manufacturing,True
+WI,Marathon County,55073000100,True,5,Foundry on 3rd; Foundry on 3rd phase 2 (former mall); Westside Commons; South Riverfront (Wangard Partners); 11 Scott Street conversion,construction,,,143.0,commercial_retail; housing; mixed_use,True
+WI,Marathon County,55073000400,False,2,,none,,,,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079000101,True,4,Granville Station (former Northridge Mall),planning,,,,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079000102,True,4,Granville Station (former Northridge Mall),planning,,,,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079000501,False,4,"Former Walmart, 10330 W. Silver Spring Dr.; Timmerman Plaza; Silver Spring Dr./Appleton Ave. parcel cluster; Timmerman Airport",planning,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079001200,False,3,City-owned site at N. 60th St. and W. Mill Rd.,concept,,,,commercial_retail; housing; industrial_manufacturing,False
+WI,Milwaukee County,55079002400,False,4,Century City Business Park; Century City Lofts; 3950 N. 35th St. site; Former Perlick factory (3100 W. Meinecke Ave.); Former Master Lock campus,construction,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079004100,True,4,Century City Business Park; Century City Lofts; 3950 N. 35th St. site; Former Perlick factory (3100 W. Meinecke Ave.); Former Master Lock campus,construction,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079004400,True,3,4132 N. Holton St. site; 701 E. Vienna St. site; Riverworks Lofts,construction,,,,commercial_retail; housing; industrial_manufacturing,False
+WI,Milwaukee County,55079004700,True,4,Century City Business Park; 3950 N. 35th St. site; Former grocery store at 35th/North; Former Perlick factory; Former Master Lock campus,construction,,,37.0,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079006300,True,4,Century City Business Park; 3950 N. 35th St. site; Former grocery store at 35th/North; Former Perlick factory; Former Master Lock campus,construction,,,37.0,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079007700,True,5,1504 E. North Ave. workforce housing; Greenwich Park Apartments second tower (Mercy Housing); Wisconsin Paperboard Corporation site,financing,,,53.0,affordable_housing; housing,True
+WI,Milwaukee County,55079008900,True,4,"Century City Business Park; 3950 N. 35th St.; Former Perlick factory, 3100 W. Meinecke Ave.; Former Master Lock campus; Former grocery store at 35th/North",construction,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079009000,True,4,"Century City Business Park / Century City Lofts; 3950 N. 35th St. brownfield site; Former grocery store at 35th/North; Former Perlick factory, 3100 W. Meinecke Ave.; Former Master Lock campus at 32nd/Center",construction,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079009800,True,4,"Century City Business Park / Century City Lofts; 3950 N. 35th St. brownfield site; Former grocery store at 35th/North; Former Perlick factory, 3100 W. Meinecke Ave.; Former Master Lock campus at 32nd/Center",construction,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079009900,True,4,"Century City Business Park / Century City Lofts; 3950 N. 35th St. brownfield site; Former grocery store at 35th/North; Former Perlick factory, 3100 W. Meinecke Ave.; Former Master Lock campus at 32nd/Center",construction,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079012300,True,5,Concordia 27; Advocate Aurora Beacon clinic; Former Doctors Hospital senior housing; State Office Building at 27th/Wisconsin; Tower Theater adaptive reuse,construction,15000000.0,,124.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Milwaukee County,55079013500,True,5,Concordia 27; Advocate Aurora Beacon; Former Doctors Hospital senior housing; Proposed State Office Building; Tower Theater adaptive reuse,construction,15000000.0,,124.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Milwaukee County,55079013700,True,5,Concordia 27; Advocate Aurora Beacon; Former Doctors Hospital senior housing; Proposed State Office Building; Tower Theater adaptive reuse,construction,15000000.0,,124.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Milwaukee County,55079014100,True,4,Fieldhouse Flats; Nature and Culture Museum of Wisconsin; Hillside redevelopment; Bronzeville gateway site at 7th/North,construction,240000000.0,,2300.0,affordable_housing; housing; mixed_use; other,False
+WI,Milwaukee County,55079014800,True,5,Concordia 27; Advocate Aurora Beacon; Former Doctors Hospital senior housing; State Office Building (27th/Wisconsin); Tower Theater redevelopment,construction,15000000.0,,124.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Milwaukee County,55079014900,True,5,Concordia 27; Advocate Aurora Beacon clinic; Former Doctors Hospital senior housing; State Office Building at 27th/Wisconsin; Tower Theater adaptive reuse,construction,15000000.0,,124.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Milwaukee County,55079015700,False,5,"VIA; FORMA; 5th/Virginia industrial-to-housing conversion; Office building, 300 Block of S. Water St.",construction,,,147.0,housing; mixed_use; other,True
+WI,Milwaukee County,55079015800,True,4,"Former Dental Associates site, 1127 S. 16th St.; S. 16th St. at Washington St. site; S. 16th St. at Greenfield Ave. site; W. National Avenue reconstruction",construction,,,,commercial_retail; housing; infrastructure; mixed_use,False
+WI,Milwaukee County,55079016300,True,4,"Former Dental Associates, 1127 S. 16th St.; W. National Avenue reconstruction; S. 16th St. at Washington St. site; S. 16th St. at Greenfield Ave. site",construction,,,,affordable_housing; commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079016500,True,5,2252 S. 1st St. workforce housing (New Land Enterprises); R1VER; Corliss Flats,construction,,,576.0,affordable_housing; commercial_retail; housing; mixed_use,True
+WI,Milwaukee County,55079016600,True,5,2252 S. 1st St. (New Land Enterprises); R1VER; Corliss Flats,construction,,,500.0,affordable_housing; commercial_retail; housing; mixed_use,True
+WI,Milwaukee County,55079016700,False,4,1101-1113 W. Mitchell St.; Modjeska Theatre site; Library relocation into former department store,construction,,,25.0,commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079016800,False,4,Library relocation into former department store; 1101-1113 W. Mitchell St.; Modjeska Theatre,construction,,,25.0,commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079020000,True,3,Former Pick 'n Save; Former cinema,concept,,,,housing; mixed_use,False
+WI,Milwaukee County,55079100100,False,4,Burnham Pointe redevelopment; Wells Fargo branch site (62nd and National); Allis Yards Phase II,planning,80000000.0,,,commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079100300,True,4,Allis Yards / former Allis-Chalmers redevelopment (TID 16); McKinley Park renovation; Health Dept. and Senior Center relocation site,planning,,,,commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079100400,False,4,Element 84; The Rev; Former funeral home makers market; Element 84 next phase,construction,100000000.0,,,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Milwaukee County,55079120202,True,4,Cold Spring Crossing (former Spring Mall),financing,250000.0,,,housing; mixed_use,True
+WI,Milwaukee County,55079180300,False,2,,none,,,,housing; mixed_use,False
+WI,Milwaukee County,55079180500,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079185400,True,4,"Former Sears site, 2100 W. North Ave.; Farmer's market renovation",financing,,,48.0,affordable_housing; commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079185500,False,4,Former Sears site (2100 W. North Ave.); Farmer's market renovation,financing,,,48.0,affordable_housing; agriculture_food; commercial_retail; housing; mixed_use,False
+WI,Milwaukee County,55079185600,True,4,Fieldhouse Flats; Nature and Culture Museum of Wisconsin; Hillside public housing redevelopment; Bronzeville gateway site at 7th/North,construction,240000000.0,,2300.0,affordable_housing; housing; mixed_use,False
+WI,Milwaukee County,55079185700,True,4,Fieldhouse Flats; Nature and Culture Museum of Wisconsin; Hillside redevelopment; 7th/North Bronzeville gateway site,construction,240000000.0,,2300.0,affordable_housing; housing; mixed_use,False
+WI,Milwaukee County,55079186000,False,4,Fieldhouse Flats; Nature and Culture Museum of Wisconsin; Hillside public housing redevelopment; Bronzeville gateway site at 7th/North,construction,240000000.0,,2300.0,affordable_housing; housing; mixed_use,False
+WI,Milwaukee County,55079186200,False,4,King Park infill owner-occupied homes,financing,22500000.0,,,commercial_retail; housing,False
+WI,Milwaukee County,55079186400,True,5,Concordia 27; Advocate Aurora Beacon; Former Doctors Hospital senior housing; Proposed State Office Building; Tower Theater adaptive reuse,construction,15000000.0,,124.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Milwaukee County,55079186500,True,5,VIA (New Land Enterprises); FORMA (New Land Enterprises); W. National Ave. reconstruction; 5th/Virginia industrial-to-housing conversion; 300 Block of S. Water St. office building,construction,,,147.0,affordable_housing; commercial_retail; housing; mixed_use,True
+WI,Milwaukee County,55079186600,True,5,2252 S. 1st St. workforce housing (New Land Enterprises); R1VER; Corliss Flats,construction,,,500.0,affordable_housing; commercial_retail; housing; mixed_use,True
+WI,Milwaukee County,55079186800,True,4,Kneeland Property; St. Mary's Cement site; City Lights development; Stadium District parking-lot conversion,construction,,,,commercial_retail; hospitality_tourism; housing; industrial_manufacturing; mixed_use,False
+WI,Monroe County,55081950600,False,4,Cardinal Glass AI manufacturing expansion; Superior Avenue downtown keystone site,construction,,,,commercial_retail; housing; industrial_manufacturing; mixed_use,True
+WI,Outagamie County,55087011001,False,2,,none,,,,commercial_retail; housing; mixed_use,False
+WI,Outagamie County,55087011104,True,2,,none,,,,commercial_retail; housing; mixed_use,False
+WI,Pierce County,55093960400,True,4,The Sycamore of River Falls; Sycamore II,construction,,60.0,32.0,healthcare; housing,False
+WI,Portage County,55097960300,False,4,Shopko site; Chase Bank site; Associated Bank site; K-Mart redevelopment; WHEDA Housing Tax Credit project,construction,,,140.0,affordable_housing; commercial_retail; hospitality_tourism; housing; mixed_use,False
+WI,Portage County,55097960400,False,4,Shopko site; Chase Bank site; Associated Bank site; K-Mart redevelopment; The Oaks on Maria,construction,71500000.0,,140.0,affordable_housing; commercial_retail; hospitality_tourism; housing; mixed_use,False
+WI,Portage County,55097961000,True,5,Shopko site; Chase Bank site; The Oaks on Maria; Cobblestone Hotel; Great Northern Distilling,construction,,,140.0,affordable_housing; commercial_retail; hospitality_tourism; housing; mixed_use,True
+WI,Portage County,55097961102,False,4,Shopko site; Chase Bank site; Associated Bank site; K-Mart redevelopment; The Oaks on Maria,construction,71500000.0,,140.0,affordable_housing; commercial_retail; hospitality_tourism; housing; mixed_use,False
+WI,Price County,55099970200,False,3,Former paper mill site,concept,,,,hospitality_tourism; housing; industrial_manufacturing,False
+WI,Racine County,55101000200,True,4,725 Lake Avenue (former YMCA site),planning,180000000.0,,1200.0,housing,True
+WI,Racine County,55101000400,True,4,"Former Western Publishing building, 1220 Mound Ave; Walker Manufacturing property, 1129 Michigan Blvd; Lincoln King housing redevelopment",construction,318000000.0,,1800.0,housing; mixed_use,False
+WI,Racine County,55101000500,False,4,Racine Business Center,concept,80000000.0,,525.0,commercial_retail; housing; mixed_use,False
+WI,Racine County,55101000700,False,4,Gold Medal Lofts,construction,160000000.0,,1450.0,housing,False
+WI,Racine County,55101001001,False,4,"Geise School site, 5120 Byrd Avenue",concept,34500000.0,,184.0,housing,False
+WI,Racine County,55101001202,False,4,Belle City Square; 725 Lake Ave site,construction,61000000.0,,340.0,housing; mixed_use,False
+WI,Racine County,55101001302,False,3,,none,180000000.0,,1165.0,commercial_retail; housing,True
+WI,Racine County,55101002900,True,5,233 Lake Avenue (Hovde Properties); 608 Wisconsin Avenue mixed-use; Water Street TOD; MARK rail,construction,490000000.0,,2200.0,housing; infrastructure; mixed_use,True
+WI,Rock County,55105001000,True,5,Former GM/JATCO site; SHINE Technologies Chrysalis facility; City-owned 4.75-acre parcel; Town Square / Festival Street improvements,construction,1000000000.0,,,energy; housing; industrial_manufacturing; mixed_use,True
+WI,Rock County,55105001500,True,4,ABC Supply stadium; Ho-Chunk Nation casino and entertainment center; Wright & Wagner Lofts; One Beloit,construction,30000000.0,1500.0,,housing; mixed_use,False
+WI,Rock County,55105001700,False,4,Ho-Chunk Nation casino and entertainment center; ABC Supply stadium; Wright & Wagner Lofts,construction,30000000.0,1500.0,,housing; mixed_use,True
+WI,Sauk County,55111001002,True,2,,none,,,,affordable_housing; housing,False
+WI,Sawyer County,55113100300,True,4,Trailview Cottages,construction,,,,commercial_retail; housing; mixed_use,True
+WI,Sawyer County,55113100700,False,2,,none,,,,commercial_retail; hospitality_tourism; housing; industrial_manufacturing,False
+WI,Sawyer County,55113940001,False,2,,none,,,,affordable_housing; commercial_retail; hospitality_tourism; housing; infrastructure; mixed_use,True
+WI,Shawano County,55115100400,False,5,Shawano County government center; Airport hangar expansion; 8 Pine BMO Building / downtown expansion; Housing north of Green Bay Street,construction,200000000.0,,80.0,commercial_retail; housing; infrastructure; mixed_use; other,True
+WI,Shawano County,55115100500,True,5,Charter Manufacturing Project Firefly; SCS 200-unit multi-family; Premier Shawano 60; Jason Tadych multi-family; Ruesch Road duplexes,construction,200000000.0,,200.0,commercial_retail; housing; industrial_manufacturing,True
+WI,Vernon County,55123960100,True,4,Habitat for Humanity 10-home workforce housing; Tinker's Bluff subdivision; Hillsboro North Industrial Park,construction,,,10.0,commercial_retail; housing; industrial_manufacturing,True
+WI,Walworth County,55127000400,True,5,Eminent Development TID #12 mixed-use; Stonehaven 14 single-family homes; Summerset Marine manufacturing project; Slater property 128-unit apartments; Business Park Lot 1B,financing,,80.0,128.0,affordable_housing; commercial_retail; housing; industrial_manufacturing; mixed_use,True
+WI,Walworth County,55127000501,False,3,Starbucks; Dollar Tree; Aldi grocery store,construction,,,,commercial_retail; housing; mixed_use,True
+WI,Washburn County,55129950501,False,2,,none,,,,affordable_housing; commercial_retail; housing; mixed_use,False
+WI,Waukesha County,55133202700,True,4,321 Bank Street redevelopment,entitled,,500.0,192.0,commercial_retail; housing; mixed_use,True
+WI,Winnebago County,55139000200,False,4,Cabrini School Lofts; Pratt Trail,construction,,,,affordable_housing; commercial_retail; hospitality_tourism; housing,False
+WI,Winnebago County,55139000501,True,4,Park Plaza Mall / City Center; Oshkosh Northwestern building boutique hotel; The Grand Oshkosh improvements; Mackson Corners; Brio building,construction,,,83.0,commercial_retail; hospitality_tourism; housing; mixed_use,False
+WI,Winnebago County,55139000502,True,4,The Corridor Project; Habitat for Humanity curb appeal event,construction,,24.0,55.0,affordable_housing; childcare; commercial_retail; housing; mixed_use,False
+WI,Winnebago County,55139000700,False,4,UWO campus redevelopment; Read Elementary HVAC renovations,planning,12000000.0,,,education_workforce; housing,False
+WI,Winnebago County,55139001200,True,4,ThedaCare Medical Center; MK Lofts; Boatworks; White Label Lofts; 713 S Main St. site,construction,,,49.0,affordable_housing; commercial_retail; healthcare; housing; mixed_use,True
+WI,Winnebago County,55139002900,True,3,Former paper mill site; Menasha Lock site,planning,,,,commercial_retail; housing; industrial_manufacturing; mixed_use,False
+WI,Winnebago County,55139003701,False,2,,none,,,,affordable_housing; commercial_retail; housing; industrial_manufacturing,False
+WI,Wood County,55141010300,False,1,,none,,,,housing,False
+WI,Wood County,55141011000,False,4,RCH building (1st Street North); Triangle Block; Bridgewater Development; East Commerce Center; Biron Industrial Park,construction,,,,commercial_retail; hospitality_tourism; housing; industrial_manufacturing; mixed_use,False
+WI,Wood County,55141011200,True,3,"Downtown mall civic redevelopment (YMCA, Boys and Girls Club, VA Clinic); Mary's Place",construction,,,,affordable_housing; commercial_retail; housing,False
+WI,Wood County,55141011400,False,3,Pizza Ranch; Woodlands Business Park,planning,,,,commercial_retail; housing,True

@@ -104,6 +104,8 @@ const wiSpec2 = sel.narrative_model_wi?.terms?.find((t: any) => t.term === 'is_o
 const waSpec = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'nar_specificity');
 const waOz1 = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'is_oz1');
 const waRural = rateOf(sel.wa_rural_applicants, true);
+const prof = sel.narrative_profile;
+const share = (k: string) => p100(prof?.sector_share?.[k] ?? null);
 const narrDone = (sel.intercoder?.n ?? 0) >= 15 && sel.narrative_model && !sel.narrative_model.error;
 
 const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
@@ -416,6 +418,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
           </tbody>
         </table>
       </div>
+      <p class="text-xs text-oz-neutral-500 mb-3">Wisconsin's ranks cover only the few applicants who submitted more than one tract; read that row as a hint, not a rate.</p>
       <p class="text-sm text-oz-neutral-700 mb-6">
         A submitter with one tract ranks it first by default, so the cleaner test is submitters who ranked
         three or more. In Alabama ({grad.AL.submitters} such submitters) their first choices were designated{' '}
@@ -514,8 +517,36 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
             status still mattered after all of this (odds ratio {wiSpec2.odds_ratio} in Wisconsin,{' '}
             {waOz1.odds_ratio} in Washington).
           </p>
+          {prof && (
+            <p class="text-sm text-oz-neutral-700 mb-3">
+              What the applications proposed leaned toward housing and commercial real estate. Housing appears in{' '}
+              {share('housing')} of the {prof.n} applications (affordable housing specifically in {share('affordable_housing')}),
+              retail or commercial space in {share('commercial_retail')} and mixed use in {share('mixed_use')}, against
+              manufacturing in {share('industrial_manufacturing')}, health care in {share('healthcare')}, energy in{' '}
+              {share('energy')}, child care in {share('childcare')} and agriculture or food in {share('agriculture_food')}.
+              Only {prof.community_benefit_total} of {prof.n} applications said anything about anti-displacement, local
+              hiring, community benefits or residents shaping the projects, and those that did were chosen no more often.
+            </p>
+          )}
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            A named project in an application is a claim made to win designation, not a commitment. Nothing in the
+            record shows whether these projects are financed, or whether they will use OZ capital; the tract-level
+            reports Treasury has proposed under § 6039K are the first source that could answer that. The projects
+            each Washington and Wisconsin applicant named, as coded, are in{' '}
+            <a href="/data/oz2-application-projects-wa-wi.csv" class="text-oz-blue underline">oz2-application-projects-wa-wi.csv</a>{' '}
+            (one row per tract: designated or not, specificity, named projects, stage, and any dollar, job or
+            housing-unit figures the applicant stated, unverified).
+          </p>
+          <p class="text-sm text-oz-neutral-700 mb-6">
+            The map is set until {fmt(DATES.designationsExpire)}, so this is mostly a guide to reading it. In a
+            designated tract, the application is the public record of what the locality told the state it would
+            build: a starting point for a planner pitching investors, and something residents and community groups
+            can ask sponsors to account for. In a tract that applied and was not chosen, it is a list of projects that
+            now need other financing. And if the next designation cycle works like this one, it will favor
+            applications that name a site, show who is behind it, and sit at the top of the locality's own list.
+          </p>
           <p class="text-xs text-oz-neutral-500 mb-6">
-            Coding: four coders working from a written codebook, blind to outcomes, with items shuffled. Twenty
+            Coding: the narratives were coded by AI (four Claude agents) working from a written codebook, blind to outcomes, with items shuffled; no person re-coded them. Twenty
             narratives were coded twice; the coders agreed on {p100(ic.named_project)} of named-project calls,{' '}
             {p100(ic.stage)} of stage calls and were within one point on specificity {p100(ic.specificity_within_1)}{' '}
             of the time. Coders differed on whether a named transit or road project counts as a project, which
@@ -783,6 +814,8 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
       <h2 class="text-xl font-semibold mb-3">Data and method<a href="#data" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
       <p class="text-sm text-oz-neutral-700 mb-3">
         <a href="/data/oz2-designations-2027.csv" download class="text-oz-blue underline">Download every eligible tract with its designation status and indicators (CSV)</a>.
+        Projects named in Washington and Wisconsin applications, as coded:{' '}
+        <a href="/data/oz2-application-projects-wa-wi.csv" download class="text-oz-blue underline">oz2-application-projects-wa-wi.csv</a>.
       </p>
       <ul class="text-xs text-oz-neutral-600 space-y-1.5 list-disc list-inside">
         <li>Designations and eligibility: Treasury Office of Tax Policy, 2027 QOZ designations and eligible LICs files, dated {fmt(DATES.designationsPublished)}. Poverty and income ratios are Treasury's own (ACS 2020–2024).</li>

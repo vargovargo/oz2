@@ -1595,6 +1595,34 @@
    "rate": 1.0
   }
  ],
+ "narrative_profile": {
+  "n": 254,
+  "sector_share": {
+   "housing": 0.87,
+   "affordable_housing": 0.39,
+   "commercial_retail": 0.65,
+   "mixed_use": 0.57,
+   "industrial_manufacturing": 0.3,
+   "hospitality_tourism": 0.15,
+   "infrastructure": 0.13,
+   "healthcare": 0.12,
+   "energy": 0.07,
+   "childcare": 0.05,
+   "education_workforce": 0.04,
+   "agriculture_food": 0.03
+  },
+  "community_benefit": {
+   "WA": {
+    "n": 123,
+    "with": 18
+   },
+   "WI": {
+    "n": 131,
+    "with": 12
+   }
+  },
+  "community_benefit_total": 30
+ },
  "il_recommenders": {
   "Illinois_EDC_Recommended": [
    {

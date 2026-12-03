@@ -138,6 +138,60 @@ def narrative_features() -> pd.DataFrame:
     return agg
 
 
+def coded_items() -> pd.DataFrame:
+    """Item-level codes (first coder where double-coded), joined to tract keys."""
+    recs = [json.loads(l) for f in sorted((P / "coding").glob("coded_batch*.jsonl"))
+            for l in f.read_text().splitlines() if l.strip()]
+    c = pd.DataFrame(recs).drop_duplicates("item_id", keep="first")
+    key = pd.read_csv(P / "coding" / "item_key.csv", dtype={"geoid": str})
+    return key.merge(c, on="item_id", how="inner")
+
+
+SECTORS = ["housing", "affordable_housing", "commercial_retail", "mixed_use", "industrial_manufacturing",
+           "hospitality_tourism", "infrastructure", "healthcare", "energy", "childcare",
+           "education_workforce", "agriculture_food"]
+
+
+def narrative_profile(n: pd.DataFrame) -> dict:
+    """What the analysed applications contained: sector shares and community-benefit language."""
+    c = coded_items()
+    c = c[c.geoid.isin(set(n.geoid))]
+    per_tract = c.groupby(["state", "geoid"]).sectors.agg(lambda s: set(x for l in s for x in l)).reset_index()
+    total = len(per_tract)
+    prof = {"n": total,
+            "sector_share": {s: r(per_tract.sectors.map(lambda x: s in x).mean(), 2) for s in SECTORS},
+            "community_benefit": {st: {"n": int(len(g)), "with": int(g.nar_community.astype(bool).sum())}
+                                  for st, g in n.groupby("state")}}
+    prof["community_benefit_total"] = sum(v["with"] for v in prof["community_benefit"].values())
+    return prof
+
+
+def export_application_projects(pf: pd.DataFrame) -> None:
+    """Public CSV: per tract, the projects WA and WI applicants named, as coded. Claims, not verified."""
+    c = coded_items()
+    c = c[c.geoid.isin(set(pf.geoid))]
+    status = pf.set_index("geoid")[["y"]].rename(columns={"y": "designated"})
+    names = pd.read_parquet(ROOT / "data" / "oz2_tracts.parquet", columns=["geoid", "county_name"]).set_index("geoid")
+    g = c.groupby(["state", "geoid"])
+    df = pd.DataFrame({
+        "specificity_1_5": g.specificity.max(),
+        "named_projects": g.project_names.agg(lambda s: "; ".join(dict.fromkeys(x for l in s for x in l))),
+        "most_advanced_stage": g.stage.agg(lambda s: max(s, key=["none", "concept", "planning", "entitled",
+                                                                  "financing", "construction"].index)),
+        "investment_stated_usd": g.dollar_amount_usd.max(),
+        "jobs_stated": g.jobs_stated.max(),
+        "housing_units_stated": g.housing_units_stated.max(),
+        "sectors": g.sectors.agg(lambda s: "; ".join(sorted(set(x for l in s for x in l)))),
+        "developer_or_investor_named": g.developer_or_investor_named.max(),
+    }).reset_index()
+    df = df.join(names, on="geoid").join(status, on="geoid")
+    df["designated"] = df.designated.astype(bool)
+    df = df[["state", "county_name", "geoid", "designated", "specificity_1_5", "named_projects", "most_advanced_stage",
+             "investment_stated_usd", "jobs_stated", "housing_units_stated", "sectors", "developer_or_investor_named"]]
+    df.sort_values(["state", "county_name", "geoid"]).to_csv(
+        ROOT / "public" / "data" / "oz2-application-projects-wa-wi.csv", index=False)
+
+
 def intercoder() -> dict:
     """Agreement on the 20 items coded twice (batch 1 vs batch 4)."""
     f1, f4 = P / "coding" / "coded_batch1.jsonl", P / "coding" / "coded_batch4.jsonl"
@@ -290,6 +344,8 @@ def main() -> None:
         # WA designated every rural applicant (perfect separation), so is_rural is left out here.
         out["narrative_model_wa"] = logit(wa_n, "y", ["nar_specificity", "is_oz1"], fe=False)
         out["wa_rural_applicants"] = rate_by(pf[pf.state == "WA"], "is_rural")
+        out["narrative_profile"] = narrative_profile(n)
+        export_application_projects(pf)
 
     # Illinois: who recommended, and the state's stated reasons
     il = rec[rec.source == "il_rec_survey"].copy()

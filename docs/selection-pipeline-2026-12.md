@@ -43,3 +43,47 @@ Shown on `/designations#pipeline`. Numbers below come from `data/pipeline/select
   local capacity, which is what states may really have been choosing.
 - Rural tracts did worse among ranked submissions in AL/SC/AR (OR 0.32, `stage2_model_ranked_states`); not
   yet explained.
+
+## Quality-gate reviews (2026-12-03)
+
+The three project skills (`skills/oz2-*/SKILL.md`) applied to `/designations#pipeline`.
+
+**oz2-local-planner — Refine → Ship after fixes.** Works: the findings translate into
+things a planner can act on: name a site, rank your own submissions, bring a co-sponsor, show
+the TIF district. The specificity table uses a plain five-step scale, and every rate gives its n.
+Gaps fixed: the section never said what the findings mean now that the map is set, so a closing
+paragraph was added (what the application is good for in a designated tract, in one that applied
+and was not chosen, and in the next cycle). Wisconsin's #1-rank row (n = 8) gets a small-sample note.
+Not fixed: no example narratives side by side (a strong one and a weak one). Quoting local
+applications is fine because they are public records, but picking examples is an editorial call
+for Jason.
+
+**oz2-impact-investor — Refine → Ship after fixes.** Works: it separates raw eligibility from
+pipeline more directly than anything else on the site, which is this reader's first priority, and
+it finds a private-partner signal (FL commercial submitters, SC developer co-submitters).
+Gaps fixed: the projects themselves were not available, so `public/data/oz2-application-projects-wa-wi.csv`
+now lists them (254 tracts: designated or not, specificity, named projects, stage, stated dollars, jobs
+and units, sectors), written by `analyze_selection_pipeline.py`. Honesty gap fixed: a named project is
+a claim made to win designation, and nothing shows it is financed or will use OZ capital. The page
+now says so and points to § 6039K reporting as the first source that could answer it. Not fixed:
+the sector mix of applications is not compared with OZ 1.0 investment, and there is no market or
+exit-liquidity read.
+
+**oz2-community-matchmaker — Refine → Ship after fixes.** Works: it reports flatly that
+commercial co-submitters helped. It describes Illinois's local recommendations as having
+little pull. It does not frame designation as a win.
+Gaps fixed:
+- The section never said what the applications proposed, or how often they addressed
+  residents. It now gives the sector shares: housing 87%, retail 65%, manufacturing 30%,
+  child care 5%.
+- It now says that 30 of 254 applications mentioned anti-displacement, local hiring or
+  community benefits, and that those applications were chosen no more often.
+- It now frames the application as a public record that residents can hold sponsors to.
+- The coding note now discloses that the coders were AI agents. "Four coders" would have
+  implied people.
+
+Not fixed:
+- No displacement or CBA tools in this section. Those stay on how-to-advocate.
+- The submitter data cannot show whether community organizations, as opposed to governments
+  and developers, put tracts forward. Only Florida records submitter type, and its categories
+  do not separate out nonprofits.
