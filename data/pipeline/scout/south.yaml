@@ -1,0 +1,525 @@
+# Disclosure scout: South (12 states). Step 1 of docs/project-pipeline-plan-2026-12.md.
+# Every fact carries a URL. "unknown" means not confirmed. Quotes are verbatim from the page
+# fetched (curl), except where notes say "search snippet" (lower confidence).
+
+- state: West Virginia
+  slug: west-virginia
+  disclosure_tier: partial
+  confidence: high
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "This collaboration should demonstrate how the region will work together to support investment
+    in the nominated tract, tying submissions to current projects, industry priorities, and community
+    plans to strengthen the case for designation." ... "Advance Project Readiness. Communities should
+    prioritize tracts where private capital can realistically deploy in 24–48 months"
+  application_urls:
+    - https://westvirginia.gov/wp-content/uploads/2026/05/Pub_OZ_Stakeholder_Flyer-DEVO.pdf
+    - https://westvirginia.gov/oz
+  published_urls:
+    - url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+      format: web press release (2026-11-05)
+      fields: list of 32 counties; quotes from local officials naming sites and projects
+      description: Governor's certification release. Names counties, not tracts, plus about 10 named sites or projects in quotes from county officials.
+    - url: https://westvirginia.gov/opportunity-zones/
+      format: web page + map image (webp) + fact sheet
+      fields: tract map only (image); no project fields
+      description: >-
+        Says "Please reach out to our local economic development authorities for more information on
+        West Virginia's OZ projects". Projects exist but are held locally.
+  named_projects:
+    - name: Capon Bridge Industrial and Technology Park (Route 50 corridor, Smokey Hollow Road)
+      place: Hampshire County
+      quote: "Our Route 50 corridor, anchored by the Capon Bridge Industrial and Technology Park on Smokey Hollow Road, serves as a vital eastern front door"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: 30.9-acre industrial riverfront site (2.7M sq ft, rail/river/I-77/US-50)
+      place: Wood County (Parkersburg area)
+      quote: "a monumental 30.9-acre, 2.7-million-square-foot industrial riverfront site with direct rail, river, and I-77/US-50 access"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: 714 Market Street and Campbell Plaza
+      place: Wood County, downtown (Parkersburg)
+      quote: "historic downtown assets like 714 Market Street and Campbell Plaza"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Workforce housing; central business district; historic Elk City; Kanawha River industrial areas
+      place: Kanawha County (Charleston)
+      quote: "Whether we're creating workforce housing, bringing new investment to our central business district and historic Elk City, or reinforcing our industrial powerhouse investment areas along the Kanawha River"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Waldo Hotel and Goff Building rehabilitation
+      place: Clarksburg, Harrison County
+      quote: "rehabilitate historic landmarks like the Waldo Hotel and Goff Building, driving new commerce and vibrant downtown living to Clarksburg"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Glen Elk and Pinnickinnick rail corridor industrial properties
+      place: Harrison County
+      quote: "In our Glen Elk and Pinnickinnick rail corridors, we have over a dozen prime industrial properties ready for modern manufacturing and distribution tenants."
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Beech Bottom Industrial Park; downtown Weirton buildings
+      place: Brooke and Hancock counties
+      quote: "From expanding industry at Beech Bottom Industrial Park to bringing buildings back into productive use in downtown Weirton"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Planned $5 million Family Activity Center; White Sulphur Springs / Greenbrier State Forest outdoor recreation
+      place: Greenbrier County
+      quote: "From expanding our outdoor recreation economy in White Sulphur Springs and Greenbrier State Forest to developing a planned $5 million Family Activity Center"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Greenbrier Valley Airport and county industrial park (I-64 / airport corridor)
+      place: Greenbrier County
+      quote: "Anchored by the Greenbrier Valley Airport and the county's dedicated industrial park, these tracts represent a great opportunity for aviation, advanced logistics, and industrial growth."
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+    - name: Richwood Avenue corridor redevelopment; East End Village housing; downtown Morgantown
+      place: Morgantown, Monongalia County
+      quote: "generate investment for redevelopment of the Richwood Avenue corridor, develop housing in the East End Village, rejuvenate downtown Morgantown"
+      url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+  selection_criteria_quote: >-
+    "Priority was given to areas with strong potential for business investment, infrastructure
+    development, and long-term job creation."
+  selection_criteria_url: https://westvirginia.gov/governor-morrisey-announces-52-new-opportunity-zones-to-attract-private-investment-create-jobs-across-west-virginia/
+  records_request:
+    agency: West Virginia Department of Economic Development (WVDED), which reviewed nominations from local EDAs, county commissions and regional planning councils
+    route_url: unknown
+    statute: West Virginia Freedom of Information Act (W. Va. Code § 29B-1-1 et seq.)
+  hosts_needed: []
+  notes: >-
+    Nominating entities were limited to local EDAs, county commissions and regional planning
+    councils; the nominations they sent WVDED (May 1 to July 1, 2026) are the full project record and
+    are not published. The release names about 10 projects/sites in 8 counties (Hampshire, Wood,
+    Kanawha, Harrison, Brooke/Hancock, Greenbrier, Monongalia, plus Berkeley and McDowell without
+    named sites). Places are named but not tracts, so tract matching needs geocoding (e.g. 714 Market
+    St, Parkersburg; Waldo Hotel, Clarksburg). Secondary nomination records likely sit with county
+    commissions and EDAs (local agendas). Good harvest target and FOIA candidate.
+  last_checked: 2026-12-02
+
+- state: North Carolina
+  slug: north-carolina
+  disclosure_tier: requestable
+  confidence: high
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "Consider tracts with economic development projects underway with additional investment needed
+    when the OZ 2.0 designations are in effect." ... "Prioritize tracts supported by documented local
+    plans and/or recent investments for community revitalization, industrial site redevelopment,
+    mixed-use projects" ... "identified sites targeted for significant housing development"
+  application_urls:
+    - https://www.commerce.nc.gov/file-opportunity-zone-20-nomination-form
+    - https://www.commerce.nc.gov/news/press-releases/2026/04/29/nc-commerce-invites-public-feedback-help-identify-new-opportunity-zones-north-carolina
+    - https://www.commerce.nc.gov/news/press-releases/2026/06/04/nc-commerce-extends-public-comment-period-help-identify-new-opportunity-zones-north-carolina
+  published_urls:
+    - url: https://www.commerce.nc.gov/2026-opportunity-zone-designations
+      format: web table + CSV export (files.nc.gov)
+      fields: county, 11-digit tract GEOID only
+      description: List of 204 certified tracts. No project fields.
+    - url: https://experience.arcgis.com/experience/26cc091a629944b8b145f90f850bbce4
+      format: ArcGIS Experience map
+      fields: unknown (www.arcgis.com / experience.arcgis.com not reachable)
+      description: Approved census tracts map.
+  named_projects:
+    - name: Downtown South (Kane Realty)
+      place: Raleigh, Wake County
+      quote: "Triangle projects such as Kane Realty's potential Downtown South project and the Maeve apartment tower in Raleigh (search snippet of Axios, not a governor release)"
+      url: https://www.axios.com/local/raleigh/2026/07/16/north-carolina-opportunity-zone-designation-nomination-projects-investment
+    - name: Maeve apartment tower
+      place: Raleigh, Wake County
+      quote: "(same Axios snippet as above; not confirmed to be in a nominated tract)"
+      url: https://www.axios.com/local/raleigh/2026/07/16/north-carolina-opportunity-zone-designation-nomination-projects-investment
+  selection_criteria_quote: >-
+    Three guidelines: "Business Development and Job Creation", "Strategic Local Revitalization",
+    "Pathways to Increased Housing Supply in High Need Areas". Allocation: every county with an
+    eligible tract gets at least one; "The remaining 109 census tracts will be distributed across the
+    85 counties with at least two eligible tracts based on their county's population."
+  selection_criteria_url: https://www.commerce.nc.gov/data-tools-reports/opportunity-zones-north-carolina
+  records_request:
+    agency: NC Department of Commerce (Excel nomination/feedback forms emailed to OZ-Feedback@commerce.nc.gov; 340 nominations received per trade press)
+    route_url: "mailto:publicrecords@commerce.nc.gov (per search snippet; confirm)"
+    statute: North Carolina Public Records Act (N.C.G.S. Chapter 132)
+  hosts_needed:
+    - files.nc.gov
+    - experience.arcgis.com
+    - www.arcgis.com
+    - www.axios.com
+    - www.tradeandindustrydev.com
+    - centralina.org
+  notes: >-
+    Excel form (OZ-Nomination-Form_asPublished_043026.xlsx) hosted on files.nc.gov, which is blocked,
+    so its fields could not be read. Counties (board chair or county manager) and mayors/town managers
+    could submit or co-sponsor; Commerce said it would convene county and municipal leaders where
+    submissions conflicted. Trade & Industry Development (search snippet) reports "340 nominations
+    during the public comment period" and the cap rising 202 -> 204 after Treasury added six eligible
+    tracts. A records request for all 340 Excel forms plus Commerce's recommendation memo to Governor
+    Stein is the highest-value ask. Axios (2026-07-16) headline "North Carolina picks new Opportunity
+    Zones that could attract billions" may contain more named projects; not readable here.
+  last_checked: 2026-12-02
+
+- state: South Carolina
+  slug: south-carolina
+  disclosure_tier: requestable
+  confidence: high
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "Strong nominations will contain the following: Clear primary and secondary use for the tract
+    (i.e., real estate, manufacturing, housing, healthcare), as well as targeted industries;
+    Well-defined rationale for proposed tract vs. other tracts in your territory; Examples may include
+    available sites, underutilized workforce or past successful projects"
+  application_urls:
+    - https://www.sccommerce.com/opportunity-zone-submission
+    - https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-05/SC_Opportunity_Zones_Webinar_PresentationMay_2026_COMP.pdf?VersionId=3DG5Jo7Mj43vs3reedY.KvFv0bQSDWzN
+  published_urls:
+    - url: https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-11/Tracts%20by%20County%2010.21.26.pdf?VersionId=XrqIWZrDYVTnO1S2Z48WRh1LV9Arknfs
+      format: PDF (3 pages)
+      fields: county, census tract GEOID, rural status, eligible (Y), recommendation (all "A")
+      description: 113 approved tracts. No project fields.
+    - url: https://www.sccommerce.com/opportunity-zone
+      format: web page
+      fields: n/a
+      description: "Governor McMaster submitted his nominations ... on September 23, 2026, and revised on October 20, 2026."
+  named_projects: []
+  selection_criteria_quote: >-
+    Commerce would "Catalogue key infrastructure and investment activity that may influence
+    Opportunity Zone potential, including: Market-ready industrial sites and megasites; Utility
+    infrastructure; Transportation infrastructure; Broadband availability; Housing development
+    activity" and "Identify centers of economic growth aligned with South Carolina's economic
+    development strategy."
+  selection_criteria_url: https://s3.amazonaws.com/cdn.sccommerce.com/sccommerce-prod-public/2026-05/SC_Opportunity_Zones_Webinar_PresentationMay_2026_COMP.pdf?VersionId=3DG5Jo7Mj43vs3reedY.KvFv0bQSDWzN
+  records_request:
+    agency: South Carolina Department of Commerce (OZ working group with the Governor's Office; KPMG assisted)
+    route_url: https://www.sccommerce.com/sites/default/files/2024-03/FOIA%20Procedures%20Fee%20Schedule_UPDATED_2024_0.pdf
+    statute: South Carolina Freedom of Information Act (S.C. Code § 30-4-10 et seq.)
+  hosts_needed: []
+  notes: >-
+    The webinar deck says that by July 1, 2026 Commerce would give the Governor "A list of census
+    tracts recommended for nomination", "An executive summary and ranking of nominated tracts" and
+    "A list of 10% of eligible tracts with high potential that were not recommended for nomination."
+    Those three documents plus the portal submissions (ranked tracts with narratives; anyone could
+    submit) are the exact records to name in a FOIA request (FOIA@sccommerce.com per the procedures
+    PDF; confirm). KPMG site-selection staff supported the review. The SC Recommendation column value
+    "A" is undefined on the PDF.
+  last_checked: 2026-12-02
+
+- state: Georgia
+  slug: georgia
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    Not confirmed from a primary page (the nomination portal is not reachable). DCA describes its
+    methodology as "a combination of local nominations, a quantitative model to determine the tracts
+    most likely to spur development, and existing statewide priorities."
+  application_urls:
+    - https://gaoznominations.powerappsportals.com/
+  published_urls:
+    - url: https://dca.georgia.gov/document/fact-sheets/georgia-federal-opportunity-zone-20-submissions/download
+      format: PDF (dated 09/28/2026)
+      fields: county, GEOID, census tract, rural (Yes/No)
+      description: Full list of nominated tracts. No project fields.
+    - url: https://georgia-dca.maps.arcgis.com/apps/instant/sidebar/index.html?appid=e0678dd401c9418c8b86a4e5a517c085
+      format: ArcGIS Instant App
+      fields: unknown (arcgis.com hosts not reachable)
+      description: >-
+        "Georgia Opportunity Zone 2.0 Designations Map (Approved by U.S. Treasury October 2026)".
+        Worth checking the layer's attribute fields from a machine that can reach ArcGIS.
+  named_projects:
+    - name: Gwinnett Place Mall redevelopment
+      place: Gwinnett County (Duluth area)
+      quote: "Georgia also nominated 13 census tracts in Gwinnett County, including land that houses Gwinnett Place Mall, which the county has targeted for a major mixed-use redevelopment (Bisnow, search snippet; not a governor release)"
+      url: https://www.bisnow.com/news/atlanta/opportunity-zones/gwinnett-place-mall-project-stands-to-benefit-from-georgia-opportunity-zone-picks
+  selection_criteria_quote: >-
+    "The State of Georgia's methodology utilized a combination of local nominations, a quantitative
+    model to determine the tracts most likely to spur development, and existing statewide priorities."
+  selection_criteria_url: https://dca.georgia.gov/financing-tools/incentives/federal-opportunity-zones/georgia-federal-opportunity-zones-20-program
+  records_request:
+    agency: Georgia Department of Community Affairs (DCA); consultant Guidehouse ran stakeholder engagement and portal walkthroughs
+    route_url: "DCA GovQA open records portal (per search snippet; exact URL not confirmed)"
+    statute: Georgia Open Records Act (O.C.G.A. § 50-18-70 et seq.)
+  hosts_needed:
+    - gaoznominations.powerappsportals.com
+    - georgia-dca.maps.arcgis.com
+    - www.arcgis.com
+    - www.bisnow.com
+    - governor.georgia.gov
+  notes: >-
+    The Power Apps portal took one submission per tract (per state_metadata.yaml, not reconfirmed);
+    because it is a Dataverse-backed portal, DCA should be able to export all submissions as a table,
+    which makes a narrow, cheap records request. Also request the "quantitative model" (inputs,
+    weights, scores per tract). No governor release naming projects found.
+  last_checked: 2026-12-02
+
+- state: Kentucky
+  slug: kentucky
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: "yes"
+  asked_quote: >-
+    KACo (search snippet): "Evaluation criteria include: Infrastructure and public safety access, Site
+    readiness, Alignment with statewide and regional strategy, Market demand and investment potential,
+    Highest and best use rationale". Cabinet page: "Where should development be channeled to support
+    existing economic development projects or a planned need for future growth"
+  application_urls:
+    - https://cedky.com/cdn/12334_OZ_2_-_Kentucky_Application.xlsx
+    - https://cedky.com/cdn/12334_OZ_2_-_Kentucky_Application_Criteria_and_Guidance.docx
+    - https://newkentuckyhome.ky.gov/Locating_Expanding/KYoz
+  published_urls:
+    - url: https://cedky.com/cdn/12334_OpportunityZone_tracts.xlsx
+      format: XLSX
+      fields: unknown (cedky.com blocked)
+      description: '"the full list of Opportunity Zone 2.0 tracts submitted for recommendation by Gov. Beshear"'
+  named_projects: []
+  selection_criteria_quote: >-
+    "Infrastructure and public safety access, Site readiness, Alignment with statewide and regional
+    strategy, Market demand and investment potential, Highest and best use rationale" (KACo, search
+    snippet)
+  selection_criteria_url: https://kaco.org/articles/opportunity-zone-20-application-open-for-county-governments/
+  records_request:
+    agency: Kentucky Cabinet for Economic Development (applications emailed to the Cabinet; page now says accepted until June 12, 2026)
+    route_url: https://newkentuckyhome.ky.gov/Home/Transparency
+    statute: Kentucky Open Records Act (KRS 61.870 to 61.884)
+  hosts_needed:
+    - cedky.com
+    - kaco.org
+    - www.klc.org
+  notes: >-
+    The application is an XLSX, so the returns are structured; ask for every completed application
+    workbook and the Cabinet's scoring. The records email CEDOpenRecords@ky.gov appeared in a search
+    snippet (unconfirmed). A July 2026 AG decision (26-ORD-307) shows the Cabinet contests requests on
+    burden, so keep the request narrow. No Beshear release naming projects found.
+  last_checked: 2026-12-02
+
+- state: Alabama
+  slug: alabama
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    Nomination Guide, Main Nomination Form and Tract Nomination Schedule (per state_metadata.yaml) are
+    no longer posted. ADECA now says only that the process "included local recommendations for
+    Opportunity Zones in Alabama's counties."
+  application_urls:
+    - https://adeca.alabama.gov/opportunityzones/
+  published_urls:
+    - url: https://adecagis.alabama.gov/ozones/
+      format: interactive map (ADECA GIS)
+      fields: unknown (host blocked)
+      description: Map of the 141 tracts.
+  named_projects: []
+  selection_criteria_quote: >-
+    "The updated program uses current economic and demographic data to identify communities in need
+    of investment, with a focus on supporting rural areas, underserved communities, and areas with
+    significant economic development potential."
+  selection_criteria_url: https://adeca.alabama.gov/opportunityzones/
+  records_request:
+    agency: Alabama Department of Economic and Community Affairs (ADECA), which received nomination forms at OpportunityZones@adeca.alabama.gov
+    route_url: unknown
+    statute: Alabama Open Records Act (Code of Ala. § 36-12-40)
+  hosts_needed:
+    - adecagis.alabama.gov
+    - governor.alabama.gov
+    - www.alreporter.com
+  notes: >-
+    Governor Ivey's November 2026 release (blocked) reports 141 tracts, 65 rural and 76 non-rural, in
+    66 counties; search snippets show no named projects. The 2026 Nomination Guide and forms were
+    removed from the ADECA page, so the form fields are unconfirmed. Ask ADECA for the forms and
+    tract schedules received, and any scoring.
+  last_checked: 2026-12-02
+
+- state: Virginia
+  slug: virginia
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    County feedback (due March 2) and a stakeholder survey (closed April 27, 2026) per
+    state_metadata.yaml; survey questions not found.
+  application_urls:
+    - https://www.vaco.org/?p=92495
+  published_urls:
+    - url: https://www.dhcd.virginia.gov/opportunity-zones-oz
+      format: web page + ArcGIS map
+      fields: n/a
+      description: Still OZ 1.0 content; no OZ 2.0 list or project info.
+  named_projects:
+    - name: Monroe Ward (area added)
+      place: Richmond
+      quote: "New Opportunity Zone map adds Monroe Ward and swaths of Southside, drops Scott's Addition and Manchester (headline)"
+      url: https://richmondbizsense.com/2026/11/09/new-opportunity-zone-map-adds-monroe-ward-and-swaths-of-southside-drops-scotts-addition-and-manchester/
+  selection_criteria_quote: >-
+    Criteria "included selecting tracts that would increase housing development and downtown
+    revitalization" (Richmond BizSense, search snippet).
+  selection_criteria_url: https://richmondbizsense.com/2026/11/09/new-opportunity-zone-map-adds-monroe-ward-and-swaths-of-southside-drops-scotts-addition-and-manchester/
+  records_request:
+    agency: Virginia Economic Development Partnership (VEDP) and Department of Housing and Community Development (DHCD)
+    route_url: https://www.dhcd.virginia.gov/foia
+    statute: Virginia Freedom of Information Act (Va. Code § 2.2-3700 et seq.)
+  hosts_needed:
+    - www.vedp.org
+    - www.governor.virginia.gov
+    - www.whro.org
+    - richmondbizsense.com
+    - www.axios.com
+    - www.vaco.org
+  notes: >-
+    Governor Spanberger (not Youngkin, as state_metadata.yaml says) announced 153 zones in November
+    2026; the release itself was not reachable. Places are named in press coverage, but no projects. Note
+    that VEDP is a political subdivision subject to VA FOIA, but its records on prospective
+    businesses can be exempt; frame the request around local-government feedback and survey
+    responses.
+  last_checked: 2026-12-02
+
+- state: Louisiana
+  slug: louisiana
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    "Louisiana utilized a regionally focused approach, incorporating feedback and recommendations from
+    Regional Economic Development Organizations (REDOs); local, state, and federal elected officials;
+    business and industry leaders; site developers; nonprofits; and other community stakeholders."
+  application_urls: []
+  published_urls:
+    - url: https://www.opportunitylouisiana.gov/incentive/federal-opportunity-zones
+      format: web page with embedded map
+      fields: tract map; no project fields
+      description: 156 tracts certified across all eight regions.
+    - url: https://www.oneacadiana.org/initiatives/invest-acadiana/
+      format: web (REDO)
+      fields: unknown (host blocked); snippet lists areas per parish
+      description: >-
+        One Acadiana (REDO) published that all 22 tracts it recommended were designated, with area
+        descriptions (e.g. Lafayette Downtown/Evangeline Thruway, UL Lafayette/Oil Center; Abbeville,
+        Pecan Island). Search snippet only.
+  named_projects:
+    - name: Downtown / Evangeline Thruway corridor; UL Lafayette ecosystem and Oil Center; housing and redevelopment areas
+      place: Lafayette Parish
+      quote: "areas covering Downtown and the Evangeline Thruway corridor, the UL Lafayette ecosystem and Oil Center, and priority housing and redevelopment areas (search snippet of One Acadiana)"
+      url: https://www.oneacadiana.org/initiatives/invest-acadiana/
+  selection_criteria_quote: >-
+    "This collaborative process helped identify census tracts with the strongest potential to attract
+    private investment and advance economic development priorities unique to each region."
+  selection_criteria_url: https://www.opportunitylouisiana.gov/incentive/federal-opportunity-zones
+  records_request:
+    agency: Louisiana Economic Development (LED). REDOs (e.g. One Acadiana) are private nonprofits and may not be subject to the law.
+    route_url: unknown
+    statute: Louisiana Public Records Law (La. R.S. 44:1 et seq.)
+  hosts_needed:
+    - www.oneacadiana.org
+    - www.tradeandindustrydev.com
+    - gov.louisiana.gov
+  notes: >-
+    The state submitted on October 28, 2026 (One Acadiana snippet). The intake ran through eight
+    REDOs, plus parish resolutions (Bossier Parish Police Jury example in state_metadata.yaml). The
+    REDO recommendation packages sent to LED are the record to request. Other REDOs (e.g. GNO Inc.,
+    NLEP, BRAC) may have posted similar recommendation lists; not checked.
+  last_checked: 2026-12-02
+
+- state: Florida
+  slug: florida
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    Communities submitted tract recommendations through an online form at
+    floridajobs.org/OpportunityZones (form fields not readable). Manatee County's agenda item (search
+    snippet) says staff evaluated tracts "based on economic need, redevelopment potential, and
+    community impact"; its attachments were a map and a tract spreadsheet.
+  application_urls:
+    - https://www.floridajobs.org/OpportunityZones
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: unknown
+  records_request:
+    agency: FloridaCommerce (Division of Economic Development)
+    route_url: unknown
+    statute: Florida Public Records Law (Chapter 119, Florida Statutes)
+  hosts_needed:
+    - www.floridajobs.org (site returns 403 to automated clients; not a proxy block)
+    - sfregionalcouncil.org
+    - mccmeetingspublic.blob.core.usgovcloudapi.net
+    - www.flgov.com
+  notes: >-
+    The statewide tour ran February to April 2026 and local submissions continued into late May or
+    June (Manatee: due June 1; Levy County letter to the governor dated May 30, 2026; both search
+    snippets). 342 tracts were certified. Florida's broad public records law makes this a strong
+    request state. County commission agendas (Manatee, Levy, South Florida RPC) are a parallel source.
+  last_checked: 2026-12-02
+
+- state: Arkansas
+  slug: arkansas
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    "We encourage communities and Arkansas citizens to nominate eligible census tracts for
+    Opportunity Zone designation" (form fields not readable; Formstack blocked)
+  application_urls:
+    - https://formstack.io/6D676
+    - https://www.arkansasedc.com/news-events/newsroom/detail/2026/07/02/nominations-open-for-new-opportunity-zone-designations-in-arkansas
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: unknown
+  records_request:
+    agency: Arkansas Economic Development Commission (AEDC), a division of the Arkansas Department of Commerce
+    route_url: https://www.arkansasedc.com/foia
+    statute: Arkansas Freedom of Information Act (Ark. Code Ann. § 25-19-101 et seq.)
+  hosts_needed:
+    - formstack.io
+    - talkbusiness.net
+    - governor.arkansas.gov
+  notes: >-
+    The portal was open July 1 to July 31, 2026, open to communities and citizens; 78 tracts were
+    certified. Formstack submissions export as CSV, so a records request should be cheap to fulfil.
+    Fayetteville got 4 tracts (Talk Business, snippet) but no projects were named.
+  last_checked: 2026-12-02
+
+- state: Mississippi
+  slug: mississippi
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    "Local governments, economic development professionals, business leaders and community partners
+    are encouraged to share their perspectives." (feedback form; three April 2026 listening sessions)
+  application_urls:
+    - https://mississippi.org/community-resources/opportunity-zones/
+  published_urls:
+    - url: https://mississippi.org/community-resources/opportunity-zones/
+      format: web table
+      fields: no., census tract, county, portal tract, approval status, portal county, area type (rural/non-rural)
+      description: 102 approved tracts. No project fields.
+  named_projects: []
+  selection_criteria_quote: >-
+    "MDA will review eligible tracts to evaluate their potential for economic growth and investment."
+  selection_criteria_url: https://mississippi.org/community-resources/opportunity-zones/
+  records_request:
+    agency: Mississippi Development Authority (MDA); public records officer, P.O. Box 849, Jackson, MS 39205, (601) 359-3449 (from MDA rules, search snippet)
+    route_url: https://regulations.justia.com/states/mississippi/title-6/part-5/chapter-5/rule-6-5-5-2
+    statute: Mississippi Public Records Act of 1983 (Miss. Code Ann. § 25-61-1 et seq.)
+  hosts_needed:
+    - governorreeves.ms.gov
+  notes: >-
+    This was a comment process, not an application: input came through a form, now replaced on the
+    page by a generic contact form, and listening sessions. The comments are the only record to
+    request, and they may hold little project detail. Low priority.
+  last_checked: 2026-12-02
+
+- state: Tennessee
+  slug: tennessee
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: unknown
+  application_urls: []
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: unknown
+  records_request:
+    agency: Tennessee Department of Economic and Community Development (TNECD)
+    route_url: unknown
+    statute: Tennessee Public Records Act (Tenn. Code Ann. § 10-7-503)
+  hosts_needed:
+    - www.tn.gov (ecd pages return 403 to automated clients; not a proxy block)
+    - tnecd.com
+    - oz.tnecd.com
+  notes: >-
+    Search snippets show a TNECD release dated July 1, 2026 saying the "predesignation period for
+    Opportunity Zones 2.0 begins July 1" and that the process "will provide guidance for communities
+    and partners", plus February 2026 regional meetings run with development districts. No intake
+    form, application, or published list was found. 128 tracts were certified (state_metadata.yaml).
+    Needs a pass from a host that can read tn.gov/ecd.
+  last_checked: 2026-12-02

@@ -212,6 +212,15 @@ export const TAG_LABELS: Record<TractTag, string> = {
 
 let _native: any = null;
 
+let _selection: any = null;
+/** Who put tracts forward, and what got them chosen (scripts/analyze_selection_pipeline.py). */
+export function getSelectionAnalysis(): any {
+  if (!_selection) {
+    _selection = JSON.parse(readFileSync(join(process.cwd(), 'data', 'pipeline', 'selection_analysis.json'), 'utf8'));
+  }
+  return _selection;
+}
+
 /** Native lands lens on the designations (data/native_lands_analysis.json, from analyze_native_lands.py). */
 export function getNativeAnalysis(): any {
   if (!_native) {

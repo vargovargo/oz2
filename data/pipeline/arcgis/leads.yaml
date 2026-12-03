@@ -1,0 +1,531 @@
+# ArcGIS sweep of the state scouts' map links (all except Washington, which is done).
+# Swept 2026-12-02. Public items only, no login, read-only. Nothing was submitted or edited.
+# Method: sharing/rest item + item/data -> web maps -> operationalLayers -> FeatureServer layer schema,
+# returnCountOnly, outStatistics group-bys, and 2-row samples. Each owner was searched for sibling OZ
+# items (sharing/rest/search?q=owner:<owner> opportunity). Raw JSON is in the session scratchpad, not the repo.
+# "designated" cross-checks are GEOID-level against data/oz2_tracts.parquet (is_designated), done the same day.
+# Personal data: some public survey/form layers below hold names, emails and phone numbers. None of it is
+# copied here. Respondent-level rows were NOT downloaded (counts and schemas only) where noted.
+
+swept: 2026-12-02
+hosts_needed:
+  - host: geodata.hawaii.gov
+    why: Hawaii's locator draws OZ 2.0 from geodata.hawaii.gov/arcgis/rest/services/BusinessEconomy/MapServer/6; the proxy refused it (CONNECT 403). Low priority, since the web map shows only the designated layer.
+public_write_access_observed:
+  - layer: https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2025_Opp_Zone_WA/FeatureServer
+    note: Washington Commerce's draft eligibility layer advertises Create,Delete,Query,Update,Editing to anonymous users. Not touched. Worth telling WA Commerce.
+
+leads:
+
+# ---------------- HIGH ----------------
+
+- state: Illinois
+  item_id: 4eedbfa2be7f4c86bf03e4957c461d0a
+  item_title: OZmapOmnibus
+  owner: Blanke76
+  app_url: https://experience.arcgis.com/experience/8e2dd1bf76734ff68d76ee1bb8ee04cd   # "Opportunity Zones 2.0 - Selected Census Tracts"; also in the scout's link 09cc21815758427ba7c3de226e0afa25
+  layer_url: https://services.arcgis.com/1WEb7NX52tXTFhn7/arcgis/rest/services/OZmapOmnibus/FeatureServer/0
+  record_count: 3265   # every IL tract
+  tract_key_field: Census_Tract_GEOID (BigInteger)
+  status_fields:
+    - name: Selected
+      values: {"Yes": 240, "No": 3025}
+    - name: Reason
+      values: {Ineligible: 2307, Below Thresholds: 718, Flexible: 48, Recommendations: 41, Pipeline: 41, Stackability: 38, Economic Anchors: 36, Housing: 36}
+    - name: Top_100_Selection / ReasonTop100
+      values: "Yes = 100; reasons 20 each: Economic Anchors, Recommendations, Stackability, Pipeline & Project Readiness, Housing"
+  narrative_or_project_fields:
+    - name: Nomination_Notes
+      alias: Nomination Notes
+      non_empty: '258 (184 substantive >40 chars: 178 selected, 6 not selected; the rest are "Bulk Recommendation", "No Nomination Notes" etc.); max 1,823 chars'
+      sample: "GEOID 17201002600: The tract overlaps with multiple incentive geographies, including the River's Edge Redevelopment Zone and TIF Districts 1, 27, and 31."
+    - name: Data_Notes
+      alias: Data Notes
+      non_empty: 249 (231 selected, 18 not)
+      sample: "10+ brownfields in tract; majority of tract overlaps with Enterprise Zone; Large employer in Advanced Manufacturing: Komline-barnes."
+  comparison_set: 'yes. 718 eligible tracts with Reason "Below Thresholds" (Selected = No); 18 of them carry notes. GEOID check: all 240 Selected = Yes are exactly the 240 certified IL tracts.'
+  relevance: high
+  notes: >
+    The best ArcGIS find after Washington. The same owner publishes dated snapshots with the same fields
+    (OpportunityZones9_9_26, OpportunityZones9_10_26, SelectedOpportunityZones9_14 = 238 selected;
+    OZmap9_28_2026 = 240; Top100commentary adds Selection_Reason_ and Top_100_Reason), so changes between
+    September drafts and the final list can be traced. Paired table below gives who recommended each tract.
+
+- state: Illinois
+  item_id: 26537570df964962b1c74e025423e5a8
+  item_title: OpportunityZoneRecSurveyResultsByTract
+  owner: Blanke76
+  app_url: null   # standalone hosted table, no app found
+  layer_url: https://services.arcgis.com/1WEb7NX52tXTFhn7/arcgis/rest/services/OpportunityZoneRecSurveyResultsByTract/FeatureServer/0
+  record_count: 3265
+  tract_key_field: GEOID
+  status_fields:
+    - name: Illinois_EDC_Recommended
+      values: {"Yes": 217, "No": 3048}
+    - name: Cook_County_Recommended (+ Cook_County_Priority__1_is_high_ 0-4)
+      values: {"Yes": 108, "No": 3157}
+    - name: City_of_Chicago_Recommended (+ City_of_Chicago_Priority__1_is_high_ 0-4)
+      values: {"Yes": 166, "No": 3099}
+    - name: Top_Score_Sub_Category
+      values: {N/A: 2931, "5 - Priority": 166, "4 - Priority with one Top": 53, "3 - Avg Top Priority": 39, "6 - Priority with one Not Priority": 32, "2 - Double Top Priority": 25, "7 - Not Priority": 11, "8 - Double not-Priority": 5, "1 - Perfect Score": 3}
+    - name: NOT_Recommended
+      values: {"Yes": 6, "No": 3259}
+    - name: F__of_Recs / TOTAL_Public_Recs / Total_Bulk
+      values: integer counts 0-5
+  narrative_or_project_fields: []
+  comparison_set: yes. Covers every tract, so recommended-but-not-selected is directly computable.
+  relevance: medium
+  notes: Applicant-side signal (which bodies recommended a tract, and their priority). Join to OZmapOmnibus on GEOID. Servant_Financial column is empty.
+
+- state: New Jersey
+  item_id: b844c53f169341a48da1cae300a7b38f
+  item_title: Opportunity Zone 2.0 Community Survey_ (Survey123 results service for form d996f660178145fda93e8191c6f02134)
+  owner: NJDCA.GIS
+  app_url: https://survey123.arcgis.com/share/d996f660178145fda93e8191c6f02134?portalUrl=https://njdca.maps.arcgis.com
+  layer_url: https://services.arcgis.com/Aur8tCo478N3VovT/arcgis/rest/services/service_84ef7de40dff495c9c9e01c0cc86d7f1/FeatureServer/1
+  record_count: 229   # layer 1 OZSubmissions (one row per recommended tract); layer 0 survey = 97 respondents; layer 2 OZAgainst = 35
+  tract_key_field: what_is_the_first_census_tract / TractReadable ("Atlantic County; Census Tract 108" style; maps 1:1 to GEOID via Potential_2026_Opportunity_Zone_Tracts/FeatureServer/18 GeographicName/TractReadable)
+  status_fields: []
+  narrative_or_project_fields:
+    - name: please_expand_on_your_selection
+      alias: Please expand on your selection by describing how the Opportunity Zone tract you proposed advances the priorities identified above.
+      non_empty: 229
+      sample: not read (see notes)
+    - name: does_the_designation_of_this_ce
+      alias: Does the designation of this census tract fit within a broader redevelopment plan, local, county, or state strategy? ...
+      non_empty: 229
+    - name: based_on_available_research_fro
+      alias: (community engagement question; full alias truncated by ArcGIS at 140 chars)
+      non_empty: 229
+    - name: can_you_identify_any_overlappin
+      alias: Can you identify any overlapping place-based policies in this census tract ...
+      non_empty: 228
+    - name: is_there_anything_else_that_you
+      alias: Is there anything else that you would like us to know about your proposed designation?
+      non_empty: 152
+    - name: as_described_above_the_governor
+      alias: Governor's priorities (Affordability ...) checklist
+      non_empty: 229
+    - name: OZAgainst.please_explain_why_you_chose_to (layer 2)
+      alias: why the tract should be excluded
+      non_empty: 6 of 35
+  comparison_set: yes. 170 distinct recommended tracts; 112 were designated, 58 were not (mapped by tract name, 0 unmapped). 18 of NJ's 130 designated tracts had no public recommendation.
+  relevance: high
+  notes: >
+    The scout expected the responses to be private. They are not: the parent results service (item access
+    "public") answers anonymous queries, although the public _form view correctly returns count 0. Layer 0
+    holds respondent first/last name, email, organization, title. I took schemas, counts and the distinct
+    tract list only and did NOT read any response text. Fields are String(255), so answers may be cut off.
+    Decision for Jason: whether to harvest layer 1 (narratives + tract, no join to layer 0) or treat this as
+    an unintended exposure and ask NJDCA instead. Either way, drop layer 0 personal fields.
+
+- state: Alabama
+  item_id: 51ee7aa4d6cc438192f4ace179edebd7
+  item_title: OZone Nominations
+  owner: Shelby.Hutcheson@adeca.alabama.gov_adeca
+  app_url: https://adeca.maps.arcgis.com/apps/instant/sidebar/index.html?appid=4e1d42bad94d42cbb7b3dd6ec2d8332b   # "Opportunity Zones 2.0"; the scout's adecagis.alabama.gov/ozones/ is the 2018 OZ 1.0 app (web map d27ba5edb68e457c81109b48b73afe5c)
+  layer_url: https://services7.arcgis.com/ecupH7bxameyeamw/arcgis/rest/services/OZone_Nominations/FeatureServer/1
+  record_count: 1437   # all AL tracts; 219 carry a submission
+  tract_key_field: Tract_Number (Double, 11-digit GEOID) / NAME
+  status_fields:
+    - name: Rank
+      values: 1-30 (290 non-null; rank within the submitter's list)
+    - name: (layer 0 Opportunity_Zones_Final membership)
+      values: 141 final tracts
+    - name: F7 (layer 6 table 'OZ 2#0 Nominations$')
+      values: {late: 29}
+  narrative_or_project_fields:
+    - name: Submitted_By
+      alias: Submitted By
+      non_empty: 219 (55 distinct submitters)
+      sample: "City of Tuscaloosa (a named staff contact precedes the entity)"
+    - name: Support_Letters
+      alias: Support Letters
+      non_empty: 214
+      sample: "Greene Co Ind Dev/West Ala Regional Comm/Greene Co Comm/City of Eutaw/Town of Boligee"
+    - name: City
+      alias: City
+      non_empty: 182
+  comparison_set: yes. 219 submitted tracts; 124 designated, 95 submitted but not designated; 17 designated tracts had no submission. Layer 0 (141) equals the certified AL list exactly.
+  relevance: high
+  notes: >
+    No project text, but nominating entity, rank and support-letter coalition per tract for both chosen and
+    not-chosen tracts. Layer 6 is the source spreadsheet (142 rows) with a 'late' flag. Submitted_By names
+    individual staff; extract the organization part only. Sibling Opportunity_Zones_2_0_WFL1 is eligibility only.
+
+- state: New Jersey
+  item_id: b8d4a8021b284adf9f7022b0d95ba47d
+  item_title: Opportunity Zone Projects (layer OZ_Projects_2026)
+  owner: Joseph_Naylor
+  app_url: https://experience.arcgis.com/experience/1f30e2e9dc954b6eaafb510c170a3234   # Community Asset Map 2.0, "Opportunity Zone Projects" layer
+  layer_url: https://services.arcgis.com/Aur8tCo478N3VovT/arcgis/rest/services/Opportunity_Zone_Projects/FeatureServer/8
+  record_count: 102   # points (geocoded addresses, X/Y)
+  tract_key_field: none; spatial join on X/Y
+  status_fields:
+    - name: Status_1 (alias Status)
+      values: {In Progress: 36, Planned/Pre-Approval: 17, Approved by Municipality/Pre-Construction: 9, Unknown: 4, Completed: 3, null: 33}
+    - name: Type
+      values: {Multifamily residential: 51, Mixed-use: 32, Commercial: 9, Other residential: 1, Residential: 1, Unknown: 1}
+  narrative_or_project_fields:
+    - name: Project
+      alias: Project Name
+      non_empty: 102
+      sample: "The Mosaic (Bound Brook)"
+    - name: Proj_Desc
+      alias: Project Description
+      non_empty: 94
+      sample: "5-story building w/62 apartments and 1,628 sq ft of retail"
+    - name: Developer
+      alias: Developer
+      non_empty: 92 (74 distinct; mostly LLCs)
+    - name: Est_Value
+      alias: Estimated Value
+      non_empty: 66
+  comparison_set: n/a (project inventory). The 102 points fall in 32 OZ 1.0 tracts and 17 of the 130 OZ 2.0 designated tracts (spatial count query).
+  relevance: high
+  notes: >
+    An OZ 1.0 project inventory (item description: projects within NJ's designated QOZs; created 2023-07,
+    last modified 2026-06-26), not the 2026 nominations. Directly useful for Next Priority 1 (OZ 1.0 deals
+    in tracts not redesignated): join points to tracts, flag those outside the 2027 list.
+
+# ---------------- MEDIUM ----------------
+
+- state: Georgia
+  item_id: 6e4b146499284e328c6983a9a37b47e3
+  item_title: Federal Opportunity Zones 2.0 (layer GA_OZ_2.0_Census_Tracts)
+  owner: DJ.dca1
+  app_url: https://georgia-dca.maps.arcgis.com/apps/instant/sidebar/index.html?appid=e0678dd401c9418c8b86a4e5a517c085
+  layer_url: https://services2.arcgis.com/Gqyymy5JISeLzyNM/arcgis/rest/services/GA_OZ_2.0_Census_Tracts/FeatureServer/0
+  record_count: 238
+  tract_key_field: GEOID
+  status_fields:
+    - name: Justificat
+      values: {Community priority: 104, Prioritized community input: 52, Model informed: 35, GRAD site: 17, Redevelopment area: 16, Industrial assets: 5, Cross-border redevelopment: 4, Commercial opportunity: 2, Industrial opportunity: 2, Housing opportunity: 1}
+  narrative_or_project_fields: []
+  comparison_set: no (designated only; equals the certified 238). The Guidehouse ranking below covers all 942 eligible.
+  relevance: medium
+  notes: A one-category reason per designated tract. Pair with the Guidehouse service for the not-chosen set.
+
+- state: Georgia
+  item_id: 02be27e44bd0493ab988625aa99aa57c
+  item_title: Georgia Opportunity Zone 2.0 - Guidehouse Data
+  owner: DJ.dca1
+  app_url: https://georgia-dca.maps.arcgis.com/apps/instant/sidebar/index.html?appid=e0678dd401c9418c8b86a4e5a517c085
+  layer_url: https://services2.arcgis.com/Gqyymy5JISeLzyNM/arcgis/rest/services/Federal_Opportunity_Zones_2.0_-_Guidehouse_Data/FeatureServer/2
+  record_count: 942   # layer 2 ranked_tracts_quartiles; layer 1 eligible_tracts 942; layer 0 grad_sites 74
+  tract_key_field: GEOID
+  status_fields:
+    - name: Quartile
+      values: {Q1 (top 25%): 235, Q2: 236, Q3: 235, Q4 (bottom 25%): 236}
+    - name: Composite / Rank / DevScore / InvScore / InfraScore
+      values: composite 2.6-96.7; Rank as "628 of 942"
+  narrative_or_project_fields:
+    - name: grad_sites.Name (layer 0, points)
+      alias: Name
+      non_empty: 74
+      sample: "University Parkway Manufacturing and Research Site"
+  comparison_set: yes. All 942 eligible tracts ranked; 238 designated.
+  relevance: medium
+  notes: This is the state's "quantitative model" the scout mentioned. GRAD = Georgia Ready for Accelerated Development certified sites (named, with county).
+
+- state: Texas (Dallas)
+  item_id: 9e5a7bd94bca48c3a2a6f1f6bca02d60
+  item_title: Opportunity Zones 2.0 Qualified Census Tracts (service Proposed_OZ_2_0_Map)
+  owner: ridvan.kirimli@dallascityhall.com_DallasGIS
+  app_url: https://www.arcgis.com/apps/mapviewer/index.html?webmap=ebc38dcdb49e41b3b7edd50a0fd09410
+  layer_url: https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/Proposed_OZ_2_0_Map/FeatureServer/2
+  record_count: 171   # layer 2 City of Dallas Proposed OZ 2.0; layer 3 all 380 city tracts; layer 6 state-nominated 44; layer 1 OZ 1.0 15
+  tract_key_field: GEOID
+  status_fields:
+    - name: ReccTracts
+      values: {Y: 42, blank: 129}
+    - name: Feedback
+      values: {B: 48, X: 28, blank: 95}   # code meaning not documented in the service
+    - name: TargetArea / TIFs / NMTC / FloodZone
+      values: X flags (TargetArea 134, TIFs 52, NMTC 165, FloodZone 7)
+  narrative_or_project_fields: []
+  comparison_set: yes. 171 city-proposed tracts; 45 designated. Of the 42 city-recommended (ReccTracts = Y), 41 were designated.
+  relevance: medium
+  notes: City-level pick list and screening flags, no text. Layer 6 (State-nominated, EDT_REC = YES, 44 tracts in Dallas/Collin) mirrors the state layer.
+
+- state: Colorado
+  item_id: 432639e9ea62409d9defa777fe2aa2d8
+  item_title: Colorado Opportunity Zone 2.0 Designation (service Colorado_Opportunity_Zone_Redesignation)
+  owner: oit_gis_COOIT
+  app_url: https://experience.arcgis.com/experience/5f598808a6c240d7a7aa0adb2585316c
+  layer_url: https://services3.arcgis.com/DgjqnJA1rgO92Soi/arcgis/rest/services/Colorado_Opportunity_Zone_Redesignation/FeatureServer/0
+  record_count: 1447   # all CO tracts; 360 Treasury-eligible carry scores
+  tract_key_field: GEOID_TRACT
+  status_fields:
+    - name: Official_Treasury_Eligibility
+      values: {"TRUE": 360, "FALSE": 1087}
+    - name: Preliminary_Composite_Score, Tier1_Score (market-rate housing), Tier2_Score (economic opportunity), Tier3_Score (economic need), plus ~30 sub-scores
+      values: numeric; composite 23.9-67.6
+  narrative_or_project_fields: []
+  comparison_set: yes. Nominated layer https://services3.arcgis.com/DgjqnJA1rgO92Soi/arcgis/rest/services/Census_Tracts_Nominated_for_Opportunity_Zone_20/FeatureServer/0 has 91 (90 match the certified list by GEOID, 1 does not); about 269 scored eligible tracts not chosen.
+  relevance: medium
+  notes: OEDIT's full scoring model per tract. Check the one GEOID mismatch before use.
+
+- state: Georgia
+  item_id: 5a475982ac5e41bfabcfe856dace6f43
+  item_title: Federal OZ developments (layer Form_4)
+  owner: DCAGIS
+  app_url: https://www.arcgis.com/apps/mapviewer/index.html?webmap=cf797debc8a84d6ca75310c0f06a5df1   # "Federal OZ Development Opportunities"
+  layer_url: https://services2.arcgis.com/Gqyymy5JISeLzyNM/arcgis/rest/services/service_d94054e53fd7418c942a74505a94839a/FeatureServer/0
+  record_count: 147   # 74 with a project name; Map = Yes on 41
+  tract_key_field: none; ProjStreetAddress/ProjCity/County (geometry present)
+  status_fields:
+    - name: ProjectType
+      values: {Commercial: 39, Housing: 12, Industrial: 6}
+    - name: PredictedCost_Range / InvestmentType
+      values: ranges up to "More than $5,000,000" (15); Partnership Interest 20, Purchase of Business Property 17
+  narrative_or_project_fields:
+    - name: ProjectName
+      alias: Project Name
+      non_empty: 74
+      sample: "Charles Babbage Science Center (Atlanta)"
+    - name: Group_Org
+      alias: Group or Organization Proposing Project
+      non_empty: 57
+    - name: HousingNotes
+      alias: notes about the housing project
+      non_empty: 8
+      sample: "116 affordable units (28 at 50% AMI, 88 at 60% AMI)"
+  comparison_set: n/a (OZ 1.0 project marketplace)
+  relevance: medium
+  notes: >
+    Self-submitted OZ 1.0 project listings with test/junk rows. Holds contact first/last name, email and phone
+    for private individuals; exclude those columns from any extract. Useful for transition-affected projects.
+
+- state: Oklahoma
+  item_id: d51b98ca69204c6b98031dacf97b4b26
+  item_title: Fed_OZ_Projects
+  owner: dat.nguyen
+  app_url: https://www.arcgis.com/apps/dashboards/e7d4e692c7f1440899060f401c7a58b7   # "Federal OZs - All Projects"
+  layer_url: https://services5.arcgis.com/ZTbCl7IqVy1LQh5d/arcgis/rest/services/Fed_OZ_Projects/FeatureServer/0
+  record_count: 51
+  tract_key_field: none; Lat/Lon (44) and Address
+  status_fields:
+    - name: Category
+      values: {Commercial: 18, Manufacturing: 17, Housing: 9, State Properties: 5, Aerospace: 1, Hospital: 1}
+  narrative_or_project_fields:
+    - name: Project
+      alias: Project
+      non_empty: 51
+      sample: "Manufacturing/Industrial/Other - ADA - Parcel 1"
+    - name: PropLink
+      alias: Project (PDF flyer on okcommerce.gov)
+      non_empty: 50
+  comparison_set: n/a (OZ 1.0 investment-ready property listings)
+  relevance: medium
+  notes: Mostly sites, not deals. Sibling "Opportunity Zones _ Prospective Tracts 2027_WFL1" (1,205 tracts; Current OZ vs FY27-qualified flags) is eligibility only.
+
+- state: Texas
+  item_id: 9d7fae0bed2b4eeb98817c9831f6bd16
+  item_title: Opportunity Zones 2.0 (EDT Recommended Tracts)
+  owner: OOGEDT
+  app_url: https://experience.arcgis.com/experience/2f90175c1a114679a741ff642009226c
+  layer_url: https://services6.arcgis.com/qBPMNP2zACwkFVPe/arcgis/rest/services/Opportunity_Zones_2.0_(EDT_Recommended_Tracts)/FeatureServer/0
+  record_count: 6896   # all TX tracts
+  tract_key_field: GEO_ID (1400000US prefix)
+  status_fields:
+    - name: EDT_REC
+      values: {"YES": 608, "NO": 6288}
+    - name: FED_RESULT
+      values: {ELIGIBLE: 2420, INELIGIBLE: 4476}
+  narrative_or_project_fields: []
+  comparison_set: partial. Eligible-not-nominated (1,812) only; no applied-not-chosen set. 608 YES = certified TX list exactly.
+  relevance: low
+  notes: Owner has no other 2026 OZ items. Texas project detail stays at the city level (see Dallas).
+
+# ---------------- LOW ----------------
+
+- state: North Carolina
+  item_id: 66df5ec12ea84e7088628954a17eb1d6
+  item_title: Online OZ 2_0 Approved Map Final 1_0_WFL1
+  owner: jamie.vaughn
+  app_url: https://experience.arcgis.com/experience/26cc091a629944b8b145f90f850bbce4
+  layer_url: https://services7.arcgis.com/SEKZuPu27jfvDQ5b/arcgis/rest/services/Online_OZ_2_0_Approved_Map_Final_1_0_WFL1/FeatureServer/0
+  record_count: 2672   # 814 eligible rows carry status
+  tract_key_field: GEOID
+  status_fields:
+    - name: Selected
+      values: {"Yes": 204, "No": 610}
+    - name: Status
+      values: {Submitted: 201}
+  narrative_or_project_fields: []
+  comparison_set: eligible-not-selected only (610). 204 Yes = certified list.
+  relevance: low
+  notes: The 340 local nominations the scout mentioned are not here.
+
+- state: Pennsylvania
+  item_id: 4f367fa650b741b9a24c305c1feb210c
+  item_title: 2026_QOZ_Tracts view
+  owner: dtollett_DCED
+  app_url: https://dced.maps.arcgis.com/apps/instant/basic/index.html?appid=ac1b9b69147f4229b9d8598817e79436
+  layer_url: https://services6.arcgis.com/532hEgQVqKXr4LOZ/arcgis/rest/services/2026_QOZ_Tracts_view/FeatureServer/0
+  record_count: 218
+  tract_key_field: GEOID
+  status_fields:
+    - name: Final_Nomination
+      values: {Nominate: 218}
+  narrative_or_project_fields: []
+  comparison_set: no
+  relevance: low
+  notes: Only GEOID, county, rural class. Owner siblings are 2019 OZ 1.0 and Keystone Opportunity Zone items.
+
+- state: Maryland
+  item_id: 0d0574cb5bd54c5690f502bda46692b3
+  item_title: Maryland_Official_Eligible_Opportunity_Zones_Census_Tracts_2026
+  owner: BRAD.WOLTERS@maryland.gov_maryland
+  app_url: https://experience.arcgis.com/experience/98f41282140047aa9579e905e7640850
+  layer_url: https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Maryland_Official_Eligible_Opportunity_Zones_Census_Tracts_2026/FeatureServer/0
+  record_count: 1475
+  tract_key_field: GEOID
+  status_fields:
+    - name: oz_nom
+      values: {"YES": 114, "NO": 1361}
+  narrative_or_project_fields: []
+  comparison_set: eligible-not-designated only (337). The 54 nominated-not-designated tracts and the site labels are not in ArcGIS.
+  relevance: low
+  notes: Owner siblings are OZ 1.0 era (2018-2019) and other programs (Project C.O.R.E. = Baltimore vacants, not OZ).
+
+- state: Oklahoma
+  item_id: 94a880b776e64b64ba83f79e6a0ee6e7
+  item_title: OZ_2_0___31_Positive__6_Review_later (layer OZ2_Designated104)
+  owner: dat.nguyen
+  app_url: https://odoc.maps.arcgis.com/apps/mapviewer/index.html?webmap=5f32f9dfaa4742969a0d74281725d539
+  layer_url: https://services5.arcgis.com/ZTbCl7IqVy1LQh5d/arcgis/rest/services/OZ_2_0___31_Positive__6_Review_later/FeatureServer/0
+  record_count: 414   # all eligible
+  tract_key_field: GEOID
+  status_fields:
+    - name: Review
+      values: {Initial Designation: 104, null: 310}
+  narrative_or_project_fields: []
+  comparison_set: eligible-not-designated only (310). 104 = certified list.
+  relevance: low
+  notes: The service name hints at an earlier review coding ("31 positive, 6 review later") that is no longer in the data.
+
+- state: Utah
+  item_id: 03e7cf86f00e437fbf67aa6da66c6226
+  item_title: OZ Map layers (layer 10 Tracts_by_OZ_eligibility_2020-24_ACS_Utah)
+  owner: omidgley
+  app_url: https://goeo.maps.arcgis.com/apps/instant/sidebar/index.html?appid=4995e13acd904815b5fb8d5866deba8d
+  layer_url: https://services3.arcgis.com/GlpLTbxq481k9lgs/arcgis/rest/services/omidgley_OZ_Map_layers/FeatureServer/10
+  record_count: 147   # all eligible
+  tract_key_field: geoid_tract
+  status_fields:
+    - name: (web map definitionExpression on "Approved Tracts (OZ 2.0)")
+      values: 37 GEOIDs listed in web map 5727c196451c452a988a0ec12013763b
+  narrative_or_project_fields: []
+  comparison_set: eligible-not-chosen only (110)
+  relevance: low
+  notes: Selection lives only in the web map filter. Sibling "Utah Opportunity Zones Tract Recommendations" app (349444e2ff124f72863cb26c841b414a) uses the same layer.
+
+- state: Oregon
+  item_id: 18905ea9cf4944829551258d927c0369
+  item_title: Opportunity Zones_2_0_Final
+  owner: melanie.wadsworth_BIZ
+  app_url: https://experience.arcgis.com/experience/d10c9509d43d468398a09b3196c7e3fe
+  layer_url: https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Opportunity_Zones_2_0_Final/FeatureServer/0
+  record_count: 58
+  tract_key_field: GEOID
+  status_fields: []
+  narrative_or_project_fields: []
+  comparison_set: no
+  relevance: low
+  notes: Final picks only. The 106-application list the scout found on oregon.gov is the better source.
+
+- state: Montana
+  item_id: 6c18ab80ab6a4ef1975ebda8c6cb6c84
+  item_title: Montana Designated Opportunity Zones 2.0
+  owner: MTDOC_DOC
+  app_url: https://experience.arcgis.com/experience/4d3ffdb5a9874fc49f3382de122d6847
+  layer_url: https://services.arcgis.com/iTQUx5ZpNUh47Geb/arcgis/rest/services/MontanaDesignatedOpportunityZones20/FeatureServer/2
+  record_count: 25
+  tract_key_field: GEOID
+  status_fields:
+    - name: OZ_GOV_SELECTED
+      values: {Selected by Governor: 25}
+  narrative_or_project_fields: []
+  comparison_set: no
+  relevance: low
+  notes: Designated list plus ACS fields.
+
+- state: Washington
+  item_id: dd5b5491169d4fef96f97f75739423f9
+  item_title: WA_OZ_2026
+  owner: linda.koch@commerce.wa.gov_WACommerce
+  app_url: https://experience.arcgis.com/experience/035ad15299ae4a25ac7585d4d23ec309/page/All-Census-Tracts
+  layer_url: https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WA_OZ_2026/FeatureServer/0
+  record_count: 1772
+  tract_key_field: GEOID
+  status_fields:
+    - name: oz_lgbl
+      values: {OZ eligible: 394, OZ ineligible: 1375, insufficient information: 3}
+  narrative_or_project_fields: []
+  comparison_set: n/a
+  relevance: low
+  notes: >
+    Pre-application eligibility map (Feb 2026). Washington is otherwise done. The application form behind it
+    (Form 2, service_44356f9b7b8046259cbd45058d537b66) is correctly locked (query not supported). Its schema
+    names what WA collected per tract (Development_Pipeline, Projects_inDev, project_desc, Narrative_Summary,
+    Investment_Ready, Attachments), which is useful wording for the records request.
+
+- state: Hawaii
+  item_id: 9d7637259ecc44f9a1843c528e5d9c59
+  item_title: Opportunity Zones Map for Locator
+  owner: op_lwebster
+  app_url: https://experience.arcgis.com/experience/4df367f14f154a7c82aa53872d09640c
+  layer_url: https://geodata.hawaii.gov/arcgis/rest/services/BusinessEconomy/MapServer/6
+  record_count: null   # host blocked
+  tract_key_field: unknown
+  status_fields: []
+  narrative_or_project_fields: []
+  comparison_set: unknown
+  relevance: low
+  notes: Address-to-OZ locator. geodata.hawaii.gov is not allowed (see hosts_needed).
+
+- state: Hawaii (scout link; national EIG dashboard)
+  item_id: c473c71f0704408f934fbdc342caf1f1
+  item_title: Eligible Opportunity Zones 2026
+  owner: august_EIG
+  app_url: https://www.arcgis.com/apps/dashboards/c473c71f0704408f934fbdc342caf1f1
+  layer_url: https://services5.arcgis.com/JIM0C93ugEcJ7iyY/arcgis/rest/services/OZ_Eligibility_with_New_Tracts/FeatureServer/0
+  record_count: null   # not counted; national eligibility
+  tract_key_field: GEOID
+  status_fields: []
+  narrative_or_project_fields: []
+  comparison_set: n/a
+  relevance: low
+  notes: Sibling dashboard "Certified Opportunity Zone 2.0 Census Tracts" (54756a2642a94300b4ca206399af6f71) uses Official_2026_OZ_2.0_Designation, which duplicates Treasury's list.
+
+- state: Georgia
+  item_id: bc30feed11a44ad69d393dca33af18aa
+  item_title: Report of Opportunity Zone Activity for Calendar Year 2025_results
+  owner: DJ.dca1
+  app_url: null
+  layer_url: https://services2.arcgis.com/Gqyymy5JISeLzyNM/arcgis/rest/services/survey123_de935725c5c146cfacf0218a25e63be7_results/FeatureServer/0
+  record_count: 71
+  tract_key_field: jurisdiction (local government)
+  status_fields: []
+  narrative_or_project_fields:
+    - name: accomplishments
+      alias: Accomplishments
+      non_empty: not counted
+      sample: "Clarkesville: buildings rehabilitated to historic standards were sold at auction ... the opportunity zone for this area is now complete."
+  comparison_set: n/a
+  relevance: low
+  notes: Georgia's STATE opportunity zone program (job tax credit zones), not federal QOZs. Includes test rows.
+
+# ---------------- Links that resolve to nothing usable ----------------
+not_usable:
+  - state: Wisconsin
+    url: https://wedc.maps.arcgis.com/apps/mapviewer/index.html?webmap=2eac8263c081467cb3a193e2b3e76072
+    finding: Web map is private (403 GWM_0003 on item and data). The WEDC org portal is private, so siblings cannot be searched.
+  - state: Alabama
+    url: https://adecagis.alabama.gov/ozones/
+    finding: 2018 OZ 1.0 Web AppBuilder app (config.json -> web map d27ba5edb68e457c81109b48b73afe5c, OZone_Approved_20180423). The OZ 2.0 lead is the OZone_Nominations service above.
+  - state: New Jersey
+    url: https://experience.arcgis.com/experience/1f30e2e9dc954b6eaafb510c170a3234
+    finding: Community Asset Map 2.0. OZ content is the 130-tract nominations layer (2026_Opportunity_Zone_2_0_Nominations, fields CensusTract/County/Municipality/Rural/Geography; equals the certified list) and the OZ Projects layer above. Sibling "2026 Opportunity Zone 2.0 Stakeholder Map" shows only 516 potential tracts with MRI scores.

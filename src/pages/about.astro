@@ -3,20 +3,38 @@ import Layout from '@/layouts/Layout.astro';
 import { DATES, fmt } from '@/lib/timeline';
 ---
 
-<Layout title="About" description="About the OZ 2.0 State-Specific Resource.">
+<Layout title="About" description="A personal, independent project exploring Opportunity Zone 2.0 and the research on it.">
   <div class="max-w-3xl">
     <h1 class="text-3xl font-bold mb-4">About</h1>
+
+    <div class="bg-white border border-oz-neutral-200 border-l-4 border-l-oz-blue rounded p-5 mb-8">
+      <h2 class="text-lg font-semibold mb-2">A personal project</h2>
+      <p class="text-oz-neutral-700 mb-3">
+        This site is my own endeavor: a place to explore the Opportunity Zone landscape, work through
+        the data, and learn the research on what the program does and does not do. I build it on my own
+        time, with my own resources.
+      </p>
+      <p class="text-oz-neutral-700">
+        It is completely independent of my work. It is not affiliated with, funded by, reviewed by, or
+        produced on behalf of my employer or any organization I am connected to, and nothing here
+        represents their views or positions. The analysis, the choices about what to include, and any
+        errors are mine. It is not legal, tax or investment advice. —
+        <a href="https://vargo.city" class="text-oz-blue underline" target="_blank" rel="noopener">Jason Vargo</a>
+      </p>
+    </div>
 
     <p class="text-oz-neutral-700 mb-4">
       The 2025 One Big Beautiful Bill Act made Opportunity Zones permanent and reset the map.
       There is good national-level coverage from EIG, Novogradac, and the OZ industry press.
-      There is almost no resource that helps a planner in a rural-eligible county figure out
-      which tracts they have, who to convene, and how OZ stacks with other federal capital.
+      What I wanted, and could not find, was a state-by-state view a planner in a rural-eligible
+      county could use: which tracts they have, who decides, and how OZ stacks with other federal capital.
+      Building it has been the way I learn the program.
     </p>
     <p class="text-oz-neutral-700 mb-4">
-      This is that resource. It is neutral, evidence-based, and designed to be useful
-      regardless of political stance. It does not advocate for or against designation —
-      it helps planners understand their options and engage the process.
+      The site aims to be neutral and evidence-based, and useful regardless of political stance.
+      It does not advocate for or against designation. Every figure links to a source in the
+      <a href="/references" class="text-oz-blue underline">references</a>, and the
+      <a href="/methodology" class="text-oz-blue underline">methodology</a> page says how the numbers were built.
     </p>
     <p class="text-oz-neutral-700 mb-4">
       Phase 1 covered the nomination round: all 50 states and DC were live by mid-June 2026,
@@ -28,7 +46,7 @@ import { DATES, fmt } from '@/lib/timeline';
       answerable — see <a href="/whats-next#reporting" class="text-oz-blue underline">what happens next</a>.
     </p>
     <p class="text-oz-neutral-700 mb-8">
-      Maintained by <a href="https://vargo.city" class="text-oz-blue underline" target="_blank" rel="noopener">Jason Vargo</a>.
+      Corrections are welcome; they make the learning better.
     </p>
 
     <h2 class="text-xl font-semibold mb-3">Scope</h2>

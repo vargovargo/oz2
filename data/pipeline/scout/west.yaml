@@ -1,0 +1,461 @@
+- state: Washington
+  slug: washington
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: Commerce 'developed an application and scoring criteria, followed by a public comment period... The 99 census tracts selected for nomination came from 152 applications.' Application form and scoring PDF are posted on Box (unreadable here). A search snippet (not verified against the PDF) reports a 185-point rubric with 'market and investment readiness' worth up to 104 points; Peninsula Daily News (2026-03-10) reported investment readiness as an important criterion and that planned housing could score points.
+  application_urls:
+  - https://deptofcommerce.box.com/s/7nzlxpcsfh2rhfrzkhea7x0pmh3vz1fw
+  - https://deptofcommerce.box.com/s/cvqzbn10ivvlmbe0z7zpe5h6y5nqcxw2
+  - https://deptofcommerce.box.com/s/m8uhx2m8bcp7hcss24m4a4rhkmze9vac
+  - https://fundhub.wa.gov/funding/opportunity-zones-20-census-tract-designation-request-for-applications/
+  published_urls:
+  - url: https://commercehub.maps.arcgis.com/apps/dashboards/8646d648e13347d48bd0792026cb9582
+    format: ArcGIS Dashboard (item 8646d648e13347d48bd0792026cb9582, org commercehub)
+    fields: 'unknown - not readable from this environment. The 2026-10-08 release says: "View the full list of nominations and program details on the Summary OZ Dashboard."'
+    description: 'Summary OZ Dashboard of the 99 nominations. Whether it carries applicant or project fields is UNCONFIRMED. Extraction route once arcgis.com is allowed: GET https://www.arcgis.com/sharing/rest/content/items/8646d648e13347d48bd0792026cb9582/data?f=json -> read widget dataSource itemIds -> GET .../content/items/{webmapId}/data?f=json -> operationalLayers[].url (FeatureServer) -> {url}/query?where=1=1&outFields=*&f=geojson (or f=json&returnGeometry=false). Expect 99 tract features; any project text would be attribute fields on that layer.'
+  - url: https://experience.arcgis.com/experience/035ad15299ae4a25ac7585d4d23ec309/page/All-Census-Tracts
+    format: ArcGIS Experience Builder
+    fields: eligible tracts (pre-application map); unknown beyond that
+    description: Commerce GIS map of OZ 2.0-eligible tracts linked from the 2026-03-27 delay notice.
+  - url: https://www.commerce.wa.gov/governor-ferguson-selects-99-opportunity-zones-to-encourage-private-investment/
+    format: web page (press release)
+    fields: counts only (99 tracts, 27 counties, 17 tribal lands, 36 rural, 152 applications)
+    description: Governor nomination announcement, 2026-10-08.
+  - url: https://www.commerce.wa.gov/all-99-washington-opportunity-zones-to-spur-economic-development-get-federal-approval/
+    format: web page (press release)
+    fields: counts only
+    description: Treasury approval announcement, 2026-11-13.
+  named_projects:
+  - name: Peyton Lofts
+    place: Spokane
+    quote: the Peyton Lofts development in Spokane is looking to add residential density to the urban core, transforming a 135-year-old office building into a 96-unit mixed-use residential community by the end of 2027.
+    url: https://www.commerce.wa.gov/governor-ferguson-selects-99-opportunity-zones-to-encourage-private-investment/
+  - name: The Koz on MLK
+    place: Tacoma (Hilltop)
+    quote: The Koz on MLK affordable and workforce housing development in Tacoma’s Hilltop Neighborhood... It now houses 161 units and ground-floor commercial spaces.
+    url: https://www.commerce.wa.gov/governor-ferguson-selects-99-opportunity-zones-to-encourage-private-investment/
+  - name: Marina Square
+    place: Bremerton
+    quote: The Marina Square mixed-use waterfront development in Bremerton completed in 2023... 270 residential units and nearly 13,000 square feet of ground-floor retail
+    url: https://www.commerce.wa.gov/governor-ferguson-selects-99-opportunity-zones-to-encourage-private-investment/
+  selection_criteria_quote: Governor Ferguson’s final selections were based on investment readiness, community alignment and also policy alignment.
+  selection_criteria_url: https://www.commerce.wa.gov/opportunity-zones/
+  records_request:
+    agency: Washington State Department of Commerce (Community Engagement / OZ team, Community.Engagement@Commerce.wa.gov)
+    route_url: https://commercewa.govqa.us/WEBAPP/_rs/supporthome.aspx
+    statute: Public Records Act, Chapter 42.56 RCW
+  hosts_needed:
+  - commercehub.maps.arcgis.com
+  - www.arcgis.com
+  - services.arcgis.com (and services1-9.arcgis.com; exact FeatureServer host unknown until item JSON is read)
+  - experience.arcgis.com
+  - deptofcommerce.box.com
+  - fundhub.wa.gov
+  - content.govdelivery.com
+  - governor.wa.gov
+  notes: 'www.commerce.wa.gov IS reachable now (it was not on 2026-12-02 morning per the plan). The three named projects in the nomination release are OZ 1.0 examples, not projects tied to OZ 2.0 nominations. No published applications list or project list found on commerce.wa.gov; the dashboard is the only candidate and could not be opened. Two sub-applicant leads for local mining: a Thurston County joint application (Tumwater council item, April 2026: Port of Olympia, Thurston EDC, Lacey, Olympia, Thurston County; https://mccmeetingspublic.blob.core.usgovcloudapi.net/tumwater-meet-cc951b99efca41a8a329832ca3e21f50/ITEM-Attachment-003-377817de9a434d8bbd9bd639290356c3.pdf, unread) and Lynnwood Times 2026-10-09 ''Ferguson nominates Marysville, Everett, and Lynnwood'' (https://lynnwoodtimes.com/2026/10/09/opportunity-zones/, unread). Box link mapping: 7nzl... = nomination application (MS Word); cvqz... = scoring criteria PDF (inferred from page order); m8uh... = FAQ PDF. Recommended next step: allow arcgis.com hosts and Box, read the dashboard item JSON; if no project fields, file a PRA request for all 152 applications plus scoring sheets.'
+  last_checked: '2026-12-02'
+- state: Oregon
+  slug: oregon
+  disclosure_tier: partial
+  confidence: high
+  asked_for_projects: 'yes'
+  asked_quote: 'Application Materials: Investment Readiness - ''Evidence of market interest and potential to attract capital - Identified prospective development and/or redevelopment projects - Engagement with relevant developers, investors, project sponsors''; ''Viable, shovel-ready sites or sites with clear timelines for development'' (Business Oregon webinar 2 slides, 2026-03-16).'
+  application_urls:
+  - https://www.oregon.gov/biz/Publications/Opportunity_Zones/OZWebinar2_Slides_260316.pdf
+  - https://www.oregon.gov/biz/Publications/Opportunity_Zones/Tribal_Nation_OZ_Nomination_Memo_Template.docx
+  - https://www.oregon.gov/biz/Publications/Opportunity_Zones/Guidance_for_Tribal_Nations-Nominating_Eligible_Tracts.pdf
+  - https://www.oregon.gov/biz/Publications/Opportunity_Zones/OZ2.0_FAQs.pdf
+  published_urls:
+  - url: https://www.oregon.gov/biz/programs/Opportunity_Zones/PublishingImages/Lists/Nomination%20Process/AllItems/OZ%202.0%20Local%20Nominations%20Received.pdf
+    format: PDF (2 pages, text layer)
+    fields: Tract Number (GEOID), County, Nominating Org, Tract Type (Rural/Non-rural; ** = tribal nomination)
+    description: 'Every local nomination application received: 106 tract rows. No project fields, but it gives applied-vs-not and the applicant per tract.'
+  - url: https://www.oregon.gov/biz/Publications/Opportunity_Zones/OZ%202.0%20Final%20Designations.pdf
+    format: PDF (text layer)
+    fields: Tract, County, Nominating Organization, Type
+    description: 'The 58 final designations with nominating organization. Compare with the received list: 106 applied, 58 chosen.'
+  - url: https://experience.arcgis.com/experience/d10c9509d43d468398a09b3196c7e3fe
+    format: ArcGIS Experience
+    fields: tract details including rural/non-rural (per page text)
+    description: Interactive map of selected tracts.
+  named_projects: []
+  selection_criteria_quote: 'Applications are ''reviewed and evaluated for investment readiness, local capacity and support, and overall strategic alignment.'' Rubric: ''The tract includes viable, shovel-ready projects or sites with clear timelines for development.'''
+  selection_criteria_url: https://www.oregon.gov/biz/programs/opportunity_zones/pages/default.aspx
+  records_request:
+    agency: Business Oregon (incentives.program@biz.oregon.gov)
+    route_url: null
+    statute: Oregon Public Records Law, ORS 192.311-192.478
+  hosts_needed:
+  - experience.arcgis.com
+  notes: 'Strongest harvest candidate in the West for the denominator: the applications-received list is tract-level with applicant names (pdftotext -layout parses cleanly; 106 rows, 58 final). Project detail sits in the applications'' Investment Readiness sections, which are not published: request the 106 applications plus evaluation scores. Records route URL not found (a guessed Business Oregon public-records page returned 404).'
+  last_checked: '2026-12-02'
+- state: California
+  slug: california
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: 'yes'
+  asked_quote: GO-Biz evaluated the 1,232 tract recommendations submitted through the Local Authority Recommendation Form for 'developmental readiness and local economic impact'; the form asked about committed public investment and strategic sectors from the California Jobs First Blueprint (search-snippet summary of the form instructions; PDF not readable here).
+  application_urls:
+  - https://business.ca.gov/wp-content/uploads/Local-Authority-Recommendation-Form-Instructions.pdf
+  - https://business.ca.gov/wp-content/uploads/OZ-2.0-FAQ-2.pdf
+  - https://business.ca.gov/wp-content/uploads/Public-Comment-Period-FAQ-08-05-2026.pdf
+  published_urls:
+  - url: https://dof.ca.gov/forecasting/demographics/california-opportunity-zones/
+    format: web page (DOF); format of any tract file unknown
+    fields: unknown; search snippets say DOF scored tracts on poverty, income, rent burden, crowding and unemployment and published an initial list of 560 tracts for comment on 2026-08-03
+    description: 'Department of Finance OZ page: draft list, comment portal (3,754 comments on 863 tracts) and final 620. Not readable here.'
+  named_projects:
+  - name: (place) Selma draft-list tract
+    place: Selma, Fresno County
+    quote: Selma lands on draft list for tax opportunity zones
+    url: https://midvalleytimes.com/article/news/2026/08/05/selma-lands-on-draft-list-for-tax-opportunity-zones/
+  selection_criteria_quote: The final list balances the Finance score, local recommendations and public comments (search summary of GO-Biz/DOF pages; not read directly).
+  selection_criteria_url: https://business.ca.gov/resources/infrastructure-development/opportunity-zones-in-california/
+  records_request:
+    agency: GO-Biz (Zones@GOBIZ.CA.GOV) for recommendation forms; Department of Finance for public comments and scores
+    route_url: null
+    statute: California Public Records Act, Gov. Code 7920.000 et seq.
+  hosts_needed:
+  - business.ca.gov
+  - dof.ca.gov
+  - static.business.ca.gov
+  - www.sandiego.gov
+  - storage.googleapis.com
+  - midvalleytimes.com
+  notes: 'Two collections: 1,232 Local Authority Recommendation Forms (GO-Biz) and 3,754 public comments (DOF). Whether DOF published the scores, the comments or the recommendations is unknown; if the scored tract file is public, the tier could move to partial. Local-document leads: San Diego memo (https://www.sandiego.gov/sites/default/files/2026-07/opportunity-zone-2.0-census-tract-recommendations-memo.pdf), San Rafael comment letter (https://storage.googleapis.com/proudcity/sanrafaelca/2026/08/Opportunity-Zone-2.0-City-of-San-Rafael_comment-letter-20260820.pdf), Tulare council item; cities'' own submissions are likely in council packets. Sizeable state (620 tracts) so worth a proper look once business.ca.gov and dof.ca.gov are allowed.'
+  last_checked: '2026-12-02'
+- state: Idaho
+  slug: idaho
+  disclosure_tier: partial
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: Communities submitted 36 potential tracts to the Idaho Economic Advisory Council; 'recommendations were largely ranked by likelihood to see investment with the incentives based on data from the Urban Institute' (Idaho Capital Sun, 2026-07-30). Application content not read.
+  application_urls:
+  - https://commerce.idaho.gov/content/uploads/2026/03/Idaho-OZ-FAQ.pdf
+  - https://commerce.idaho.gov/incentives/opportunity-zones/
+  published_urls:
+  - url: https://idahocapitalsun.com/2026/07/30/idaho-to-submit-opportunity-zone-proposals-seeking-tax-breaks-for-economic-development/
+    format: news article
+    fields: ranked recommendations by community; lower-ranked communities named
+    description: Reports the EAC ranked list (36 submitted, 25 recommended). The EAC meeting packet is the likely primary source and was not located.
+  - url: https://commerce.idaho.gov/press/united-states-treasury-approves-idaho-opportunity-zone-2-0-nominations/
+    format: web page (press release)
+    fields: tract table (per search summary)
+    description: Idaho Commerce certification release, 2026-10-01.
+  named_projects:
+  - name: (place) Shoshone County / Silver Valley tract
+    place: Kellogg, Smelterville, Wardner
+    quote: the proposed Shoshone County Opportunity Zone includes all of Kellogg, Smelterville and Wardner
+    url: https://cdapress.com/news/2026/aug/10/shoshone-county-eyeing-opportunity-zone-benefits-c/
+  - name: (place) Boise tracts
+    place: Boise
+    quote: Boise leads the state with five census tracts.
+    url: https://idahobusinessreview.com/2026/10/02/us-treasury-approves-idaho-opportunity-zone-2-nominations/
+  - name: (place) Coeur d’Alene tract (county and Coeur d’Alene Tribe both applied)
+    place: Kootenai County
+    quote: For a Coeur d’Alene tract, the county and Coeur d’Alene Tribe both submitted an application (search summary).
+    url: https://idahocapitalsun.com/2026/07/30/idaho-to-submit-opportunity-zone-proposals-seeking-tax-breaks-for-economic-development/
+  selection_criteria_quote: '''The council’s recommendations were largely ranked by likelihood to see investment with the incentives based on data from the Urban Institute.'''
+  selection_criteria_url: https://idahocapitalsun.com/2026/07/30/idaho-to-submit-opportunity-zone-proposals-seeking-tax-breaks-for-economic-development/
+  records_request:
+    agency: Idaho Commerce (OZ@commerce.idaho.gov); Idaho Economic Advisory Council
+    route_url: null
+    statute: Idaho Public Records Act, Idaho Code 74-101 et seq.
+  hosts_needed:
+  - commerce.idaho.gov (Cloudflare challenge, not the proxy)
+  - idahocapitalsun.com
+  - cdapress.com
+  - idahobusinessreview.com
+  notes: 'Tier is partial because the ranked list (36 applied, 25 recommended, named lower-ranked communities: Rexburg, Moscow, Blanchard, Jerome, Power County) was reported in the press; whether the EAC packet itself is posted is unconfirmed. Applications came from cities, counties and tribes. Ranking leaned on Urban Institute data, so projects may have mattered less here than elsewhere.'
+  last_checked: '2026-12-02'
+- state: Montana
+  slug: montana
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: '''In 2026, Gov. Greg Gianforte selected Montana’s 25 Opportunity Zones through a local application and scoring process... The application and scoring developed by Commerce was distributed to local governments, tribal governments and economic development groups... submission deadline of July 7, 2026. Applications were evaluated by a scoring team at Commerce and the Governor’s Office.'' Application form not posted.'
+  application_urls: []
+  published_urls:
+  - url: https://experience.arcgis.com/experience/4d3ffdb5a9874fc49f3382de122d6847
+    format: ArcGIS Experience
+    fields: unknown (OZ 1.0 and 2.0 tracts map by MT Census and Economic Information Center)
+    description: Map only.
+  - url: https://nbcmontana.com/news/local/25-new-opportunity-zones-approved-in-montana
+    format: news article
+    fields: counts (25 tracts, 16 counties)
+    description: Approval coverage.
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: https://commerce.mt.gov/Infrastructure-Planning/Resources/Opportunity-Zones/
+  records_request:
+    agency: Montana Department of Commerce, Community Development Division ((406) 841-2700)
+    route_url: null
+    statute: Montana Constitution Art. II sec. 9; Public Records Act, MCA 2-6-1001 et seq.
+  hosts_needed:
+  - experience.arcgis.com
+  notes: 'Application and scoring materials were distributed privately, not posted. Governor submitted 2026-09-25. Request: all applications received, the scoring sheets, and the application template.'
+  last_checked: '2026-12-02'
+- state: Wyoming
+  slug: wyoming
+  disclosure_tier: none
+  confidence: high
+  asked_for_projects: 'no'
+  asked_quote: null
+  application_urls: []
+  published_urls:
+  - url: https://wyomingbusiness.org/business/financing/financial-incentives/opportunity-zones/
+    format: web page with embedded map
+    fields: tract, county, community, rural status, population
+    description: All 20 OZ 2.0 tracts.
+  - url: https://wyomingbusiness.org/wp-content/uploads/2026/07/Opportunity-Zones-2.0-Working-Group-Webinar-1.pdf
+    format: PDF
+    fields: unknown (not read)
+    description: July 29 webinar on how the zones were chosen.
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: null
+  records_request:
+    agency: null
+    route_url: null
+    statute: null
+  hosts_needed: []
+  notes: 'No selection was needed: Wyoming had 20 eligible tracts and a 25-tract floor, and all 20 were designated (state_metadata designation block: eligible_final 20, designated 20). Projects could not have driven tract choice. Exclude from records requests.'
+  last_checked: '2026-12-02'
+- state: Nevada
+  slug: nevada
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: 'GOED: the proposed tracts were ''drafted in partnership with local governments, regional economic development organizations, tribal partners''; ''The draft list is now open for public comment'' (search snippet of goed.nv.gov/opportunityzones/).'
+  application_urls: []
+  published_urls:
+  - url: https://goed.nv.gov/opportunityzones/
+    format: web page; draft list format unknown
+    fields: proposed tracts (draft list for public comment)
+    description: Draft nomination list posted for comment; page not readable here.
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: https://goed.nv.gov/opportunityzones/
+  records_request:
+    agency: Nevada Governor's Office of Economic Development (GOED)
+    route_url: null
+    statute: Nevada Public Records Act, NRS Chapter 239
+  hosts_needed:
+  - goed.nv.gov
+  - www.business.nv.gov
+  notes: No evidence of a formal application, so tier left unknown. Public comments on the draft list and partner submissions from regional development authorities (e.g. NNDA) are the likely records. Read goed.nv.gov once allowed.
+  last_checked: '2026-12-02'
+- state: Utah
+  slug: utah
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: 'yes'
+  asked_quote: '''June through July 2026 - GOED conducted data-based analysis and distributed surveys to local economic development organizations, community members, business owners, etc., to better understand and weigh the case for specific tracts.'' Recommendations used ''information from local economic developers, business owners, and developers, as well as data on existing infrastructure''.'
+  application_urls:
+  - https://business.utah.gov/opportunity-zones/
+  published_urls:
+  - url: https://business.utah.gov/opportunity-zones/
+    format: web table
+    fields: GEOID, tract, county, rural/non-rural
+    description: The 37 recommended (all certified) tracts.
+  - url: https://goeo.maps.arcgis.com/apps/instant/sidebar/index.html?appid=4995e13acd904815b5fb8d5866deba8d
+    format: ArcGIS Instant app ("View All Map Layers")
+    fields: unknown
+    description: Map layers; may include analysis layers. Not readable here.
+  named_projects: []
+  selection_criteria_quote: '''Tract recommendations were based on quantitative and qualitative data gathered on the 147 federally identified census tracts... This included information from local economic developers, business owners, and developers, as well as data on existing infrastructure and economic and demographic conditions.'''
+  selection_criteria_url: https://business.utah.gov/opportunity-zones/
+  records_request:
+    agency: Governor's Office of Economic Opportunity (Go Utah), Data Manager Olivia Midgley
+    route_url: null
+    statute: Government Records Access and Management Act (GRAMA), Utah Code 63G-2
+  hosts_needed:
+  - goeo.maps.arcgis.com
+  notes: Survey responses from developers and business owners are the project-bearing records. Note that GRAMA may protect some business information submitted by private parties.
+  last_checked: '2026-12-02'
+- state: Arizona
+  slug: arizona
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: 'yes'
+  asked_quote: 'Recommenders (counties, tribal nations, and cities over 10,000 in Maricopa, Pima and Pinal) picked tracts in an ACA map tool, ranked them and gave a brief written justification per tract; ACA criteria emphasized investment readiness: water, power and sewer, zoning and entitlements, sites suitable for redevelopment, and capacity to support investor-profitable projects (state_metadata.yaml record from the ACA page; ACA page not readable today).'
+  application_urls:
+  - https://www.azcommerce.com/arizona-opportunity-zones/oz-20-recommendation-process/
+  - https://www.azcommerce.com/media/ytopb2px/oz-20_shawn-neidorf_aca_final.pdf
+  published_urls:
+  - url: https://www.azcommerce.com/arizona-opportunity-zones/zones/
+    format: web page
+    fields: unknown
+    description: ACA zones page; reports Treasury approved all 127 on 2026-10-29 (search snippet).
+  named_projects:
+  - name: (place) Flagstaff tracts
+    place: Flagstaff, Coconino County
+    quote: Flagstaff's two tracts were nominated... with recommendations from the City of Flagstaff and Coconino County (search summary).
+    url: https://www.chooseflagstaff.com/opportunity-zones/
+  - name: (place) Cochise County tracts
+    place: Cochise County
+    quote: Cochise County's four tracts are in the nominated list (search summary).
+    url: https://www.cochise.az.gov/1006/Opportunity-Zones
+  selection_criteria_quote: 'Investment readiness: available water, power and sewer, zoning and entitlement status, proximity to roads and population centers, open land or redevelopment sites, capacity to support investor-profitable projects (per state_metadata.yaml summary of the ACA process page).'
+  selection_criteria_url: https://www.azcommerce.com/arizona-opportunity-zones/oz-20-recommendation-process/
+  records_request:
+    agency: Arizona Commerce Authority (oz@azcommerce.com)
+    route_url: null
+    statute: Arizona Public Records Law, A.R.S. 39-121 et seq.
+  hosts_needed:
+  - www.azcommerce.com (Cloudflare challenge, not the proxy)
+  - www.chooseflagstaff.com
+  - www.cochise.az.gov
+  notes: 'Per-tract written justifications and rankings sit in the ACA map tool''s submissions: a compact, structured request target (125-127 picks from a few dozen recommenders). Filed 2026-07-09 per state_metadata.'
+  last_checked: '2026-12-02'
+- state: New Mexico
+  slug: new-mexico
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: Nominations ran through the seven regional Councils of Governments to EDNM (COG deadline 2026-05-15); EDNM scoring considerations favored 'clear development potential, supportive local land-use policies, available land or redevelopment opportunities, proximity to economic anchors' (state_metadata.yaml record). COG submission form not found.
+  application_urls:
+  - https://www.edd.newmexico.gov/programs-and-services/communities/opportunity-zones/
+  published_urls:
+  - url: https://www.governor.state.nm.us/newsroom/new-opportunity-zones-to-bring-investment-jobs-to-nm-2185/
+    format: web page (press release, 2026-11-02)
+    fields: counts and place names (65 tracts, 22 counties, ~55% rural)
+    description: Governor/EDD release; snippet lists places including Las Cruces, Mesilla, Deming, Lordsburg.
+  named_projects:
+  - name: (places) Doña Ana County tracts
+    place: Las Cruces (3), near Sunland Park (1)
+    quote: Four Doña Ana County areas nominated for federal investment tax incentives
+    url: https://www.organmountainnews.com/dona-ana-county-opportunity-zones-investment-nominations-2026/
+  - name: (places) named in state release
+    place: Las Cruces, Mesilla, Deming, Lordsburg
+    quote: Communities across New Mexico could see new business investment, development and jobs across 65 census tracts selected by the state
+    url: https://edd.newmexico.gov/opportunity-zones
+  selection_criteria_quote: null
+  selection_criteria_url: https://www.edd.newmexico.gov/programs-and-services/communities/opportunity-zones/
+  records_request:
+    agency: New Mexico Economic Development Department (EDNM); also each COG
+    route_url: null
+    statute: Inspection of Public Records Act (IPRA), NMSA 1978 14-2-1 et seq.
+  hosts_needed:
+  - www.edd.newmexico.gov
+  - edd.newmexico.gov
+  - www.governor.state.nm.us
+  - www.organmountainnews.com
+  notes: COG submissions to EDNM are the project-bearing records; COGs (also public bodies under IPRA) may hold richer local packets. Note www.edd.newmexico.gov is listed in the brief as allowlisted but failed DNS here.
+  last_checked: '2026-12-02'
+- state: Colorado
+  slug: colorado
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: 'OEDIT ran regional convenings plus a public GIS tool and online feedback form for tract-level input (deadline 2026-06-30) (state_metadata.yaml). Polis: ''We really wanted to hear where prospective investment was'' (search snippet, Colorado Sun 2026-10-03).'
+  application_urls:
+  - https://oedit.colorado.gov/colorado-opportunity-zone-program
+  - https://www.gjep.org/wp-content/uploads/2026/05/Spring-2026_OEDIT-Grand-Junction-Gathering.pdf
+  published_urls:
+  - url: https://experience.arcgis.com/experience/5f598808a6c240d7a7aa0adb2585316c
+    format: ArcGIS Experience
+    fields: unknown
+    description: Colorado Opportunity Zone 2.0 Interactive Map.
+  - url: https://coloradosun.com/2026/10/03/opportunity-zones-low-income-colorado-investors-tax-break/
+    format: news article
+    fields: aggregate stats (89 of 91 overlap an Enterprise Zone, 33 Rural Jump-Start, 28 rural)
+    description: Coverage of the 91 picks.
+  named_projects:
+  - name: (place) Salida tract
+    place: Salida, Chaffee County
+    quote: Salida Awarded Opportunity Zone 2.0
+    url: https://arkvalleyvoice.com/salida-awarded-opportunity-zone-2-0/
+  - name: (place) Mesa County tracts (3)
+    place: Mesa County / Grand Junction
+    quote: Polis submits 91 census tracts, including three in Mesa County, to be Opportunity Zones
+    url: https://www.gjsentinel.com/news/business/polis-submits-91-census-tracts-including-three-in-mesa-county-to-be-opportunity-zones/article_29f06cf7-8873-446e-852a-dd1a6aeb1e4b.html
+  selection_criteria_quote: '''The zones submitted today were chosen with significant input from local leadership'' (Polis, search snippet).'
+  selection_criteria_url: https://coloradobiz.com/colorado-submits-91-census-tracts-opportunity-zone-status/
+  records_request:
+    agency: Colorado OEDIT (oedit.info@state.co.us)
+    route_url: null
+    statute: Colorado Open Records Act (CORA), C.R.S. 24-72-200.1 et seq.
+  hosts_needed:
+  - oedit.colorado.gov (CloudFront 403, not the proxy)
+  - experience.arcgis.com
+  - coloradosun.com
+  - www.gjsentinel.com
+  - arkvalleyvoice.com
+  - www.gjep.org
+  notes: Feedback-form submissions and convening notes are the records to request. Unknown whether the feedback form asked for projects. Pueblo keeps its own 'Opportunity Zones And Projects Map' (https://www.pueblo.us/2487/Opportunity-Zones-And-Projects-Map), a local-mining lead.
+  last_checked: '2026-12-02'
+- state: Alaska
+  slug: alaska
+  disclosure_tier: none
+  confidence: medium
+  asked_for_projects: 'no'
+  asked_quote: No application. DCCED published a 'Proposed Statewide Economic Development Opportunity Zones 2026 Map' for written comment (2026-04-16 to 04-30) with an oral hearing on 2026-04-14 (Alaska Online Public Notice 222995).
+  application_urls:
+  - https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=222995
+  published_urls:
+  - url: https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=222995
+    format: public notice with PDF attachments
+    fields: proposed map of tracts
+    description: Proposed 2026 OZ map and EIG guidance attachments.
+  - url: https://www.commerce.alaska.gov/web/Portals/0/pub/Press%20Releases/2026/26-002%20Media%20Alert%20Opportunity%20Zones%202.0.pdf
+    format: PDF media alert
+    fields: unknown (not read)
+    description: DCCED media alert on OZ 2.0.
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: null
+  records_request:
+    agency: Alaska DCCED (comments to emily.fairbanks@alaska.gov per search snippet)
+    route_url: null
+    statute: Alaska Public Records Act, AS 40.25.110-.220
+  hosts_needed:
+  - aws.state.ak.us
+  - www.commerce.alaska.gov (DataDome bot block, not the proxy)
+  notes: 'Little room to choose: 25 of 33 eligible tracts designated (25-tract floor). The state proposed a map and took comments; the comment file is requestable but low value.'
+  last_checked: '2026-12-02'
+- state: Hawaii
+  slug: hawaii
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: 'No application found. DBEDT accepted outside evidence: DBEDT hosts a MauiWES report dated 2026-07-27 written ''for use in evaluating Opportunity Zone eligibility'' of Lahaina tracts 314.04 and 314.05. State GIS metadata says designations followed ''extensive engagement with federal, county, private-sector, and community stakeholders'' (search snippet).'
+  application_urls: []
+  published_urls:
+  - url: https://invest.hawaii.gov/wp-content/uploads/2026/07/MauiWES_Evidence_Opportunity_Zone_Lahaina_Final.pdf
+    format: PDF
+    fields: tract-level post-wildfire socioeconomic evidence (no projects)
+    description: Third-party submission supporting the Lahaina tracts.
+  - url: https://experience.arcgis.com/experience/4df367f14f154a7c82aa53872d09640c
+    format: ArcGIS Experience
+    fields: unknown
+    description: Hawaii OZ GIS map.
+  - url: https://www.arcgis.com/apps/dashboards/c473c71f0704408f934fbdc342caf1f1
+    format: ArcGIS Dashboard
+    fields: unknown
+    description: Linked from invest.hawaii.gov/oz.
+  named_projects:
+  - name: (place) Lahaina Front Street tract
+    place: Lahaina, Maui
+    quote: The tracts are 19 on Oʻahu, four on Hawaiʻi Island and two on Maui, including Lahaina's Front Street census tract (search summary).
+    url: https://www.hawaiinewsnow.com/2026/11/06/gov-green-announces-hawaiis-opportunity-zones-20-designations/
+  - name: (place) Waikiki tracts (5), incl. Koa Avenue
+    place: Waikiki, Honolulu
+    quote: five of Hawaiʻi's 25 new zones are located in Waikīkī (search summary of Civil Beat).
+    url: https://civilbeat.org/?p=1877989
+  selection_criteria_quote: null
+  selection_criteria_url: https://invest.hawaii.gov/business-programs/opportunity-zones/
+  records_request:
+    agency: Hawaii DBEDT, Business Development and Support Division (mark.j.ritchie@hawaii.gov)
+    route_url: null
+    statute: Uniform Information Practices Act (UIPA), HRS Chapter 92F
+  hosts_needed:
+  - governor.hawaii.gov
+  - files.hawaii.gov
+  - geodata.hawaii.gov
+  - www.arcgis.com
+  - experience.arcgis.com
+  notes: The governor's 2026-11-05 release (governor.hawaii.gov) and DBEDT nr-26-29 (https://files.hawaii.gov/dbedt/news/nr-26-29.pdf) were not readable here. Stakeholder submissions to DBEDT (like the MauiWES report) are requestable. The 2026/11 'Maui-County-Opportunity-Zones.pdf' on invest.hawaii.gov is an OZ 1.0-era (2018 market data) investor overview, not an OZ 2.0 record.
+  last_checked: '2026-12-02'

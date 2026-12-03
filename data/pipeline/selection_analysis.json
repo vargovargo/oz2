@@ -1,0 +1,1706 @@
+{
+ "states": [
+  "WI",
+  "FL",
+  "AL",
+  "SC",
+  "AR",
+  "WA"
+ ],
+ "generated_from": "scripts/analyze_selection_pipeline.py",
+ "funnel": [
+  {
+   "state": "AL",
+   "eligible": 563,
+   "designated": 141,
+   "put_forward": 219,
+   "designated_among_put_forward": 0.57,
+   "share_of_designated_put_forward": 0.88,
+   "designated_rate_not_put_forward": 0.049
+  },
+  {
+   "state": "AR",
+   "eligible": 310,
+   "designated": 78,
+   "put_forward": 154,
+   "designated_among_put_forward": 0.47,
+   "share_of_designated_put_forward": 0.94,
+   "designated_rate_not_put_forward": 0.032
+  },
+  {
+   "state": "FL",
+   "eligible": 1367,
+   "designated": 342,
+   "put_forward": 715,
+   "designated_among_put_forward": 0.43,
+   "share_of_designated_put_forward": 0.89,
+   "designated_rate_not_put_forward": 0.057
+  },
+  {
+   "state": "SC",
+   "eligible": 449,
+   "designated": 113,
+   "put_forward": 262,
+   "designated_among_put_forward": 0.42,
+   "share_of_designated_put_forward": 0.98,
+   "designated_rate_not_put_forward": 0.011
+  },
+  {
+   "state": "WA",
+   "eligible": 396,
+   "designated": 99,
+   "put_forward": 123,
+   "designated_among_put_forward": 0.8,
+   "share_of_designated_put_forward": 1.0,
+   "designated_rate_not_put_forward": 0.0
+  },
+  {
+   "state": "WI",
+   "eligible": 308,
+   "designated": 77,
+   "put_forward": 131,
+   "designated_among_put_forward": 0.56,
+   "share_of_designated_put_forward": 0.96,
+   "designated_rate_not_put_forward": 0.017
+  }
+ ],
+ "model_tract_only": {
+  "n": 3123,
+  "pseudo_r2": 0.09,
+  "terms": [
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.06,
+    "ame_pp": 1.0,
+    "p": 0.36
+   },
+   {
+    "term": "mfi_ratio_z",
+    "odds_ratio": 0.98,
+    "ame_pp": -0.4,
+    "p": 0.7
+   },
+   {
+    "term": "pop_z",
+    "odds_ratio": 1.15,
+    "ame_pp": 2.4,
+    "p": 0.015
+   },
+   {
+    "term": "log_density_z",
+    "odds_ratio": 0.65,
+    "ame_pp": -7.1,
+    "p": 1.1e-06
+   },
+   {
+    "term": "unemp_rate_z",
+    "odds_ratio": 0.94,
+    "ame_pp": -1.0,
+    "p": 0.24
+   },
+   {
+    "term": "pct_ba_plus_z",
+    "odds_ratio": 1.12,
+    "ame_pp": 1.8,
+    "p": 0.078
+   },
+   {
+    "term": "pct_renter_z",
+    "odds_ratio": 1.46,
+    "ame_pp": 6.3,
+    "p": 1.1e-10
+   },
+   {
+    "term": "vacancy_rate_z",
+    "odds_ratio": 1.02,
+    "ame_pp": 0.3,
+    "p": 0.73
+   },
+   {
+    "term": "median_home_value_z",
+    "odds_ratio": 1.07,
+    "ame_pp": 1.1,
+    "p": 0.32
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 3.09,
+    "ame_pp": 18.7,
+    "p": 8.8e-23
+   },
+   {
+    "term": "has_nmtc",
+    "odds_ratio": 1.84,
+    "ame_pp": 10.1,
+    "p": 6.5e-06
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 1.26,
+    "ame_pp": 3.8,
+    "p": 0.15
+   },
+   {
+    "term": "ui_tier1",
+    "odds_ratio": 1.39,
+    "ame_pp": 5.5,
+    "p": 0.011
+   }
+  ]
+ },
+ "model_with_put_forward": {
+  "n": 3123,
+  "pseudo_r2": 0.322,
+  "terms": [
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.06,
+    "ame_pp": 0.7,
+    "p": 0.48
+   },
+   {
+    "term": "mfi_ratio_z",
+    "odds_ratio": 1.0,
+    "ame_pp": -0.0,
+    "p": 0.98
+   },
+   {
+    "term": "pop_z",
+    "odds_ratio": 1.13,
+    "ame_pp": 1.6,
+    "p": 0.096
+   },
+   {
+    "term": "log_density_z",
+    "odds_ratio": 0.68,
+    "ame_pp": -4.8,
+    "p": 0.00013
+   },
+   {
+    "term": "unemp_rate_z",
+    "odds_ratio": 0.93,
+    "ame_pp": -0.9,
+    "p": 0.21
+   },
+   {
+    "term": "pct_ba_plus_z",
+    "odds_ratio": 1.14,
+    "ame_pp": 1.6,
+    "p": 0.052
+   },
+   {
+    "term": "pct_renter_z",
+    "odds_ratio": 1.29,
+    "ame_pp": 3.1,
+    "p": 0.00031
+   },
+   {
+    "term": "vacancy_rate_z",
+    "odds_ratio": 1.06,
+    "ame_pp": 0.7,
+    "p": 0.41
+   },
+   {
+    "term": "median_home_value_z",
+    "odds_ratio": 1.09,
+    "ame_pp": 1.0,
+    "p": 0.45
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.32,
+    "ame_pp": 10.4,
+    "p": 2.4e-13
+   },
+   {
+    "term": "has_nmtc",
+    "odds_ratio": 1.54,
+    "ame_pp": 5.3,
+    "p": 0.0037
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 1.28,
+    "ame_pp": 3.1,
+    "p": 0.19
+   },
+   {
+    "term": "ui_tier1",
+    "odds_ratio": 1.48,
+    "ame_pp": 4.8,
+    "p": 0.0055
+   },
+   {
+    "term": "put_forward_i",
+    "odds_ratio": 26.77,
+    "ame_pp": 40.6,
+    "p": 2.1e-38
+   }
+  ]
+ },
+ "stage1_put_forward": {
+  "n": 3123,
+  "pseudo_r2": 0.074,
+  "terms": [
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.04,
+    "ame_pp": 0.9,
+    "p": 0.45
+   },
+   {
+    "term": "mfi_ratio_z",
+    "odds_ratio": 0.97,
+    "ame_pp": -0.8,
+    "p": 0.55
+   },
+   {
+    "term": "pop_z",
+    "odds_ratio": 1.1,
+    "ame_pp": 2.1,
+    "p": 0.048
+   },
+   {
+    "term": "log_density_z",
+    "odds_ratio": 0.78,
+    "ame_pp": -5.5,
+    "p": 0.0084
+   },
+   {
+    "term": "unemp_rate_z",
+    "odds_ratio": 0.99,
+    "ame_pp": -0.3,
+    "p": 0.79
+   },
+   {
+    "term": "pct_ba_plus_z",
+    "odds_ratio": 1.01,
+    "ame_pp": 0.2,
+    "p": 0.88
+   },
+   {
+    "term": "pct_renter_z",
+    "odds_ratio": 1.37,
+    "ame_pp": 7.1,
+    "p": 9.4e-08
+   },
+   {
+    "term": "vacancy_rate_z",
+    "odds_ratio": 0.98,
+    "ame_pp": -0.4,
+    "p": 0.78
+   },
+   {
+    "term": "median_home_value_z",
+    "odds_ratio": 1.0,
+    "ame_pp": -0.1,
+    "p": 0.95
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.42,
+    "ame_pp": 19.9,
+    "p": 6.8e-13
+   },
+   {
+    "term": "has_nmtc",
+    "odds_ratio": 1.72,
+    "ame_pp": 12.2,
+    "p": 2.3e-05
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 1.12,
+    "ame_pp": 2.6,
+    "p": 0.6
+   },
+   {
+    "term": "ui_tier1",
+    "odds_ratio": 1.07,
+    "ame_pp": 1.4,
+    "p": 0.58
+   }
+  ]
+ },
+ "stage2_rates": {
+  "multi_submitter": {
+   "AR": [
+    {
+     "value": false,
+     "n": 119,
+     "designated": 54,
+     "rate": 0.45
+    },
+    {
+     "value": true,
+     "n": 35,
+     "designated": 19,
+     "rate": 0.54
+    }
+   ],
+   "FL": [
+    {
+     "value": false,
+     "n": 507,
+     "designated": 184,
+     "rate": 0.36
+    },
+    {
+     "value": true,
+     "n": 208,
+     "designated": 121,
+     "rate": 0.58
+    }
+   ],
+   "SC": [
+    {
+     "value": false,
+     "n": 212,
+     "designated": 76,
+     "rate": 0.36
+    },
+    {
+     "value": true,
+     "n": 50,
+     "designated": 35,
+     "rate": 0.7
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 130,
+     "designated": 73,
+     "rate": 0.56
+    },
+    {
+     "value": true,
+     "n": 1,
+     "designated": 1,
+     "rate": 1.0
+    }
+   ]
+  },
+  "ranked_first_by_submitter": {
+   "AL": [
+    {
+     "value": false,
+     "n": 164,
+     "designated": 73,
+     "rate": 0.45
+    },
+    {
+     "value": true,
+     "n": 55,
+     "designated": 51,
+     "rate": 0.93
+    }
+   ],
+   "AR": [
+    {
+     "value": false,
+     "n": 86,
+     "designated": 27,
+     "rate": 0.31
+    },
+    {
+     "value": true,
+     "n": 68,
+     "designated": 46,
+     "rate": 0.68
+    }
+   ],
+   "SC": [
+    {
+     "value": false,
+     "n": 182,
+     "designated": 54,
+     "rate": 0.3
+    },
+    {
+     "value": true,
+     "n": 60,
+     "designated": 55,
+     "rate": 0.92
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 27,
+     "designated": 10,
+     "rate": 0.37
+    },
+    {
+     "value": true,
+     "n": 8,
+     "designated": 5,
+     "rate": 0.62
+    }
+   ]
+  },
+  "former_oz1": {
+   "AL": [
+    {
+     "value": false,
+     "n": 137,
+     "designated": 59,
+     "rate": 0.43
+    },
+    {
+     "value": true,
+     "n": 82,
+     "designated": 65,
+     "rate": 0.79
+    }
+   ],
+   "AR": [
+    {
+     "value": false,
+     "n": 99,
+     "designated": 37,
+     "rate": 0.37
+    },
+    {
+     "value": true,
+     "n": 55,
+     "designated": 36,
+     "rate": 0.65
+    }
+   ],
+   "FL": [
+    {
+     "value": false,
+     "n": 490,
+     "designated": 194,
+     "rate": 0.4
+    },
+    {
+     "value": true,
+     "n": 225,
+     "designated": 111,
+     "rate": 0.49
+    }
+   ],
+   "SC": [
+    {
+     "value": false,
+     "n": 184,
+     "designated": 59,
+     "rate": 0.32
+    },
+    {
+     "value": true,
+     "n": 78,
+     "designated": 52,
+     "rate": 0.67
+    }
+   ],
+   "WA": [
+    {
+     "value": false,
+     "n": 66,
+     "designated": 50,
+     "rate": 0.76
+    },
+    {
+     "value": true,
+     "n": 57,
+     "designated": 49,
+     "rate": 0.86
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 67,
+     "designated": 28,
+     "rate": 0.42
+    },
+    {
+     "value": true,
+     "n": 64,
+     "designated": 46,
+     "rate": 0.72
+    }
+   ]
+  },
+  "rural": {
+   "AL": [
+    {
+     "value": false,
+     "n": 111,
+     "designated": 76,
+     "rate": 0.68
+    },
+    {
+     "value": true,
+     "n": 108,
+     "designated": 48,
+     "rate": 0.44
+    }
+   ],
+   "AR": [
+    {
+     "value": false,
+     "n": 38,
+     "designated": 26,
+     "rate": 0.68
+    },
+    {
+     "value": true,
+     "n": 116,
+     "designated": 47,
+     "rate": 0.41
+    }
+   ],
+   "FL": [
+    {
+     "value": false,
+     "n": 574,
+     "designated": 223,
+     "rate": 0.39
+    },
+    {
+     "value": true,
+     "n": 141,
+     "designated": 82,
+     "rate": 0.58
+    }
+   ],
+   "SC": [
+    {
+     "value": false,
+     "n": 62,
+     "designated": 26,
+     "rate": 0.42
+    },
+    {
+     "value": true,
+     "n": 200,
+     "designated": 85,
+     "rate": 0.42
+    }
+   ],
+   "WA": [
+    {
+     "value": false,
+     "n": 87,
+     "designated": 63,
+     "rate": 0.72
+    },
+    {
+     "value": true,
+     "n": 36,
+     "designated": 36,
+     "rate": 1.0
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 87,
+     "designated": 52,
+     "rate": 0.6
+    },
+    {
+     "value": true,
+     "n": 44,
+     "designated": 22,
+     "rate": 0.5
+    }
+   ]
+  }
+ },
+ "stage2_model_pooled": {
+  "n": 1529,
+  "pseudo_r2": 0.088,
+  "terms": [
+   {
+    "term": "multi_submitter",
+    "odds_ratio": 2.13,
+    "ame_pp": 16.7,
+    "p": 0.0022
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.14,
+    "ame_pp": 16.8,
+    "p": 5e-09
+   },
+   {
+    "term": "has_nmtc",
+    "odds_ratio": 1.76,
+    "ame_pp": 12.5,
+    "p": 0.00037
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 1.18,
+    "ame_pp": 3.7,
+    "p": 0.42
+   },
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.06,
+    "ame_pp": 1.2,
+    "p": 0.45
+   },
+   {
+    "term": "log_density_z",
+    "odds_ratio": 0.92,
+    "ame_pp": -1.8,
+    "p": 0.42
+   },
+   {
+    "term": "median_home_value_z",
+    "odds_ratio": 1.15,
+    "ame_pp": 3.1,
+    "p": 0.32
+   }
+  ]
+ },
+ "stage2_model_ranked_states": {
+  "n": 650,
+  "pseudo_r2": 0.251,
+  "terms": [
+   {
+    "term": "ranked_first",
+    "odds_ratio": 13.39,
+    "ame_pp": 44.7,
+    "p": 3.3e-21
+   },
+   {
+    "term": "multi_submitter",
+    "odds_ratio": 1.49,
+    "ame_pp": 6.9,
+    "p": 0.23
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 3.72,
+    "ame_pp": 22.6,
+    "p": 2.3e-08
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 0.32,
+    "ame_pp": -19.8,
+    "p": 4.2e-05
+   },
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.03,
+    "ame_pp": 0.5,
+    "p": 0.77
+   }
+  ]
+ },
+ "rank_gradient_multi_tract": {
+  "AL": {
+   "submitters": 29,
+   "tracts": 179,
+   "by_position": [
+    {
+     "position": "1",
+     "n": 30,
+     "rate": 1.0
+    },
+    {
+     "position": "2",
+     "n": 29,
+     "rate": 0.41
+    },
+    {
+     "position": "3",
+     "n": 26,
+     "rate": 0.35
+    },
+    {
+     "position": "4",
+     "n": 18,
+     "rate": 0.39
+    },
+    {
+     "position": "5+",
+     "n": 76,
+     "rate": 0.57
+    }
+   ]
+  },
+  "AR": {
+   "submitters": 22,
+   "tracts": 93,
+   "by_position": [
+    {
+     "position": "1",
+     "n": 20,
+     "rate": 0.9
+    },
+    {
+     "position": "2",
+     "n": 22,
+     "rate": 0.59
+    },
+    {
+     "position": "3",
+     "n": 19,
+     "rate": 0.42
+    },
+    {
+     "position": "4",
+     "n": 12,
+     "rate": 0.42
+    },
+    {
+     "position": "5+",
+     "n": 20,
+     "rate": 0.1
+    }
+   ]
+  }
+ },
+ "fl_submitter_type": {
+  "fl_commercial": [
+   {
+    "value": false,
+    "n": 637,
+    "designated": 252,
+    "rate": 0.4
+   },
+   {
+    "value": true,
+    "n": 78,
+    "designated": 53,
+    "rate": 0.68
+   }
+  ],
+  "fl_government": [
+   {
+    "value": false,
+    "n": 217,
+    "designated": 87,
+    "rate": 0.4
+   },
+   {
+    "value": true,
+    "n": 498,
+    "designated": 218,
+    "rate": 0.44
+   }
+  ],
+  "fl_regional_edo": [
+   {
+    "value": false,
+    "n": 573,
+    "designated": 237,
+    "rate": 0.41
+   },
+   {
+    "value": true,
+    "n": 142,
+    "designated": 68,
+    "rate": 0.48
+   }
+  ]
+ },
+ "fl_model": {
+  "n": 715,
+  "pseudo_r2": 0.061,
+  "terms": [
+   {
+    "term": "fl_commercial",
+    "odds_ratio": 2.31,
+    "ame_pp": 18.8,
+    "p": 0.0072
+   },
+   {
+    "term": "fl_government",
+    "odds_ratio": 1.11,
+    "ame_pp": 2.3,
+    "p": 0.79
+   },
+   {
+    "term": "fl_regional_edo",
+    "odds_ratio": 0.94,
+    "ame_pp": -1.3,
+    "p": 0.88
+   },
+   {
+    "term": "multi_submitter",
+    "odds_ratio": 1.91,
+    "ame_pp": 14.5,
+    "p": 0.026
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 1.25,
+    "ame_pp": 5.1,
+    "p": 0.14
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 2.27,
+    "ame_pp": 18.4,
+    "p": 0.009
+   },
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.1,
+    "ame_pp": 2.1,
+    "p": 0.26
+   }
+  ]
+ },
+ "wi_readiness": {
+  "wi_tif": [
+   {
+    "value": false,
+    "n": 13,
+    "designated": 1,
+    "rate": 0.08
+   },
+   {
+    "value": true,
+    "n": 118,
+    "designated": 73,
+    "rate": 0.62
+   }
+  ],
+  "wi_comp_plan": [
+   {
+    "value": false,
+    "n": 3,
+    "designated": 2,
+    "rate": 0.67
+   },
+   {
+    "value": true,
+    "n": 128,
+    "designated": 72,
+    "rate": 0.56
+   }
+  ],
+  "wi_housing_study": [
+   {
+    "value": false,
+    "n": 8,
+    "designated": 3,
+    "rate": 0.38
+   },
+   {
+    "value": true,
+    "n": 123,
+    "designated": 71,
+    "rate": 0.58
+   }
+  ],
+  "wi_housing_tools": [
+   {
+    "value": false,
+    "n": 11,
+    "designated": 3,
+    "rate": 0.27
+   },
+   {
+    "value": true,
+    "n": 120,
+    "designated": 71,
+    "rate": 0.59
+   }
+  ],
+  "wi_edo_support": [
+   {
+    "value": false,
+    "n": 8,
+    "designated": 3,
+    "rate": 0.38
+   },
+   {
+    "value": true,
+    "n": 123,
+    "designated": 71,
+    "rate": 0.58
+   }
+  ]
+ },
+ "wi_readiness_count": [
+  {
+   "value": 2.0,
+   "n": 3,
+   "designated": 0,
+   "rate": 0.0
+  },
+  {
+   "value": 3.0,
+   "n": 8,
+   "designated": 2,
+   "rate": 0.25
+  },
+  {
+   "value": 4.0,
+   "n": 18,
+   "designated": 8,
+   "rate": 0.44
+  },
+  {
+   "value": 5.0,
+   "n": 102,
+   "designated": 64,
+   "rate": 0.63
+  }
+ ],
+ "wi_model": {
+  "n": 131,
+  "pseudo_r2": 0.114,
+  "terms": [
+   {
+    "term": "wi_readiness_count",
+    "odds_ratio": 2.0,
+    "ame_pp": 14.5,
+    "p": 0.015
+   },
+   {
+    "term": "ranked_first",
+    "odds_ratio": 1.61,
+    "ame_pp": 9.9,
+    "p": 0.26
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.94,
+    "ame_pp": 22.5,
+    "p": 0.015
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 1.02,
+    "ame_pp": 0.5,
+    "p": 0.96
+   },
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.2,
+    "ame_pp": 3.8,
+    "p": 0.38
+   }
+  ]
+ },
+ "sc_commerce_rec": [
+  {
+   "value": "A",
+   "n": 111,
+   "designated": 111,
+   "rate": 1.0
+  },
+  {
+   "value": null,
+   "n": 151,
+   "designated": 0,
+   "rate": 0.0
+  }
+ ],
+ "sc_gov_rec": [
+  {
+   "value": "A",
+   "n": 113,
+   "designated": 111,
+   "rate": 0.98
+  },
+  {
+   "value": "B",
+   "n": 5,
+   "designated": 0,
+   "rate": 0.0
+  },
+  {
+   "value": null,
+   "n": 144,
+   "designated": 0,
+   "rate": 0.0
+  }
+ ],
+ "sc_private_cosubmitter": [
+  {
+   "value": false,
+   "n": 237,
+   "designated": 95,
+   "rate": 0.4
+  },
+  {
+   "value": true,
+   "n": 25,
+   "designated": 16,
+   "rate": 0.64
+  }
+ ],
+ "narrative_n": {
+  "WA": 123,
+  "WI": 131
+ },
+ "narrative_rates": {
+  "nar_named_project": {
+   "WA": [
+    {
+     "value": false,
+     "n": 54,
+     "designated": 39,
+     "rate": 0.72
+    },
+    {
+     "value": true,
+     "n": 69,
+     "designated": 60,
+     "rate": 0.87
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 22,
+     "designated": 4,
+     "rate": 0.18
+    },
+    {
+     "value": true,
+     "n": 109,
+     "designated": 70,
+     "rate": 0.64
+    }
+   ]
+  },
+  "nar_stage_advanced": {
+   "WA": [
+    {
+     "value": false,
+     "n": 87,
+     "designated": 70,
+     "rate": 0.8
+    },
+    {
+     "value": true,
+     "n": 36,
+     "designated": 29,
+     "rate": 0.81
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 42,
+     "designated": 13,
+     "rate": 0.31
+    },
+    {
+     "value": true,
+     "n": 89,
+     "designated": 61,
+     "rate": 0.69
+    }
+   ]
+  },
+  "nar_has_dollars": {
+   "WA": [
+    {
+     "value": false,
+     "n": 104,
+     "designated": 82,
+     "rate": 0.79
+    },
+    {
+     "value": true,
+     "n": 19,
+     "designated": 17,
+     "rate": 0.89
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 91,
+     "designated": 51,
+     "rate": 0.56
+    },
+    {
+     "value": true,
+     "n": 40,
+     "designated": 23,
+     "rate": 0.57
+    }
+   ]
+  },
+  "nar_developer_named": {
+   "WA": [
+    {
+     "value": false,
+     "n": 99,
+     "designated": 78,
+     "rate": 0.79
+    },
+    {
+     "value": true,
+     "n": 24,
+     "designated": 21,
+     "rate": 0.88
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 83,
+     "designated": 40,
+     "rate": 0.48
+    },
+    {
+     "value": true,
+     "n": 48,
+     "designated": 34,
+     "rate": 0.71
+    }
+   ]
+  },
+  "nar_investor_interest": {
+   "WA": [
+    {
+     "value": false,
+     "n": 97,
+     "designated": 75,
+     "rate": 0.77
+    },
+    {
+     "value": true,
+     "n": 26,
+     "designated": 24,
+     "rate": 0.92
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 77,
+     "designated": 36,
+     "rate": 0.47
+    },
+    {
+     "value": true,
+     "n": 54,
+     "designated": 38,
+     "rate": 0.7
+    }
+   ]
+  },
+  "nar_public_investment": {
+   "WA": [
+    {
+     "value": false,
+     "n": 52,
+     "designated": 40,
+     "rate": 0.77
+    },
+    {
+     "value": true,
+     "n": 71,
+     "designated": 59,
+     "rate": 0.83
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 6,
+     "designated": 1,
+     "rate": 0.17
+    },
+    {
+     "value": true,
+     "n": 125,
+     "designated": 73,
+     "rate": 0.58
+    }
+   ]
+  },
+  "nar_plan": {
+   "WA": [
+    {
+     "value": false,
+     "n": 83,
+     "designated": 68,
+     "rate": 0.82
+    },
+    {
+     "value": true,
+     "n": 40,
+     "designated": 31,
+     "rate": 0.78
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 3,
+     "designated": 0,
+     "rate": 0.0
+    },
+    {
+     "value": true,
+     "n": 128,
+     "designated": 74,
+     "rate": 0.58
+    }
+   ]
+  },
+  "nar_site_control": {
+   "WA": [
+    {
+     "value": false,
+     "n": 108,
+     "designated": 85,
+     "rate": 0.79
+    },
+    {
+     "value": true,
+     "n": 15,
+     "designated": 14,
+     "rate": 0.93
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 85,
+     "designated": 41,
+     "rate": 0.48
+    },
+    {
+     "value": true,
+     "n": 46,
+     "designated": 33,
+     "rate": 0.72
+    }
+   ]
+  },
+  "nar_need": {
+   "WA": [
+    {
+     "value": false,
+     "n": 95,
+     "designated": 75,
+     "rate": 0.79
+    },
+    {
+     "value": true,
+     "n": 28,
+     "designated": 24,
+     "rate": 0.86
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 25,
+     "designated": 16,
+     "rate": 0.64
+    },
+    {
+     "value": true,
+     "n": 106,
+     "designated": 58,
+     "rate": 0.55
+    }
+   ]
+  },
+  "nar_community": {
+   "WA": [
+    {
+     "value": false,
+     "n": 105,
+     "designated": 84,
+     "rate": 0.8
+    },
+    {
+     "value": true,
+     "n": 18,
+     "designated": 15,
+     "rate": 0.83
+    }
+   ],
+   "WI": [
+    {
+     "value": false,
+     "n": 119,
+     "designated": 68,
+     "rate": 0.57
+    },
+    {
+     "value": true,
+     "n": 12,
+     "designated": 6,
+     "rate": 0.5
+    }
+   ]
+  },
+  "nar_specificity": {
+   "WA": [
+    {
+     "value": 1.0,
+     "n": 1,
+     "designated": 0,
+     "rate": 0.0
+    },
+    {
+     "value": 2.0,
+     "n": 46,
+     "designated": 33,
+     "rate": 0.72
+    },
+    {
+     "value": 3.0,
+     "n": 22,
+     "designated": 19,
+     "rate": 0.86
+    },
+    {
+     "value": 4.0,
+     "n": 46,
+     "designated": 40,
+     "rate": 0.87
+    },
+    {
+     "value": 5.0,
+     "n": 8,
+     "designated": 7,
+     "rate": 0.88
+    }
+   ],
+   "WI": [
+    {
+     "value": 1.0,
+     "n": 2,
+     "designated": 0,
+     "rate": 0.0
+    },
+    {
+     "value": 2.0,
+     "n": 19,
+     "designated": 4,
+     "rate": 0.21
+    },
+    {
+     "value": 3.0,
+     "n": 15,
+     "designated": 6,
+     "rate": 0.4
+    },
+    {
+     "value": 4.0,
+     "n": 67,
+     "designated": 41,
+     "rate": 0.61
+    },
+    {
+     "value": 5.0,
+     "n": 28,
+     "designated": 23,
+     "rate": 0.82
+    }
+   ]
+  }
+ },
+ "narrative_model": {
+  "n": 254,
+  "pseudo_r2": 0.202,
+  "terms": [
+   {
+    "term": "nar_specificity",
+    "odds_ratio": 2.09,
+    "ame_pp": 12.2,
+    "p": 0.00014
+   },
+   {
+    "term": "nar_investor_interest",
+    "odds_ratio": 1.96,
+    "ame_pp": 11.2,
+    "p": 0.14
+   },
+   {
+    "term": "nar_public_investment",
+    "odds_ratio": 1.33,
+    "ame_pp": 4.8,
+    "p": 0.67
+   },
+   {
+    "term": "nar_need",
+    "odds_ratio": 1.01,
+    "ame_pp": 0.2,
+    "p": 0.97
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.51,
+    "ame_pp": 15.3,
+    "p": 0.0015
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 2.03,
+    "ame_pp": 11.7,
+    "p": 0.083
+   },
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.17,
+    "ame_pp": 2.6,
+    "p": 0.4
+   }
+  ]
+ },
+ "narrative_model_alt": {
+  "n": 254,
+  "pseudo_r2": 0.169,
+  "terms": [
+   {
+    "term": "nar_named_project",
+    "odds_ratio": 3.19,
+    "ame_pp": 20.1,
+    "p": 0.0077
+   },
+   {
+    "term": "nar_has_dollars",
+    "odds_ratio": 0.83,
+    "ame_pp": -3.3,
+    "p": 0.52
+   },
+   {
+    "term": "nar_developer_named",
+    "odds_ratio": 1.7,
+    "ame_pp": 9.2,
+    "p": 0.12
+   },
+   {
+    "term": "nar_stage_advanced",
+    "odds_ratio": 1.22,
+    "ame_pp": 3.5,
+    "p": 0.62
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.58,
+    "ame_pp": 16.4,
+    "p": 0.00081
+   },
+   {
+    "term": "is_rural",
+    "odds_ratio": 1.9,
+    "ame_pp": 11.1,
+    "p": 0.1
+   },
+   {
+    "term": "poverty_rate_z",
+    "odds_ratio": 1.22,
+    "ame_pp": 3.5,
+    "p": 0.27
+   }
+  ]
+ },
+ "intercoder": {
+  "n": 20,
+  "named_project": 0.85,
+  "developer_or_investor_named": 1.0,
+  "investor_interest_stated": 1.0,
+  "public_investment_cited": 0.95,
+  "plan_cited": 0.95,
+  "site_control": 1.0,
+  "need_framing": 1.0,
+  "stage": 0.8,
+  "specificity_within_1": 0.9,
+  "specificity_exact": 0.7
+ },
+ "narrative_model_wi": {
+  "n": 131,
+  "pseudo_r2": 0.175,
+  "terms": [
+   {
+    "term": "nar_specificity",
+    "odds_ratio": 2.24,
+    "ame_pp": 15.4,
+    "p": 0.0012
+   },
+   {
+    "term": "wi_readiness_count",
+    "odds_ratio": 1.33,
+    "ame_pp": 5.4,
+    "p": 0.31
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.76,
+    "ame_pp": 19.4,
+    "p": 0.0089
+   }
+  ]
+ },
+ "narrative_model_wi_named": {
+  "n": 131,
+  "pseudo_r2": 0.144,
+  "terms": [
+   {
+    "term": "nar_named_project",
+    "odds_ratio": 4.7,
+    "ame_pp": 30.9,
+    "p": 0.024
+   },
+   {
+    "term": "wi_readiness_count",
+    "odds_ratio": 1.56,
+    "ame_pp": 8.9,
+    "p": 0.15
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.72,
+    "ame_pp": 20.0,
+    "p": 0.011
+   }
+  ]
+ },
+ "narrative_model_wa": {
+  "n": 123,
+  "pseudo_r2": 0.069,
+  "terms": [
+   {
+    "term": "nar_specificity",
+    "odds_ratio": 1.84,
+    "ame_pp": 8.9,
+    "p": 0.012
+   },
+   {
+    "term": "is_oz1",
+    "odds_ratio": 2.46,
+    "ame_pp": 13.2,
+    "p": 0.028
+   }
+  ]
+ },
+ "wa_rural_applicants": [
+  {
+   "value": false,
+   "n": 87,
+   "designated": 63,
+   "rate": 0.72
+  },
+  {
+   "value": true,
+   "n": 36,
+   "designated": 36,
+   "rate": 1.0
+  }
+ ],
+ "narrative_profile": {
+  "n": 254,
+  "sector_share": {
+   "housing": 0.87,
+   "affordable_housing": 0.39,
+   "commercial_retail": 0.65,
+   "mixed_use": 0.57,
+   "industrial_manufacturing": 0.3,
+   "hospitality_tourism": 0.15,
+   "infrastructure": 0.13,
+   "healthcare": 0.12,
+   "energy": 0.07,
+   "childcare": 0.05,
+   "education_workforce": 0.04,
+   "agriculture_food": 0.03
+  },
+  "community_benefit": {
+   "WA": {
+    "n": 123,
+    "with": 18
+   },
+   "WI": {
+    "n": 131,
+    "with": 12
+   }
+  },
+  "community_benefit_total": 30
+ },
+ "il_recommenders": {
+  "Illinois_EDC_Recommended": [
+   {
+    "value": false,
+    "n": 895,
+    "designated": 219,
+    "rate": 0.24
+   },
+   {
+    "value": true,
+    "n": 62,
+    "designated": 21,
+    "rate": 0.34
+   }
+  ],
+  "Cook_County_Recommended": [
+   {
+    "value": false,
+    "n": 910,
+    "designated": 235,
+    "rate": 0.26
+   },
+   {
+    "value": true,
+    "n": 47,
+    "designated": 5,
+    "rate": 0.11
+   }
+  ],
+  "City_of_Chicago_Recommended": [
+   {
+    "value": false,
+    "n": 904,
+    "designated": 229,
+    "rate": 0.25
+   },
+   {
+    "value": true,
+    "n": 53,
+    "designated": 11,
+    "rate": 0.21
+   }
+  ],
+  "any_rec": [
+   {
+    "value": false,
+    "n": 800,
+    "designated": 205,
+    "rate": 0.26
+   },
+   {
+    "value": true,
+    "n": 157,
+    "designated": 35,
+    "rate": 0.22
+   }
+  ],
+  "any_public_rec": [
+   {
+    "value": false,
+    "n": 740,
+    "designated": 188,
+    "rate": 0.25
+   },
+   {
+    "value": true,
+    "n": 217,
+    "designated": 52,
+    "rate": 0.24
+   }
+  ]
+ },
+ "il_reason_among_designated": {
+  "Flexible": 48,
+  "Recommendations": 41,
+  "Pipeline": 41,
+  "Stackability": 38,
+  "Economic Anchors": 36,
+  "Housing": 36
+ }
+}

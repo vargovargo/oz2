@@ -10,6 +10,26 @@ You are working on a state-by-state Opportunity Zone 2.0 resource for local
 planners and nonprofits. The full spec is in SPEC.md; the bibliography is
 in references.md. Read both before substantive edits.
 
+## Project-pipeline layer (2026-12-02)
+
+Goal: find the projects behind governors' picks (census data explains little; pseudo-R² 0.09).
+Plan: `docs/project-pipeline-plan-2026-12.md`. 51-state disclosure scout: `data/pipeline/scout/*.yaml`,
+synthesis in `docs/pipeline-scout-results-2026-12.md`. **Only Washington published project-level
+data:** `scripts/ingest_wa_oz_narratives.py` → `data/pipeline/wa_oz2_narratives.csv` (99 nominated +
+24 applied-not-chosen tract narratives from WA Commerce's ArcGIS layer). 7 states partial, 33 hold
+applications reachable by records request (drafts only; Jason sends). The oz2 environment now allows
+~55 state agency hosts plus ArcGIS and Box; a dozen agency sites still 403 on bot protection.
+**ArcGIS harvest:** `scripts/ingest_arcgis_nominations.py` → `data/pipeline/nomination_records.parquet`
+(12 public state/local layers + WA; allowlisted fields only, no contact details). In WI, FL, AL, SC, AR
+and WA, 88–100% of designated tracts had been put forward by someone; tracts nobody put forward were
+designated 0–6% of the time. The census model was predicting a choice mostly made by who applied.
+NJ survey responses are public but sit beside respondent PII: not harvested pending Jason's call.
+**Selection analysis (2026-12-03):** `scripts/analyze_selection_pipeline.py` → `data/pipeline/selection_analysis.json`,
+shown at `/designations#pipeline` (loader `getSelectionAnalysis()`). Put-forward lifts pseudo-R² 0.09 → 0.32;
+states largely took each submitter's #1; commercial co-submitters and multiple sponsors helped; 254 WA/WI
+narratives coded blind (`data/pipeline/coding/`) — specificity OR 2.24/step in WI, 1.84 in WA. Notes:
+`docs/selection-pipeline-2026-12.md`. Re-run the analysis script after any change to the ingests or codes.
+
 ## Native lands lens on the designations (2026-11-21)
 
 Pipeline (after step 4 below): `ingest_native_lands.py` → `data/native_lands.parquet` (area shares from
@@ -531,6 +551,11 @@ Qualified Rural Opportunity Fund (QROF) treatment under P.L. 119-21 (OBBBA). Key
 Source: IRC §§ 1400Z-1, 1400Z-2 as amended by P.L. 119-21.
 
 ## Audience and stance
+
+- **This is Jason's personal project, independent of his work** (2026-12-02). The site says so in
+  the footer of every page (`Layout.astro`), on `/about`, the home hero and README. Keep it that
+  way: never imply an employer or organizational affiliation, sponsorship or review, and add the
+  same line to any new PDF, export or study-pack material that leaves the site.
 
 - **Primary audience (MVP)**: local officials, EDD staff, community
   development directors in rural-eligible jurisdictions.

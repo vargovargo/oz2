@@ -701,7 +701,7 @@ story.append(apx_tbl)
 story.append(Paragraph(
     "Sources: IRS Rev. Proc. 2026-14 · EIG DCI 2023 · FFIEC Census Flat File 2025 (two-track CRA) · "
     "USDA ERS County Typology 2015 · CDFI Fund NMTC 2024 · P.L. 119-21 (QROF provisions) "
-    "· Arizona Commerce Authority (last checked 2026-05-06) · Generated oz2.vargo.city — June 2026",
+    "· Arizona Commerce Authority (last checked 2026-05-06) · Generated oz2.vargo.city — June 2026 · A personal project by Jason Vargo, independent of his employer",
     FOOT))
 
 # ── BUILD ──────────────────────────────────────────────────────────

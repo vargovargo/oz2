@@ -1,0 +1,264 @@
+# ArcGIS Online open discovery: OZ 2.0 nomination layers (2026-12-02)
+# Method: public search API (www.arcgis.com/sharing/rest/search), about 80 queries (topic terms, type
+# filters, one "opportunity zone <state> 2026" query per state). Kept items modified on or after
+# 2025-07-01. Item -> web map / service -> layer schema, counts, distinct values and sample rows, all
+# read-only through public REST endpoints. No forms were submitted.
+# Excluded: Washington, and every item id listed in data/pipeline/scout/*.yaml.
+# "designated" counts compare each layer's tract keys with data/designated_tracts.parquet (Treasury, 6,576).
+# Privacy: several layers carry named individuals' contact details (name, email, phone). Their field
+# names are flagged below. No values are copied here. Strip them before anything is published.
+# Attribution: owner/orgId come from item metadata. When the org name is not public, the state is
+# inferred from the data and marked "inferred".
+generated: 2026-12-02
+search_endpoint: https://www.arcgis.com/sharing/rest/search
+hosts_needed: []   # every host used was reachable (www.arcgis.com, services*.arcgis.com)
+
+high:
+  - state: WI
+    item_id: 3d263d698e0f4711a42faf8301969ed7
+    item_title: OZ 2.0 Community Application Data August 2026
+    owner: kurtis.seufzer_WEDC
+    app_url: https://www.arcgis.com/home/item.html?id=3d263d698e0f4711a42faf8301969ed7
+    layer_url: https://services2.arcgis.com/xkpZtaTA2F05Vq7i/arcgis/rest/services/OZ_2.0_Community_Application_Data_August_2026/FeatureServer/0
+    record_count: 141
+    tract_key_field: Proposed_eligible_census_tract_number___GEOID  # holds only the tract number (e.g. 5, 12.02). Join on the applicant's county or use the finalists layer below
+    status_fields: []
+    narrative_or_project_fields:
+      - {name: Provide_a_narrative, nonempty: 141, median_chars: 3312, sample: "Census Tract 5 in Racine contains the Racine's Uptown Commercial Corridor, the Historic Jens Jensen designed Parks ... adjacent to Park High School ..."}
+      - {name: Summary, nonempty: 132, median_chars: 1978, sample: "Census Tract 5 was previously an opportunity zone. No funds were used in this tract previously due to economic hardships ..."}
+      - {name: Prioritization, nonempty: 129, sample: "Ranking for this tract would be #5. Census Tract 5 has a potential value of 80 million dollars between the Uptown corridor ... and the Racine Business Center"}
+      - {name: Supporting_comments_, nonempty: 133, sample: "The City of Racine 2050 Comprehensive Plan was adopted in July of 2025 ..."}
+      - {name: Supporting_documents_, nonempty: 131, sample: "wedc.org/wp-content/uploads/gravity_forms/... tract5-site-report.pdf (links to uploaded attachments)"}
+      - {name: Applicant_government_entity, nonempty: 141, distinct: 54, sample: "City of Racine"}
+      - {name: "readiness yes/no: Tax_Incremental_Financing_district..., Comprehensive_plan..., Current_housing_study..., Housing_development_incentives..., Local_or_regional_economic_development_organization..."}
+    pii_fields: [Primary_contact_name__*, Primary_contact_title, plus email/phone/address columns]
+    comparison_set: "Yes. 141 applications from 54 local governments. The finalists layer (next entry) covers 85 tracts, 70 of them designated (WI has 77 designated)."
+    relevance: high
+    notes: "The richest find. It is a Gravity Forms export, so the narrative, summary and self-ranking are local applicants' own words. Supporting_documents_ links to PDFs on wedc.org (site reports, TID plans). Those are not on the allowlist and were not fetched."
+
+  - state: WI
+    item_id: 5d4cb61f5cd74c758e7dbaeb096336d4
+    item_title: Opportunity Zones Finalists August 26
+    owner: kurtis.seufzer_WEDC
+    layer_url: "https://services2.arcgis.com/xkpZtaTA2F05Vq7i/arcgis/rest/services/Opportunity Zones Finalists August 26/FeatureServer/0"
+    record_count: 85
+    tract_key_field: tl_2024_55_tract_GEOID
+    status_fields: []
+    narrative_or_project_fields:
+      - {name: Provide_a_narrative, nonempty: 85, note: "same application fields joined to full GEOIDs"}
+    comparison_set: "85 finalists: 70 designated, 15 finalists not designated."
+    relevance: high
+    notes: "Use this layer for the GEOID join. Companion scoring layer: item 25220abbdecd4721b131eac9429197ad, https://services2.arcgis.com/xkpZtaTA2F05Vq7i/arcgis/rest/services/OZ_2.0_Final_Scores_/FeatureServer/0 (86 rows). Its fields are Applicant, County, Census_Tract, Type (Primary 37 / Secondary 11 / Milwaukee 38), CB_Score, CC_Score, EW_Score, BH_Score (four reviewers) and Average."
+
+  - state: IL (inferred)
+    item_id: 0f56dfd92b7a4b579c0f67b5fff16116
+    item_title: Opportunity Zones 2.0 - Proposed Submission Map
+    owner: Blanke76
+    app_url: https://experience.arcgis.com/experience/0f56dfd92b7a4b579c0f67b5fff16116
+    layer_url: https://services.arcgis.com/1WEb7NX52tXTFhn7/arcgis/rest/services/OZmap9_28_2026/FeatureServer/0
+    record_count: 3265
+    tract_key_field: Census_Tract_GEOID
+    status_fields:
+      - {name: Selected, values: {"Yes": 240, "No": 3025}}
+      - {name: Reason, values: {Ineligible: 2300, Below Thresholds: 718, Flexible: 48, Recommendations: 41, Pipeline: 41, Stackability: 38, Economic Anchors: 36, Housing: 36, Eligible: 7}}
+      - {name: Top_100_Selection, values: {"Yes": 100}}
+      - {name: ReasonTop100, values: {Economic Anchors: 20, Recommendations: 20, Stackability: 20, "Pipeline & Project Readiness": 20, Housing: 20}}
+      - {name: EDR, note: "10 Illinois economic development regions"}
+    narrative_or_project_fields:
+      - {name: Nomination_Notes, nonempty: 258, substantive: 194, median_chars: 444, sample: "Four TIF districts, Urban Decay boundary, Enterprise Zone, and River Edge Redevelopment Zone. High poverty rate. Upwards of 50 million in current ongoing investments."}
+      - {name: Data_Notes, nonempty: 249, sample: "DCEO EDGE recipient: GIVSCO Construction Company; Overlaps with Enterprise Zone; 1-4 brownfields in tract; LIHTC eligible ..."}
+    comparison_set: "Yes, every IL tract. Selected=Yes is exactly the 240 designated tracts. 194 tracts have substantive notes (186 designated, 8 not). The 718 'Below Thresholds' tracts are the eligible-but-not-chosen group."
+    relevance: high
+    notes: "The org name is not public (the portals endpoint needs auth). The state comes from NAME ('...; Illinois'), the 17xxx GEOIDs and the DCEO EDR regions. The same app's second web map (ba1c52cec092421f89e5561951cca643) adds layer Top100commentary/FeatureServer/0 with Top_100_Reason, plus OpportunityZones9_9_26/FeatureServer/0 ('Flexible Tracts'). 'Recommendations' appears to mean tracts that local partners recommended. The notes echo applicant text."
+
+  - state: FL (inferred)
+    item_id: 7ebbba213d434999b0a751a15e2cfa3c
+    item_title: ozrecommendation15 ("table of opportunity zones recommendation thru 6-15-26")
+    owner: lmsgispro
+    layer_url: https://services1.arcgis.com/HpJC1O7FLVQlHgaG/arcgis/rest/services/ozrecommendation15/FeatureServer/0
+    record_count: 1233
+    tract_key_field: CensusTractNumber  # 11-digit, stored as double
+    status_fields:
+      - {name: designation, values: {Meets Criteria: 1003, Does Not Meet Criteria: 185, Available Rural Tract: 43, "NULL": 2}}
+      - {name: Contact_Type__c, values: {County Government: 410, Municipal Government: 223, Regional Economic Development Entity: 165, Nonprofit: 151, Commercial Entity: 120, Other: 103, Qualified Business: 35, Special District: 26}}
+      - {name: Submission_date, range: "2026-01-26 to 2026-06-10"}
+    narrative_or_project_fields:
+      - {name: Organization_Name__c, nonempty: "~all", sample: "City of Gainesville Florida; 908 Group Holdings, LLC"}
+      - {name: Area_Boundary_Description__c, note: "truncated at 255 chars", sample: "Innovation District North. The Western border is formed by the NW 13th Street/US-441 ..."}
+      - {name: Indicators_of_Economic_Distress, sample: "Blight or underutilized land;Commercial vacancy;Other"}
+      - {name: OZ_submission, note: "Salesforce-style IDs OZ-00001..."}
+    pii_fields: [Contact_Name__c, Address__c, Phone__c, Email__c]
+    comparison_set: "Yes. 1,233 submissions on 827 distinct tracts: 305 designated (FL has 342), 522 not designated."
+    relevance: high
+    notes: "Statewide public-input submissions, with the submitting organization (including private developers) per tract. Attribution to FloridaCommerce is inferred from the OZ-##### IDs, the CareerSource WorkforceRegion field and the same owner's 'OppZones_2026' item ('FL opportunity zones approved for 2026'). Unconfirmed. A joined twin: item 861381e66d6c4aa1bac863e5588fb686, Join_Features_to_oppzones_recommend_tracts15 (1,231 rows). The same owner's map 'High Impact Opportunity Zone Candidate Tracts' (2405328b68eb453497c1cb9565ca195b) was not opened."
+
+  - state: AL
+    item_id: 51ee7aa4d6cc438192f4ace179edebd7
+    item_title: OZone Nominations
+    owner: Shelby.Hutcheson@adeca.alabama.gov_adeca  # org ecupH7bxameyeamw = Alabama Department of Economic and Community Affairs (portals endpoint)
+    layer_url: https://services7.arcgis.com/ecupH7bxameyeamw/arcgis/rest/services/OZone_Nominations/FeatureServer/1
+    record_count: 1437
+    tract_key_field: Tract_Number  # 10-digit, drop leading zero; add one to make an 11-digit GEOID
+    status_fields:
+      - {name: Rank, note: "locally assigned rank 1-30, on 290 rows; 1:57, 2:40, 3:31, 4:20, 30:66 ..."}
+    narrative_or_project_fields:
+      - {name: Submitted_By, sample: "Greene Co Ind Dev; City of Tuscaloosa (with a person's name)"}
+      - {name: Support_Letters, sample: "Greene Co Ind Dev/West Ala Regional Comm/Greene Co Comm/City of Eutaw/Town of Boligee"}
+      - {name: City, sample: "City of Eutaw, Town of Union"}
+    pii_fields: [Submitted_By (includes individuals' names)]
+    comparison_set: "Yes. 290 submitted rows on 219 tracts: 124 designated, 95 not. Layer 0 'Opportunity_Zones_Final' (141) is exactly the 141 designated tracts."
+    relevance: high
+    notes: "Layer 6 ('OZ 2#0 Nominations$', 142 rows) is the raw spreadsheet. Layer 2 is OZ 1.0 with a 'Justificat' field (the 2018 round). No narrative text, but nominator, support letters and local rank for every submitted tract."
+
+  - state: SC
+    item_id: 9a657f4aaa7641559a95ffd31fc5b256
+    item_title: Census Tracts with Submitted Opportunity Zone 2.0 Tracts
+    owner: dshaw_PDCOG  # service lives in org OXA0l385Gi2w8DTl = South Carolina Department of Commerce
+    app_url: https://www.arcgis.com/home/item.html?id=9191e4b3b5334b6588b10d68609f9a24  # SCDOC web map "Opportunity Zones (2026) - Submitted Tracts"
+    layer_url: https://services7.arcgis.com/OXA0l385Gi2w8DTl/arcgis/rest/services/tracts/FeatureServer/0
+    record_count: 1323
+    tract_key_field: GEOID
+    status_fields:
+      - {name: Submission, values: {"1": 294}}
+      - {name: SCDOC_Recommendation, values: {A: 113}}
+      - {name: GOV_Recommendation, values: {A: 115, B: 5}}
+      - {name: SCDOC_Reviewed_Status, values: {"1": 295}}
+      - {name: GOV_Reviewed_Status, values: {"1": 295}}
+    narrative_or_project_fields:
+      - {name: SubmissionNotes, nonempty: 296, sample: "County#2, County ED#2, City of Clinton#1"}
+    comparison_set: "Yes. 294 submitted tracts: 111 designated, 183 not designated. GOV=A 115 (113 designated). GOV=B 5 (none designated)."
+    relevance: high
+    notes: "SubmissionNotes names each submitting body and the rank it gave the tract, so this is applicant info. The fields are hidden in the SCDOC web map popup. Commerce's staff recommendation and the governor's recommendation sit side by side. A related layer: item 743531f4124e4dd594f94fbd45443d2c (naiavant2, 'OZ 2 Overlap', 190 rows with SCDOC_Reco)."
+
+  - state: AR
+    item_id: e2c5d5f29a28440d9bf2f3df6d2ce51f
+    item_title: 2026_AR_OZ_nominations
+    owner: jonathan  # org PwY9ZuZRDiI5nXUB; snippet "map for AEDC"
+    layer_url: https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/2026_AR_OZ_nominations/FeatureServer/0
+    record_count: 823
+    tract_key_field: "state+county+tract (build the GEOID)"
+    status_fields:
+      - {name: Nominated, values: {"Yes": 154, "No": 154, "null": 515}}
+      - {name: Priority, note: "local priority 1-9 on 154 rows"}
+    narrative_or_project_fields:
+      - {name: "Nominated_by / Nominated_by_1 / Nominated_by_12 / Nominated_by_12_13", nonempty: "154 / 36 / 11 / 1", sample: "Town of Russell; Lawrence County Chamber; City of Walnut Ridge"}
+    comparison_set: "Nominated=Yes 154 tracts (73 designated, 81 not). Nominated=No 154 (5 designated). AR has 78 designated."
+    relevance: high
+    notes: "Up to four nominating bodies, each with its own priority. The AEDC recommendation layer (item f41af5de98504c47ae2ce4ae9b54d1f5, OZ_AEDC_recommended_tracts/FeatureServer/0) has RECOMMENDED (78), NominationForm (Yes 68 / No 10), County_PagesWord_Doc, and Novogradac and 'Strategic' First/Housing ranks. Final list: item 63efbf16a452402caf1b25c5f3101005 (78)."
+
+  - state: NJ
+    item_id: b8d4a8021b284adf9f7022b0d95ba47d
+    item_title: Opportunity Zone Projects
+    owner: Joseph_Naylor  # same org as NJDCA.GIS (Aur8tCo478N3VovT)
+    layer_url: https://services.arcgis.com/Aur8tCo478N3VovT/arcgis/rest/services/Opportunity_Zone_Projects/FeatureServer/8
+    record_count: 102
+    tract_key_field: "none (geocoded points; spatial join to tracts)"
+    status_fields:
+      - {name: Status_1, values: {In Progress: 36, Planned/Pre-Approval: 17, Approved by Municipality/Pre-Construction: 9, Completed: 3, Unknown: 4, "null": 33}}
+      - {name: Type, values: {Multifamily residential: 51, Mixed-use: 32, Commercial: 9}}
+    narrative_or_project_fields:
+      - {name: Project, sample: "The Mosaic"}
+      - {name: Developer, sample: "W Main St Urban Renewal, LLC c/o Reynolds Asset Management ..."}
+      - {name: Proj_Desc, sample: "5-story building w/62 apartments and 1,628 sq ft of retail"}
+      - {name: Est_Value, note: "mostly '--'"}
+    comparison_set: "Not tract-keyed. Join the points to NJDCA's nominations (b74682bde24d4e85a18a256a1482e3ed, 130) and potential tracts (0315643437ba44b0963aea681bca3983, 516)."
+    relevance: high
+    notes: "A named project pipeline in NJDCA's org (layer OZ_Projects_2026). Its link to the nomination process is inferred, not stated. NJDCA also owns a Community Survey form layer (b844c53f169341a48da1cae300a7b38f), not opened."
+
+  - state: KY (Louisville)
+    item_id: 7eff2ee4a6f0409e8c389b80eaa61885
+    item_title: Jefferson County OZ 2026 Finalists
+    owner: melissa.ryan_Metro
+    layer_url: "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Jefferson County OZ 2026 Finalists/FeatureServer/0"
+    record_count: 216
+    tract_key_field: GEOID (join output)
+    status_fields: [{name: "Recommend_", values: {"Yes": 24, "Maybe": 6, "No": 12}}]
+    narrative_or_project_fields:
+      - {name: Justification_s_, nonempty: 42, sample: "LOUMED already catalyzing public and private investment, target industry job growth potential, proximity to transit and downtown"}
+      - {name: Neighborhood, nonempty: 42}
+    comparison_set: "Yes, at the local level: 42 reviewed tracts (Yes/Maybe/No). 'Selected Tracts' (296428f4d3c141a2a4d3dbbb96c7a080, 18 rows: Recommend_, Detail) is what Kentucky nominated."
+    relevance: high
+    notes: "A short per-tract rationale from Louisville Metro."
+
+  - state: WV (Advantage Valley region)
+    item_id: 576e255147ac41d0a8a74fcf2a504727
+    item_title: Map_OZ (Proposed Opportunity Zones 2.0 in Advantage Valley)
+    owner: BruceMullins_RIC
+    layer_url: https://services9.arcgis.com/fVcw4GvGXZ2a5g3r/arcgis/rest/services/Map_OZ/FeatureServer/0
+    record_count: 56
+    tract_key_field: GEOIDFQ
+    status_fields: [{name: Status, values: {New in 2.0: 47, Retained from 1.0: 9}}]
+    narrative_or_project_fields:
+      - {name: Notes, nonempty: 37, sample: "Continuing OZ 1.0 designation; 50% improvement threshold applies; Above 70% MFI - qualifies via poverty guardrail"}
+    comparison_set: "No. Proposed tracts only."
+    relevance: medium
+    notes: "A regional EDO's proposal. The notes are mostly eligibility reasoning, not projects."
+
+  - state: PA (Pittsburgh)
+    item_id: b04fd85a4dcf4525800bbafffa9496ac
+    item_title: Opportunity Zone Ranking_WFL1
+    owner: bshetler_ura
+    layer_url: https://services1.arcgis.com/0DMNBNaacQNEfN4H/arcgis/rest/services/Opportunity_Zone_Ranking_WFL1/FeatureServer/14
+    record_count: 58
+    tract_key_field: CensusTract
+    status_fields: [{name: PriorityTier, values: {High: 16, Medium: 16, Low: 16}}, {name: High_Medium, values: {High: 12, Medium: 14}}]
+    narrative_or_project_fields:
+      - {name: Reasoning, note: "26-row working list, layer 11 'T_WorkinglistOZ2designations'"}
+      - {name: AreaDescription}
+    comparison_set: "Local only: 58 eligible tracts tiered."
+    relevance: medium
+    notes: "Urban Redevelopment Authority of Pittsburgh. City nominations layer: item 26109e9e1659490883100ee87971a3a9 (48 rows, field FOZ)."
+
+  - state: CO (Denver)
+    item_id: 752405ea9a644f2a9442ee67c6e8e8f7
+    item_title: DenverCatalyticProjects_June2026
+    owner: 225785_geospatialDenver
+    layer_url: https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/DenverCatalyticProjects_June2026/FeatureServer/0
+    record_count: 7
+    tract_key_field: "none (project polygons)"
+    narrative_or_project_fields:
+      - {name: projectnam, sample: "Burnham Yard; National Western Center; Stadium District; NWSL stadium; Park Hill Park"}
+      - {name: Descriptio, nonempty: 5}
+      - {name: "Est_Impact / Est_housin / Est_afford", sample: "$1.4 Billion (NWSL)"}
+    comparison_set: "No."
+    relevance: high
+    notes: "Denver's named catalytic projects for its OZ 2.0 pitch. Small but explicitly project-level. App: 1df4de454bf8442693404939ec097770."
+
+medium:
+  - {state: CO, item_id: 953043c4e73445d4aee1a9ef06fb08d9, item_title: Census Tracts Nominated for Opportunity Zone 2.0, owner: oit_gis_COOIT, layer_url: "https://services3.arcgis.com/DgjqnJA1rgO92Soi/arcgis/rest/services/Census_Tracts_Nominated_for_Opportunity_Zone_20/FeatureServer/0", record_count: 91, tract_key_field: GEOID_TRACT, status_fields: "OEDIT_Classification_Binary (Front Range 56 / Non-Front Range 35)", narrative_or_project_fields: "none; OEDIT scoring model: Preliminary_Composite_Score, Tier1_Score, Need/Capacity/Affordability subscores and inputs", comparison_set: "no (nominated only)", relevance: medium}
+  - {state: GA, item_id: 02be27e44bd0493ab988625aa99aa57c, item_title: Georgia Opportunity Zone 2.0 - Guidehouse Data, owner: DJ.dca1, layer_url: "https://services2.arcgis.com/Gqyymy5JISeLzyNM/arcgis/rest/services/Federal_Opportunity_Zones_2.0_-_Guidehouse_Data/FeatureServer/2", record_count: 942, tract_key_field: "GEOID (TractName)", status_fields: "Quartile (Q1 235 ... Q4 236), Rank, Composite, DevScore, InvScore, InfraScore", comparison_set: "yes, all 942 eligible tracts ranked (the state's quantitative model); join to the 238 designated", relevance: medium, notes: "Layer 0 grad_sites (74 GRAD-certified sites). Designations layer 6e4b146499284e328c6983a9a37b47e3."}
+  - {state: DC, item_id: bad89cae1e6549639fa0afc7238d7590, item_title: DMPED Recommended Tracts for OZ 2.0 LAYER, owner: andree.entezari@dc.gov_DCGIS, layer_url: "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/OZ_2_Preliminary_Recommendations_JULY2026/FeatureServer/6", record_count: 25, tract_key_field: TRACT, status_fields: "Tier (Priority 14 / Shortlist 9 / Eliminate 2); OZ_2_0_Recommendation (Yes 2)", comparison_set: "partial (Eliminate tier)", relevance: medium, notes: "Overlay flags: HUB_Zone, NeighborhoodProsperityFund, BID, Main/Great Street. DC also had a Survey123 'OZ Project Submissions' form (item c5d7675d9ff747f0b55f5df2ccb2d994; layer service_a26408025e0343ef9c8e0229d463fed5_form/FeatureServer/0 with PROJECT_NAME, PROJECT_DESC, SPONSOR_ORGANIZATION, OZ_CENSUS_TRACT, TOTAL_EQUITY_SOUGHT). Query is not supported (submit-only), so the project submissions exist but are not public. A records-request target. The public feedback survey (f53612f963fc47e094a3277d6f41397f) is also not queryable."}
+  - {state: MA (Worcester County), item_id: c193540d9984454aafac5a203019d5b7, item_title: Worcester County OZ Nomination Status Fall 2026, owner: wrrb_mapping, layer_url: "https://services6.arcgis.com/qCN0ld8ZT1YxcVUJ/arcgis/rest/services/Worcester_County_OZ_Nomination_Status_Fall_2026/FeatureServer/18", record_count: 49, tract_key_field: GEOIDFQ, status_fields: "nomination_status (Nominated 13 / Not nominated 36)", comparison_set: "yes (36 eligible not nominated)", relevance: medium, notes: "Worcester Regional Research Bureau. Demographics only, no project text."}
+  - {state: NY, item_id: 5133dff2007744a6876a708ceabac78d, item_title: HCR Opportunity Zones 2_0 With Project Counts_WFL1, owner: Nicholas.Zimmermann_NYSHCR, layer_url: "https://services8.arcgis.com/ek7Sxtay3Z4WZWvk/arcgis/rest/services/HCR_Opportunity_Zones_2_0_With_Project_Counts_WFL1/FeatureServer/3", record_count: 1716, tract_key_field: FIPS, status_fields: "New_FOZs__ESD_Picks_ (Yes 380 / No 1322); Pick_type (Goldilocks 116 / 2nd Tier 987 / Not a good choice 599)", comparison_set: "ESD picks 380 (March 2026): 238 designated, 142 not", relevance: medium, notes: "Shows Empire State Development's early picks and HCR's screen. Layers 0-2 hold the LIHTC 4%, 9% and PBCA project inventories (3,720 / 5,810 / 974) joined to tracts. Existing housing, not OZ projects."}
+  - {state: CA, item_id: 7d0d1f9133944e1ea40d4f6f5e69d267, item_title: Proposed_OZ, owner: Fennis.Reed_CACensus2020, layer_url: "https://services8.arcgis.com/d9Au2j3KckAl7VOw/arcgis/rest/services/Proposed_OZ/FeatureServer/0", record_count: 9129, tract_key_field: Geoid, status_fields: "CLASS (Recommended 560 / Eligible 1909 / Non-Eligible 6660)", comparison_set: "Recommended 560: 307 designated (CA 620); 253 recommended and not designated", relevance: medium, notes: "Snippet: proposed tracts 'currently within scope', uploaded June 2026. The org looks like California's Census office. It is not GO-Biz, and its role in the state process is unconfirmed. Web map d86eee41b9724a129d03c1cb5f0f3143."}
+  - {state: TX, item_id: 9d7fae0bed2b4eeb98817c9831f6bd16, item_title: "Opportunity Zones 2.0 (EDT Recommended Tracts)", owner: OOGEDT, layer_url: "https://services6.arcgis.com/qBPMNP2zACwkFVPe/arcgis/rest/services/Opportunity_Zones_2.0_(EDT_Recommended_Tracts)/FeatureServer/0", record_count: 6896, tract_key_field: "GEO_ID (1400000US prefix)", status_fields: "EDT_REC (YES 608), FED_RESULT (ELIGIBLE 2420)", comparison_set: "EDT_REC=YES is the 608 designated; no applicant layer", relevance: low, notes: "Office of the Governor. Final list only."}
+  - {state: MN (St. Paul / Ramsey Co.), item_id: 1755b9f203ae4b3099af1960fd8a6d98, item_title: FinalDraftOZ2Ranking2026, owner: Bob.Spaulding@ci.stpaul.mn.us_stpaul, layer_url: "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/FinalDraftOZ2Ranking2026/FeatureServer/1", record_count: 144, tract_key_field: "GEOID / NAME20", status_fields: "OZ_Status_2026 (Eligible 45 / Ideally Eligible 1); FinalRanking", narrative_or_project_fields: "Geographic_Description; scored rubric (equity 50 pts, jobs/access 90, underperforming land 110)", comparison_set: "local ranking of 46 eligible", relevance: medium}
+  - {state: TN (Shelby Co.), item_id: 0950c6059b97405b9783950a4a5ebfe9, item_title: All Shelby County Proposed Tracts for OZ 2_0 Tier 1 and 2, owner: EDGEmemphis, layer_url: "https://services5.arcgis.com/70cbHRI8Lsm6GL6Q/arcgis/rest/services/All_Shelby_County_Proposed_Tracts_for_OZ_2_0_Tier_1_and_2/FeatureServer/0", record_count: 128, tract_key_field: GEOID, status_fields: "Category (EDGE Proposed 10, Tier 2 5, Current OZ still eligible 18, Eligible not proposed 91)", comparison_set: yes, relevance: medium}
+  - {state: AZ, item_id: dab68eec875245a88974b4ebfcf54751, item_title: Nominated OZ 2.0 Arizona Tracts, owner: shaunces, layer_url: "https://services3.arcgis.com/yAFn9nwC5RkYHhEr/arcgis/rest/services/OZ%202%20Nominated%20Tracts/FeatureServer/0", record_count: 125, tract_key_field: FIPS, status_fields: "On_List_Status (On-list 122 / Off-list 3)", comparison_set: "companion 'Eligible Tracts Not Nominated' fd88c7f7bca747dda4a72f858d151b4f (375)", relevance: medium, notes: "Matches AZ's 125 filed / 3 off-list. No project text."}
+  - {state: ND, item_id: 8f405a68b12b4c3283a0bfb19d721d00, item_title: 2026 Opportunity Zones Eligible and Final Candidates North Dakota, owner: jmeyer1021, layer_url: "https://services5.arcgis.com/vYZCUKXHuMhk9wAF/arcgis/rest/services/2026_Opportunity_Zones__Eligible_and_Final_Candidates__North_Dakota_WFL1/FeatureServer/1", record_count: 228, tract_key_field: GEOIDFQ, status_fields: "candidate (1: 28); layers final_recs (25), final_tracts (36), tracts_edorec_Merge (26 EDO recommendations)", comparison_set: yes, relevance: medium}
+  - {state: FL (Miami-Dade), item_id: 7257dbbc62914552b8f9ee580a46bc88, item_title: Opportunity Zones 2.0, owner: E405176@miamidade.gov_MDC, layer_url: "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/MDC_Opportunity_Zones_2_0_rev/FeatureServer/0", record_count: 245, tract_key_field: GEOCODE, status_fields: "TotalScore, Assets, DistressIndicator", comparison_set: "county scoring of 245 eligible", relevance: medium, notes: "Companion app 5a87e14fe6dd44959f5582286bec263f maps 'Major Projects and Vacant Redevelopment' (layers not opened)."}
+  - {state: CA (Riverside Co.), item_id: ab6caccdf8fd42ee8298c85292b64d72, item_title: Riverside County _ OZ 2_0 Final List_WFL1, owner: SuvPatel@RIVCO.ORG_CountyofRiverside, layer_url: "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Riverside_County___OZ_2_0_Final_List_WFL1/FeatureServer/3", record_count: 110, tract_key_field: GEOID, status_fields: "SCORE, SRS; 'Opportuntiy Zones (Nov 2, 2026)' layer 13 (28)", comparison_set: "110 scored vs 28 final", relevance: medium, notes: "The county also has a 'Development Projects' web map (764cccc7f8c04b169ce8e3df8da7c8ab) with layer Riverside_County_Development_Project_4_WFL1_Public_View/FeatureServer/1 (not opened)."}
+  - {state: FL (Lee Co.), item_id: d4a0b9dd0ca04b4ea6a2e888e8248414, item_title: Recommended Opportunity Zone Tracts, owner: hyzerg@Lee_County_FL.gov_LeeGIS, layer_url: "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/arcgis/rest/services/Recommended_Opportunity_Zone_Tracts/FeatureServer/0", record_count: 18, relevance: medium, notes: "County recommendations with site attributes (vacant industrial acreage, utilities, NMTC/HUBZone/brownfield flags)."}
+  - {state: LA (Terrebonne), item_id: acb9239095e2415895327d8fb7b46534, layer_url: "https://services5.arcgis.com/NaE1rjvJf3JdTAkI/arcgis/rest/services/Census_Tracks_Opportunity_Zones_Proposed/FeatureServer/0", record_count: 35, owner: J-Mann, status_fields: "Prefered (1: 4, 2: 9), Eligible", narrative_or_project_fields: Notes, relevance: medium, notes: "South Central Planning & Development Commission."}
+  - {state: OK, item_id: 94a880b776e64b64ba83f79e6a0ee6e7, item_title: "OZ 2_0 _ 31 Positive_ 6 Review later", owner: dat.nguyen, layer_url: "https://services5.arcgis.com/ZTbCl7IqVy1LQh5d/arcgis/rest/services/OZ_2_0___31_Positive__6_Review_later/FeatureServer/0", record_count: 414, status_fields: "Review (Initial Designation 104 only)", relevance: low, notes: "The snippet mentions an 08/19/2026 review list (31 positive, 6 review later), but the layer now holds only the final 104. The owner's 'Prospective Tracts 2027' (9a46ea3b574f476e84c9cb82fd70b13a) is eligibility only."}
+  - {state: IA, item_id: 1c7834a058094c8cb2bacb8b7106c160, item_title: 2026_OpportunityZones (Approved with Contacts), owner: John.Greiner@IowaEDA.com_iowa, layer_url: "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/2026_OpportunityZones/FeatureServer/2", record_count: 118, narrative_or_project_fields: "County, Org, Person, Email, URL: local contact organizations for the 44 approved tracts", pii_fields: [Person, Email], comparison_set: no, relevance: medium, notes: "Useful for finding who backed each Iowa tract."}
+  - {state: FL (statewide analyst), item_id: 27f02fab907648bab71060d27883caa3, item_title: OZ2_0_FL_Scored_B, owner: josh_lld, layer_url: "https://services9.arcgis.com/cgb6W3Qqyxf54QST/arcgis/rest/services/OZ2_0_FL_Scored_B/FeatureServer/0", record_count: 1360, relevance: low, notes: "A private analyst's scoring model (composite, rank, commercial viability). Not a government process."}
+
+low_eligibility_or_final_only:
+  - {state: MD, item_id: 2780d3fc80d6464c9df63a4daa8315be, layer_url: "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Maryland_Official_Eligible_Opportunity_Zones_Census_Tracts_2026/FeatureServer/0", record_count: 1475, status_fields: "oz_nom (YES 114 = designated)", notes: "Hidden popup field, final list only. The 168-nomination roster is not here."}
+  - {state: PA, item_id: 4f367fa650b741b9a24c305c1feb210c, layer_url: "https://services6.arcgis.com/532hEgQVqKXr4LOZ/arcgis/rest/services/2026_QOZ_Tracts_view/FeatureServer/0", record_count: 218, status_fields: "Final_Nomination (Nominate 218)", notes: "Behind the scout-listed DCED app. Final only."}
+  - {state: VT, item_id: c76220e79eaa4273828380bd728acf64, layer_url: "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/OZ_Draft_Rec/FeatureServer/0", record_count: 184, status_fields: "Recommendation (Include 25 / Do not include 31 / Do not include (contiguous) 43 / Not Eligible 85)", notes: "Keyed on GEOID10 (2010 tracts) and titled 'Opportunity Zones (Existing)'. Almost certainly the 2018 round's draft recommendations, re-used in the 2026 VT draft map. Do not treat as OZ 2.0."}
+  - {state: DE, item_id: 71943017c7ba4d5ea198406c6fb39faa, layer_url: "https://services1.arcgis.com/bFDgLqS5IyUBQLAd/arcgis/rest/services/Op_Zones_2_GOV_NOM_WFL1/FeatureServer/23", record_count: 25, notes: "Governor's nominations with demographics, no status. The draft map 1b4dfaa13db6499698bac5c136a7a07f has Eligible_For_Selection."}
+  - {state: RI, item_id: 693b5072729740aeae2044538bd8f575, record_count: 25, notes: "2027 nominated tracts only."}
+  - {state: UT, item_id: c9c91d2c1b74419fb09893589807e8e8, record_count: 37, notes: "'Review' layer, tract list only. WFRC 'Governor's Recommendation' map 3ae7c36bdc8c49e69d91f410717b3b37 shows eligibility only."}
+  - {state: OH (Buckeye Hills RC), item_id: 2c4effdac7484f81ad2241f3fffc7160, record_count: 14, notes: "Tracts the regional council submitted to the governor; no attributes. Ohio final: 96650bab12fe4db7a2e10f2b832a6305 (260)."}
+  - {state: TX (El Paso), item_id: fa296c023e4d407ab1589212bc02cd0b, notes: "City Council 05/12/26 selections by council district (19 proposed), plus a 'Market Readiness Assessment' block-group score layer and the city's building-permit project layer (Projects.DBO.NewCommercial, 11k rows). Medium if El Paso matters."}
+  - {state: MA (Boston), item_id: 187f45da47dc4cb59a31ee55cbff3f57, record_count: 212, notes: "BPDA Article 80 development projects inside eligible tracts (name, status, units, square footage). A project pipeline, not nominations."}
+  - {state: NC (Greensboro), item_id: 0a9d1906f92248ada76cac9e912925a2, notes: "14 nominated tracts plus 71 city-owned parcels with acquisition and disposition data."}
+  - {state: national, item_id: 95547fa682984a70a0000a022c9f24ee, owner: nalcabgis1, notes: "NALCAB: designated, requalified and no-longer-designated layers. Final only."}
+  - {state: national, item_id: 54756a2642a94300b4ca206399af6f71, owner: august_EIG, notes: "EIG certified OZ 2.0 dashboard. Final only."}
+
+not_opened_leads:
+  - "Mayor's Office (Miami) web map 97487ed566074a51aee7add61403c224: neighborhood-named nomination layers, all pointing at one eligible-tracts service. Likely a filtered view."
+  - "Santa Barbara 'Pending and Approved Projects in Opportunity Zones' (db349d80e02c4e62bcdd0004e21c7ce0): city permit records in OZ tracts (services3.arcgis.com/hMpg7vsYb74pEKjX/.../Pending_and_Approved_Opportunity_Zones/FeatureServer/0-1)."
+  - "KCMO '2026 OZ Selection' experience 0702b23ae29c4ef48b9957f5cf854bc5; Coconino County 7a104c370b1d42129b83ff24131b557e; Pasco County 963cf56a503445c78382d6f8775a25b9; Inland Empire comparison map 4551fe443346405ea0fba84801d5327d; SWPA prioritization (UVM) ab8bc6f083ac466a83626b900f40293e."

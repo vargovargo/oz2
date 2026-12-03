@@ -1,0 +1,481 @@
+# Disclosure scout, Midwest/Plains batch (13 states). Written 2026-12-02. Staging data only.
+# Network: state agency hosts mostly readable here; arcgis.com, governor newsrooms, city sites and news hosts blocked (see hosts_needed).
+
+- state: Kansas
+  slug: kansas
+  disclosure_tier: requestable
+  confidence: high
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "Proposed and scoped OZ 2.0 eligible project with viable fit for investment ... up to 15 pts. If you have a
+    pre-defined project or community need for a QOF investor to consider, describe it concisely here. Two sentences
+    on the nature of the investment ... One sentence on the size of the investment." Also "Existing Qualified
+    Opportunity Fund (QOF) Investments ... up to 20 pts ... Must fully detail the project and the QOF."
+  application_urls:
+    - https://www.kansascommerce.gov/wp-content/uploads/2026/03/OZ-2.0-Scoring-Matrix_.pdf
+    - https://www.kansascommerce.gov/2026/02/oz-nomination-formatting-workshop/
+  published_urls:
+    - url: https://www.kansascommerce.gov/opportunity-zones-2-0/
+      format: web table (HTML)
+      fields: county, 11-digit census tract GEOID, local contact email (one per tract; the nominating city/county/EDO staff)
+      description: >-
+        All 53 designated tracts with the local contact for each (e.g. Lawrence, Olathe, Manhattan, Topeka, Unified
+        Government of Wyandotte Co., Pittsburg, Emporia, Salina, Wichita). No project descriptions, but it identifies
+        the nominating body per tract, which is the exact target for a records request or a local-document search.
+    - url: https://www.kansascommerce.gov/wp-content/uploads/2026/03/OZ-2.0-Scoring-Matrix_.pdf
+      format: PDF
+      fields: scoring criteria and point weights
+      description: Published scoring matrix (weights now public; state_metadata.yaml note saying weights were not indexed is stale).
+  named_projects: []
+  selection_criteria_quote: >-
+    "Your eligibility already validates the need for OZ 2.0 designation, and your nomination should focus on how you
+    intend to make the most of such a designation, not on need." Weights: existing QOF investments 20, defined and
+    funded marketing plan 20, proposed project 15, state grants since 2018 10, infrastructure since 2018 10, small
+    business starts 10, Kansas Certified Site 10, labor shed/housing 5, bonus enhancements 10.
+  selection_criteria_url: https://www.kansascommerce.gov/wp-content/uploads/2026/03/OZ-2.0-Scoring-Matrix_.pdf
+  records_request:
+    agency: Kansas Department of Commerce (Business Development; submissions went to OZ@kansascommerce.gov)
+    route_url: unknown
+    statute: Kansas Open Records Act (K.S.A. 45-215 et seq.)
+  hosts_needed: [web.archive.org]
+  notes: >-
+    Strongest structured application in this batch: each nomination was a ~3-page, tract-specific, ranked narrative
+    scored on a 100+10 point matrix with a dedicated project section, so a KORA request for the nominations and
+    score sheets should yield project-level records for both designated and non-designated tracts. No governor
+    nomination or certification press release found (search found none; kansascommerce.gov WP API search returned
+    only the 2026 workshop posts). The 2026-11 PDF linked as "OZ 2.0 For Community Leaders" is EIG's "What Comes
+    After Zone Designations" guide, not a state document.
+  last_checked: 2026-12-02
+
+- state: Texas
+  slug: texas
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "Project viability: Communities were asked to prioritize sites where private capital could realistically deploy
+    in 24-48 months and where investment would drive inclusive growth in the community (e.g. affordable housing
+    commitments, anti-displacement tools, workforce initiatives.)" FAQ: "Tracts submitted via the nomination packet
+    will be evaluated using a scoring framework that considers: Project viability, Demonstrated local support,
+    Geographic balance across the state."
+  application_urls:
+    - https://gov.texas.gov/business/page/opportunity-zones
+    - https://gov.texas.gov/uploads/files/business/OZ_2.0_FAQ_.pdf
+  published_urls:
+    - url: https://gov.texas.gov/uploads/files/business/Texas_OZ_2.0_Nominations_.pdf
+      format: PDF (15 pages)
+      fields: county, 11-digit census tract
+      description: State's nomination list. Tract list only, no project info.
+    - url: https://experience.arcgis.com/experience/2f90175c1a114679a741ff642009226c
+      format: ArcGIS Experience map
+      fields: unknown (could not open; arcgis.com blocked)
+      description: '"Map of Designations: Texas Opportunity Zones 2.0" linked from the EDT page. Popup fields not verified.'
+    - url: https://dallascityhall.com/government/citymanager/Documents/FY26-27%20Memos/Final%20Designation%20of%20Opportunity%20Zones%202.0%20Within%20the%20City%20of%20Dallas.pdf
+      format: PDF memo (city, not state)
+      fields: unknown (host blocked; search snippet only)
+      description: >-
+        City of Dallas memo of 2026-11-13: 43 Dallas tracts designated. An earlier city memo (FY25-26 "ECO Friday
+        Memo Update Opportunity Zones 2.0") says all 42 city-nominated tracts were included plus 2 added by the
+        Governor's Office. Dallas asked for "project viability, shovel-readiness, and ability to advance within the
+        next 2-4 years" (search snippet). Local-level disclosure.
+    - url: https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/Proposed_OZ_2_0_Map/FeatureServer
+      format: ArcGIS FeatureServer (appears to be City of Dallas "Proposed OZ 2.0 Map")
+      fields: unknown (host blocked)
+      description: Surfaced by search next to the Dallas memos; query ?f=json and /0/query?where=1=1&outFields=*&f=geojson to check for project fields.
+  named_projects: []
+  selection_criteria_quote: >-
+    "Eligibility ... Local support: Strong consideration was given to tracts the local community committed to support
+    through incentives, rebates and agreements. Project viability ... Geographic balance: EDT ensured representation
+    across regions of Texas ... and provided an additional incentive for tracts affected by a declared disaster within
+    the previous three years."
+  selection_criteria_url: https://gov.texas.gov/business/page/opportunity-zones
+  records_request:
+    agency: Office of the Governor, Texas Economic Development & Tourism Office (packets emailed to OppZone2.0@gov.texas.gov)
+    route_url: unknown
+    statute: Texas Public Information Act (Tex. Gov't Code ch. 552)
+  hosts_needed:
+    - www.arcgis.com
+    - experience.arcgis.com
+    - services2.arcgis.com
+    - dallascityhall.com
+    - www.sa.gov
+    - services.austintexas.gov
+    - mccmeetingspublic.blob.core.usgovcloudapi.net
+    - content.govdelivery.com
+    - www.jw.com
+  notes: >-
+    State published only the tract list. Nomination packets were submitted only by EDOs/county judges, with per-county
+    caps (100% of eligible tracts for counties with 1-50 down to 60% for 301+), so cities posted their own nomination
+    sets: Dallas (memos above), San Antonio (sa.gov "opportunity-zones-2-information.pdf"), Austin (council document
+    edims id=475884), Everman (council attachments on mccmeetingspublic). These local documents are the cheapest
+    project source for Texas; all their hosts were blocked here. EDT page states Treasury designated on 2026-11-05
+    and that EDT submitted on 2026-09-04. No governor press release found.
+  last_checked: 2026-12-02
+
+- state: Minnesota
+  slug: minnesota
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: null
+  application_urls: []
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: null
+  records_request:
+    agency: Minnesota Department of Employment and Economic Development (DEED)
+    route_url: unknown
+    statute: Minnesota Government Data Practices Act (Minn. Stat. ch. 13)
+  hosts_needed: [mn.gov, www.tradeandindustrydev.com, www.mnhousing.gov]
+  notes: >-
+    mn.gov fails DNS here (and serves a bot challenge to curl). Search confirms Governor Walz nominated 73 tracts and
+    Treasury designated all 73 (trade press, 2026-11). Search could NOT confirm a 2026 local-input round: the
+    "counties, first-class cities and tribal nations ... prioritize and rank" language found online is from the 2018
+    round. The 2026-06-16 state_metadata.yaml entry (input due 2026-06-30) needs re-checking from a host that can
+    read mn.gov. A Minnesota Housing document (mnhousing.gov/get/MHFA_238920) surfaced in search and may be relevant.
+  last_checked: 2026-12-02
+
+- state: Wisconsin
+  slug: wisconsin
+  disclosure_tier: requestable
+  confidence: high
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "Describe why this tract should be nominated, including key economic conditions, housing needs and existing
+    pipeline ... the State of Wisconsin will prioritize for nomination eligible census tracts demonstrating a need and
+    plan for workforce housing and an investment pipeline supporting this need." Form also asks for supporting
+    plans/TIF/incentives with uploads, prior OZ experience, and a local priority ranking.
+  application_urls:
+    - https://wedc.org/opportunity-zones-form-2-0/
+    - https://wedc.org/opportunity-zone-designation/
+  published_urls:
+    - url: https://wedc.org/wisconsin-opportunity-zones/
+      format: web page + ArcGIS web map (https://wedc.maps.arcgis.com/apps/mapviewer/index.html?webmap=2eac8263c081467cb3a193e2b3e76072)
+      fields: map fields unknown (arcgis blocked)
+      description: Program page with timeline (applications June 11 - July 31; review Aug-Sept). No list of applications or selection memo found.
+  named_projects: []
+  selection_criteria_quote: >-
+    "Nominations will be based on several factors, including socio-economic and housing data and responses submitted
+    in the application. Priority will be given to applicants with plans to use the designation to drive existing
+    investment pipelines into workforce housing."
+  selection_criteria_url: https://wedc.org/opportunity-zone-designation/
+  records_request:
+    agency: Wisconsin Economic Development Corporation (joint evaluation with WHEDA)
+    route_url: https://wedc.org/transparency/public-records-request/
+    statute: Wisconsin Public Records Law (Wis. Stat. 19.31-19.39)
+  hosts_needed: [wedc.maps.arcgis.com]
+  notes: >-
+    One application per tract via a Gravity-style web form with file uploads; WEDC's newsroom (WP API) shows no
+    nomination or designation release after the 2026-06-12 launch. Good records-request target: single-tract
+    applications with pipeline narratives and attached plans.
+  last_checked: 2026-12-02
+
+- state: Missouri
+  slug: missouri
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: "yes"
+  asked_quote: >-
+    DED "Preparing for the Nomination Process" slides, "Information to Prepare: Pipeline Indicators": "Potential
+    project types: Housing, Industrial / Logistics, Commercial / Mixed Use / Main Street, Adaptive Reuse,
+    Infrastructure-Enabling, Community Facilities / Services ... Gather high-level projections (e.g., housing units
+    build, full-time jobs created, etc.) ... Consider timing, project status, and OZ 1.0 history."
+  application_urls:
+    - https://modedfederalinitiatives.submittable.com/submit/e2490327-5b12-4d24-9c90-64092f51f7ad/missouri-opportunity-zones-2-0-program-intake-form
+    - https://ded.mo.gov/sites/g/files/zuston466/files/media/pdf/2026/03/OZ2-Preparing-for-the-Nomination-Process-Slides.pdf
+  published_urls:
+    - url: https://ded.mo.gov/programs/business-community/opportunity-zones
+      format: web page + XLSX (https://ded.mo.gov/sites/g/files/zuston466/files/media/file/2026/11/Opportunity-Zones-Designated-Census-Tracts.xlsx)
+      fields: census tract, QOZID, state, county, rural flag (the national Treasury list, 6,576 rows)
+      description: Current page; only the designated list. No project info.
+  named_projects: []
+  selection_criteria_quote: >-
+    "Key Considerations for Nomination: Alignment among local and regional partners; Evidence of both community need
+    and realistic opportunity; Fit with broader economic or community development" (DED slides).
+  selection_criteria_url: https://ded.mo.gov/sites/g/files/zuston466/files/media/pdf/2026/03/OZ2-Preparing-for-the-Nomination-Process-Slides.pdf
+  records_request:
+    agency: Missouri Department of Economic Development (OpportunityZones@ded.mo.gov)
+    route_url: unknown
+    statute: Missouri Sunshine Law (RSMo ch. 610)
+  hosts_needed: [rollacity.gov, www.newstribune.com, web.archive.org]
+  notes: >-
+    Near-miss for "partial": a City of Rolla notice (via search snippet only) says DED opened a public comment period
+    through Friday July 31 on census tracts submitted through the intake process and posted the list of submitted
+    tracts on its OZ 2.0 page, with feedback via a Qualtrics survey. That list is no longer on ded.mo.gov (not in the
+    sitemap; guessed media URLs 404); an archived copy would give the applications-received tract list. Ask for it in
+    the Sunshine request along with the Submittable submissions (one tract per form). Jefferson City's downtown tract
+    was reported approved (News Tribune 2026-11-10, not readable here). No governor release found on DED's press room.
+  last_checked: 2026-12-02
+
+- state: Iowa
+  slug: iowa
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    Search snippet of IEDA OZ page: "in early July 2026, IEDA asked partners within eligible low-income census tracts
+    to submit nomination applications"; deadline July 31, 2026; IEDA review in August. Form content not seen.
+  application_urls:
+    - https://opportunityiowa.gov/opportunity-zones
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: null
+  records_request:
+    agency: Iowa Economic Development Authority
+    route_url: unknown
+    statute: Iowa Open Records Law (Iowa Code ch. 22)
+  hosts_needed: [opportunityiowa.gov, www.IowaEDA.com, businessnewsthisweek.com]
+  notes: >-
+    opportunityiowa.gov returns 403 to this environment (site-level block). An application process did exist
+    (contrary to the stale "contact_only" entry). Gov. Reynolds announced Treasury approval of 44 tracts (release
+    dated Nov. 17 per businessnewsthisweek.com snippet). Whether the form asked for projects is unconfirmed.
+  last_checked: 2026-12-02
+
+- state: Illinois
+  slug: illinois
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: "yes"
+  asked_quote: >-
+    DCEO FAQ: "The State will also gather local input through a public nomination portal where communities and
+    partners can recommend tracts and describe project pipelines and community priorities." "Communities can prepare
+    by ... identifying potential projects."
+  application_urls:
+    - https://dceo.illinois.gov/content/dam/soi/en/web/dceo/documents/opportunity-zones-faqs-final.pdf
+  published_urls:
+    - url: https://experience.arcgis.com/experience/09cc21815758427ba7c3de226e0afa25/
+      format: ArcGIS Experience map
+      fields: unknown (arcgis blocked)
+      description: Map of Illinois OZ 2.0 tracts linked from dceo.illinois.gov/oppzn.html.
+  named_projects: []
+  selection_criteria_quote: >-
+    "Illinois is developing a data-backed scoring framework that looks at economic need, investment potential, and how
+    well each tract lines up with other state tools and priorities." Approval release (snippet): DCEO "received and
+    reviewed more than 500 tract nominations"; nearly 90% of approved tracts are underserved under DCEO criteria; 32.5% rural.
+  selection_criteria_url: https://dceo.illinois.gov/content/dam/soi/en/web/dceo/documents/opportunity-zones-faqs-final.pdf
+  records_request:
+    agency: Illinois Department of Commerce and Economic Opportunity
+    route_url: https://dceo.illinois.gov/aboutdceo/foia-requests.html
+    statute: Illinois Freedom of Information Act (5 ILCS 140)
+  hosts_needed: [gov.illinois.gov, experience.arcgis.com, www.bisnow.com]
+  notes: >-
+    Launch release 2026-08-25 (gov.illinois.gov/news/press-release.32858.html) and approval release 2026-11-05
+    (press-release.33110.html) not readable here; search snippets show no named projects. 500+ nominations is a
+    large records-request yield. DCEO white paper (opportunity-zones-whitepaper-final.pdf) gives the state's framing.
+  last_checked: 2026-12-02
+
+- state: Michigan
+  slug: michigan
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    Search snippets of MEDC's page: 13 public input events July 15 - August 4, 2026 plus an online submission form;
+    "over 700 unique tract selections". MEDC slides list nomination considerations including "MEDC confirmed
+    projects, MEDC pipeline projects, and mega and shovel-ready development sites."
+  application_urls:
+    - https://www.michiganbusiness.org/opportunityzones/
+    - https://medc.cventevents.com/event/OZ2/summary
+  published_urls:
+    - url: https://www.michiganbusiness.org/contentassets/bd3f5dbea15b4f46bc5c67594fb00ac6/virtual--oz-presentation-slides.pdf
+      format: PDF slides
+      fields: methodology only
+      description: Names MEDC's own confirmed/pipeline project lists as model inputs; the lists themselves not published.
+  named_projects: []
+  selection_criteria_quote: >-
+    "Both a quantitative model and public input were used to arrive at final tract nominations." (MEDC page, snippet)
+  selection_criteria_url: https://www.michiganbusiness.org/opportunityzones/
+  records_request:
+    agency: Michigan Economic Development Corporation (with MSHDA analytics)
+    route_url: unknown
+    statute: Michigan Freedom of Information Act (MCL 15.231 et seq.)
+  hosts_needed: [www.michiganbusiness.org, www.michigan.gov, medc.cventevents.com]
+  notes: >-
+    Governor Whitmer sent selections to Treasury 2026-10-28; MEDC press release ~2026-11-12 lists final selections
+    (not readable). Two record sets worth requesting: the online form submissions and the model inputs (MEDC
+    confirmed and pipeline project lists by tract). The latter is internal deal data and may be withheld.
+  last_checked: 2026-12-02
+
+- state: Indiana
+  slug: indiana
+  disclosure_tier: requestable
+  confidence: high
+  asked_for_projects: unknown
+  asked_quote: >-
+    "From June 3 through July 17, 2026, Indiana opened an online public portal for OZ recommendations ... 88 unique
+    individuals and organizations ... submitted 350 eligible tract recommendations covering 234 unique eligible
+    census tracts." Portal questions not seen.
+  application_urls:
+    - https://iedc.in.gov/program/indiana-opportunity-zones/designation-process
+  published_urls:
+    - url: https://iedc.in.gov/program/indiana-opportunity-zones/overview/Download/fa31509c-34ce-6748-857a-ff0000c19905/
+      format: PDF
+      fields: census tract, county, rural status
+      description: Indiana 2027-2036 designated OZ list (126 tracts). No project info.
+    - url: https://iedc.in.gov/program/indiana-opportunity-zones/overview/Download/1532509c-34ce-6748-857a-ff0000c19905/
+      format: PDF press release (2026-09-25)
+      fields: n/a
+      description: Gov. Braun nomination release. Counts only (15 regions, 61 cities/towns, 47 counties, 42 rural); no projects or places named.
+  named_projects: []
+  selection_criteria_quote: >-
+    "Indiana's selection process evaluated all eligible tracts using quantitative measures of economic conditions and
+    demographic trends, and considered evidence of specific development opportunities and alignment with state,
+    regional and community development priorities, including the Regional Economic Acceleration and Development
+    Initiative (READI)."
+  selection_criteria_url: https://iedc.in.gov/program/indiana-opportunity-zones/overview/Download/1532509c-34ce-6748-857a-ff0000c19905/
+  records_request:
+    agency: Indiana Economic Development Corporation / Indiana Office of Commerce (OpportunityZones@gov.in.gov)
+    route_url: unknown
+    statute: Indiana Access to Public Records Act (IC 5-14-3)
+  hosts_needed: [secure.in.gov, bloomington.in.gov]
+  notes: >-
+    Well-documented intake (350 recommendations / 234 tracts) makes this a clean records request, and the count of
+    recommended-but-not-designated tracts (~108+) gives a built-in comparison set. IHCDA also had an OZ 2.0 partner
+    page (secure.in.gov/ihcda/program-partners/oz-2.0). Bloomington posted its own recommendation (bloomington.in.gov/node/6564).
+  last_checked: 2026-12-02
+
+- state: Oklahoma
+  slug: oklahoma
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: "yes"
+  asked_quote: >-
+    Survey phase (Mar 2 - Apr 10) asked respondents to rank development priorities and describe projects; the
+    published summary says it covers "development priorities identified through the Opportunity Zone (OZ) 2.0 survey
+    process" (62 responses). Nomination form content beyond role/tract lookup not confirmed.
+  application_urls:
+    - https://forms.okcommerce.gov/260495603721860
+  published_urls:
+    - url: https://www.okcommerce.gov/wp-content/uploads/Opportunity-Zone-2.0-Survey-Results.pdf
+      format: PDF
+      fields: thematic summary only (no tract or project names)
+      description: Commerce Research Division summary of 62 survey responses; themes like industrial parks, downtowns, housing.
+    - url: https://odoc.maps.arcgis.com/apps/mapviewer/index.html?webmap=5f32f9dfaa4742969a0d74281725d539
+      format: ArcGIS web map
+      fields: unknown (arcgis blocked)
+      description: Oklahoma OZ 2.0 map of the 104 selected tracts.
+    - url: https://www.okcommerce.gov/doing-business/business-relocation-expansion/incentives/federal-opportunity-zones/
+      format: web page
+      fields: regional counts
+      description: >-
+        Counts by region (NE 15, NW 8, SE 17, SW 11; OKC MSA 31, Tulsa MSA 22). Also a post-designation JotForm
+        "Submit a property or project investment opportunity" (https://form.jotform.com/92094000231138), so Commerce is
+        now collecting a project list too.
+  named_projects: []
+  selection_criteria_quote: >-
+    "the OZ designations focused on census tracts meeting five categories: Industrial parks and industrial
+    opportunities; Community desire for housing; Shovel-ready sites and investment opportunities; Potential
+    partnerships with other governmental entities; Sales tax revenue generation."
+  selection_criteria_url: https://www.okcommerce.gov/doing-business/business-relocation-expansion/incentives/federal-opportunity-zones/
+  records_request:
+    agency: Oklahoma Department of Commerce
+    route_url: unknown
+    statute: Oklahoma Open Records Act (51 O.S. 24A.1 et seq.)
+  hosts_needed: [forms.okcommerce.gov, odoc.maps.arcgis.com]
+  notes: >-
+    Request both the nomination-form submissions and the raw survey responses (the summary deliberately drops
+    place names). Novogradac hosts a 2026-07 copy of the survey results.
+  last_checked: 2026-12-02
+
+- state: Nebraska
+  slug: nebraska
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: "yes"
+  asked_quote: >-
+    "Competitive applications will demonstrate the investment readiness, community benefit, and economic need that make
+    a census tract particularly favorable for nomination ... Letters of recommendation from business leaders, chambers
+    of commerce, and other relevant bodies may be included in the application."
+  application_urls:
+    - https://ne.amplifund.com/Public/Opportunities/Details/10f0392b-8efa-4b4f-85d9-b12dfe43efb9
+    - https://opportunity.nebraska.gov/ded-opens-applications-through-the-federal-opportunity-zones-program/
+  published_urls:
+    - url: https://opportunity.nebraska.gov/programs/business/opportunity-zones/
+      format: embedded interactive map/dashboard (source not identified in static HTML)
+      fields: unknown
+      description: Map of the 28 nominated tracts; governor submitted 2026-07-22.
+    - url: https://governor.nebraska.gov/node/9918
+      format: press release (not readable; search snippets)
+      fields: places
+      description: >-
+        "Gov. Pillen Nominates 28 Tracts" - per coverage, 10 in Omaha, 5 Lincoln, one each in Bellevue, Columbus,
+        Fremont, Norfolk, Alliance, Beatrice, Crete, Hastings, Lexington, McCook, North Platte, Ogallala, Scottsbluff.
+        Places only, no projects.
+  named_projects: []
+  selection_criteria_quote: >-
+    "DED evaluated submissions on investment readiness, demonstrated economic need, and anticipated community benefit"
+    (state evaluated each proposal "based on investment readiness, economic need and potential community benefit" per
+    the governor's release, snippet).
+  selection_criteria_url: https://opportunity.nebraska.gov/ded-opens-applications-through-the-federal-opportunity-zones-program/
+  records_request:
+    agency: Nebraska Department of Economic Development (applications via AmpliFund)
+    route_url: unknown
+    statute: Nebraska Public Records Statutes (Neb. Rev. Stat. 84-712 et seq.)
+  hosts_needed: [governor.nebraska.gov, www.wowt.com, thereader.com, alliancetimes.com, www.mccookgazette.com, ne.amplifund.com]
+  notes: >-
+    Applications had to come from the chief elected official of a city or county, so local council/commission
+    agendas (Feb-May 2026) should carry the authorizations and project descriptions. Local press (Alliance Times,
+    McCook Gazette) covered individual selections and may name projects.
+  last_checked: 2026-12-02
+
+- state: North Dakota
+  slug: north-dakota
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: null
+  application_urls: []
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: null
+  selection_criteria_url: null
+  records_request:
+    agency: North Dakota Department of Commerce, Economic Development & Finance Division
+    route_url: unknown
+    statute: North Dakota open records law (N.D.C.C. 44-04-18)
+  hosts_needed: []
+  notes: >-
+    No OZ 2.0 process, nomination release or project list found (commerce.nd.gov site search returns nothing for
+    "opportunity zones"; web search finds only 2018-round items). ND had to nominate 25 of 37 eligible tracts, so
+    discretion was small and an internal pick (tier none) is plausible but unconfirmed.
+  last_checked: 2026-12-02
+
+- state: South Dakota
+  slug: south-dakota
+  disclosure_tier: partial
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: null
+  application_urls: []
+  published_urls:
+    - url: https://www.sdhousing.org/s/Opportunity_Zone_Nominations.pdf
+      format: PDF (not readable; search snippets only)
+      fields: per-tract place, GEOID and a one-line focus/project note; also notes requests not recommended
+      description: >-
+        SD Housing "Opportunity Zone Nominations": e.g. "Rapid City - Tract 46103010500. Includes area around School
+        of Mines and planned new business incubator; also opportunities for housing"; Watertown and Madison tracts
+        listed; a Sisseton-Wahpeton Oyate request for a tract east of I-29 "was not recommended by GOED and SD Housing,
+        and SD Tribal Relations concurred". UNDATED - may be the 2018 round (46103010500 was an OZ 1.0 tract and is
+        also designated in 2027).
+    - url: https://sdgoed.com/partner-resources/opportunity-zones/
+      format: web page
+      fields: none
+      description: GOED page says the 2027 zones were nominated and certified; no list, criteria or process described.
+  named_projects:
+    - name: Planned business incubator near South Dakota School of Mines (plus housing opportunities)
+      place: Rapid City, Pennington County (tract 46103010500)
+      quote: "Includes area around School of Mines and planned new business incubator; also opportunities for housing"
+      url: https://www.sdhousing.org/s/Opportunity_Zone_Nominations.pdf
+  selection_criteria_quote: null
+  selection_criteria_url: null
+  records_request:
+    agency: South Dakota Governor's Office of Economic Development, with South Dakota Housing
+    route_url: https://sdgoed.com/about-sdgoed/public-records/
+    statute: South Dakota open records law (SDCL ch. 1-27)
+  hosts_needed: [www.sdhousing.org, governor.sd.gov]
+  notes: >-
+    Tier is provisional: if the SD Housing PDF proves to be from 2018, downgrade to unknown. Fetch it first; it is a
+    per-tract recommendation memo, exactly the kind of record wanted.
+  last_checked: 2026-12-02

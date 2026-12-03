@@ -1,0 +1,499 @@
+# Disclosure scout: Northeast / Mid-Atlantic (13 jurisdictions)
+# Step 1 of docs/project-pipeline-plan-2026-12.md. Staging data only; not site content.
+# Network notes: curl reached dhcd.maryland.gov, dced.pa.gov, esd.ny.gov, www.nj.gov, dmped.dc.gov,
+# portal.ct.gov, www.nheconomy.com. Sites that answered 403 from their own WAF (not the proxy):
+# www.mass.gov, business.delaware.gov, commerceri.com, accd.vermont.gov, www.maine.gov.
+# Hosts refused by the egress proxy are listed per state under hosts_needed.
+
+- state: Maryland
+  slug: maryland
+  disclosure_tier: partial
+  confidence: high
+  asked_for_projects: yes
+  asked_quote: >-
+    "Pillar 4 - Project Pipeline. Note: This section will carry the greatest weight when making OZ
+    designation decisions. Counties are asked to submit a single document that includes a Planned
+    Project Table (provided in county packets) for each planned project. Information requested
+    includes, among other items: Address; Timeline for development; Project description; How an OZ
+    designation may help." One DocuSign submission per nominated tract, via portal links sent to
+    county points of contact on May 7, 2026; deadline August 7.
+  application_urls:
+    - https://dhcd.maryland.gov/media/1336   # DHCD Nomination Kickoff Slide Deck (PDF), describes the 4 pillars and Planned Project Table
+    - https://dhcd.maryland.gov/business-development/maryland-opportunity-zones
+  published_urls:
+    - url: https://dhcd.maryland.gov/media/4541
+      format: PDF (254 KB)
+      fields: GEOID, Jurisdiction, Tract, Community, Current 2018 zone (Yes/No)
+      description: >-
+        Maryland Opportunity Zones 2.0 Designation Roster by jurisdiction, 114 rows. The Community
+        field is a site or area label chosen per tract, and many are named development sites (e.g.
+        "Sparrows Point / Tradepoint", "Landover Mall", "Brightseat / Stadium", "FDA Campus",
+        "New Carrollton TOD", "Marley Station", "East Park / Park 97", "Curtis Bay / Fairfield /
+        FTZ #74 Core", "UMBC / Spring Grove", "Warner Street District / Pigtown"). Not project
+        records, but a strong place/site key for matching the requestable Planned Project Tables.
+    - url: https://experience.arcgis.com/experience/98f41282140047aa9579e905e7640850
+      format: ArcGIS Experience
+      fields: unknown (host blocked)
+      description: '"Opportunity Zone 2.0 Designations Interactive Map" linked from the DHCD OZ page.'
+    - url: https://dhcd.maryland.gov/news-stories/press-releases/maryland-department-housing-and-community-development-announces-new-opportunity-zone-designations
+      format: web press release (2026-11-06)
+      fields: n/a
+      description: >-
+        Says DHCD "received 168 census tract nominations from 20 local jurisdictions" and "gave the
+        greatest weight to local nominations that identified projects or investment strategies".
+        No projects named.
+  named_projects: []
+  selection_criteria_quote: >-
+    "the Maryland Department of Housing and Community Development gave the greatest weight to local
+    nominations that identified projects or investment strategies in eligible census tracts. Local
+    jurisdictions were encouraged to be selective with their nominations, prioritizing those with
+    well-presented strategies to drive investment in the targeted area; ongoing or future projects
+    that could benefit from the designation; and land use designations that support development."
+  selection_criteria_url: https://dhcd.maryland.gov/news-stories/press-releases/maryland-department-housing-and-community-development-announces-new-opportunity-zone-designations
+  records_request:
+    agency: Maryland Department of Housing and Community Development (DHCD); OZ contact Albert (Bert) Bossar, OZ Investment Czar
+    route_url: https://dhcd.maryland.gov/public-information-and-media-inquiries/pia-request
+    statute: Maryland Public Information Act (Md. Code, General Provisions Art. §§ 4-101 et seq.)
+  hosts_needed: [experience.arcgis.com, www.arcgis.com]
+  notes: >-
+    Best requestable target in this group: 168 tract-level DocuSign packets from 20 jurisdictions,
+    each with a 2-page narrative, zoning map and a Planned Project Table (address, timeline,
+    description). Ask for all 168 including the 54 not designated (the matched control set). The
+    roster's Community labels can be harvested now as place-level records.
+  last_checked: 2026-12-02
+
+- state: Ohio
+  slug: ohio
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    Search snippets only: ODOD portal open June 10 to July 10, 2026; "a tract that is not nominated
+    through ODOD's required process will not be considered"; portal open to local communities,
+    economic development organizations, developers and business owners, and nominations "should
+    refer to past successes within existing or nearby OZs if possible". The form fields were not
+    seen.
+  application_urls:
+    - https://opportunityzones.ohio.gov   # redirects to development.ohio.gov/business/state-incentives/ohio-opportunity-zones (proxy-blocked)
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: unknown (GOPC/ODOD webinar of June 25, 2026 covered "criteria for a successful application", per a GOPC post, but the criteria text was not reached)
+  selection_criteria_url: https://www.greaterohio.org/blog/2026/6/16/gopc-odod-to-host-opportunity-zones-20-webinar-june-25
+  records_request:
+    agency: Ohio Department of Development (ODOD)
+    route_url: unknown
+    statute: Ohio Public Records Act (Ohio Rev. Code § 149.43)
+  hosts_needed: [development.ohio.gov, dam.assets.ohio.gov, governor.ohio.gov, www.greaterohio.org, www.dickinson-wright.com]
+  notes: >-
+    No ODOD or governor release naming projects or listing the final 260 tracts was found by search.
+    A portal collected nominations, so a records request is the route once development.ohio.gov can
+    be read to confirm what the form asked.
+  last_checked: 2026-12-02
+
+- state: Pennsylvania
+  slug: pennsylvania
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    The Stakeholder Engagement form (Microsoft Forms, due June 5, 2026) was not seen; its fields are
+    unknown. DCED's own pages now say only that Pennsylvania "works with local governments and
+    partners to identify the next generation of high-impact investment areas".
+  application_urls: []
+  published_urls:
+    - url: https://dced.maps.arcgis.com/apps/instant/basic/index.html?appid=ac1b9b69147f4229b9d8598817e79436
+      format: ArcGIS Instant App
+      fields: unknown (host blocked)
+      description: >-
+        The "2026 PA QOZ Nominations" map of the 218 tracts submitted to Treasury (submitted October 28,
+        2026 per the DCED FAQ). A draft version was posted earlier (Bisnow, Northeast Times).
+    - url: https://dced.pa.gov/programs-funding/federal-funding-opportunities/qualified-opportunity-zones/faqs/
+      format: web FAQ
+      fields: n/a
+      description: '"On October 28, 2026, Pennsylvania submitted its allotted 218 nominations to the U.S. Department of Treasury"'
+  named_projects:
+    - name: Tacony waterfront tract
+      place: Philadelphia (Northeast)
+      quote: '"Tacony Waterfront Tract Is the Only Northeast Philadelphia Pick in State''s Draft Opportunity Zone Map" (headline; article body not read)'
+      url: https://northeasttimes.com/2026/10/26/tacony-waterfront-opportunity-zone-draft-map/
+  selection_criteria_quote: unknown
+  selection_criteria_url: https://dced.pa.gov/programs-funding/federal-funding-opportunities/qualified-opportunity-zones/
+  records_request:
+    agency: Pennsylvania Dept. of Community and Economic Development (DCED), oppzones@pa.gov
+    route_url: unknown
+    statute: Pennsylvania Right-to-Know Law (65 P.S. §§ 67.101 et seq.)
+  hosts_needed: [dced.maps.arcgis.com, www.bisnow.com, northeasttimes.com, www.pa.gov]
+  notes: >-
+    Bisnow ran "CRE Investors Lobby To Have Projects Included In Opportunity Zone 2.0" and "How
+    Officials Are Picking Which Parts Of Philly Will Benefit" (bodies not reachable) and may name
+    Philadelphia projects. The map's feature layer may have attribute fields beyond the GEOID; check
+    once dced.maps.arcgis.com is reachable. Request the Microsoft Forms responses.
+  last_checked: 2026-12-02
+
+- state: Massachusetts
+  slug: massachusetts
+  disclosure_tier: partial
+  confidence: medium
+  asked_for_projects: yes
+  asked_quote: >-
+    Municipal Input Form (open to ~June 17, 2026): "inviting input from municipalities that have one
+    or more census tracts eligible ... Tract-level responses will be considered only if they are part
+    of a complete municipal response." The questions themselves were not seen; the stated selection
+    priorities (pipeline projects, developer interest, zoning) suggest it asked for them. A separate
+    public Community Feedback Form ran to ~June 30.
+  application_urls:
+    - https://www.mass.gov/forms/opportunity-zone-20-municipal-input-form
+    - https://forms.mass.gov/eohlc/form/52/
+  published_urls:
+    - url: https://www.mass.gov/info-details/2026-massachusetts-opportunity-zone-program
+      format: web page with link to an "OZ 2.0 Selections" explorer (map)
+      fields: >-
+        unconfirmed; Bisnow reports the administration's interactive map carries "commentary on each
+        proposed zone from state officials"
+      description: >-
+        Nominated 104 tracts across 46 municipalities on October 2, 2026. If the per-zone commentary
+        holds, this is close to published; it could not be read (mass.gov returns 403 to this
+        environment).
+  named_projects:
+    - name: Dockland Innovations District (Davis Cos.), 85-acre site, ~5M SF commercial
+      place: Everett, MA
+      quote: '"One proposed Everett zone includes Davis Cos.'' Dockland Innovations District, an 85-acre site planned to deliver 5M SF of commercial development" (search snippet of Bisnow)'
+      url: https://www.bisnow.com/news/boston/opportunity-zones/healey-nominates-new-opportunity-zones-targeting-major-project-sites
+    - name: UMass Amherst expansion/renovation projects
+      place: Amherst, MA
+      quote: '"Tracts tied to UMass Amherst, UMass Lowell and UMass Chan Medical Center in Worcester have also been nominated, and they have expansion and renovation projects in the works" (search snippet of Bisnow)'
+      url: https://www.bisnow.com/news/boston/opportunity-zones/healey-nominates-new-opportunity-zones-targeting-major-project-sites
+    - name: UMass Lowell expansion/renovation projects
+      place: Lowell, MA
+      quote: same as above
+      url: https://www.bisnow.com/news/boston/opportunity-zones/healey-nominates-new-opportunity-zones-targeting-major-project-sites
+    - name: UMass Chan Medical School expansion/renovation projects
+      place: Worcester, MA
+      quote: same as above
+      url: https://www.bisnow.com/news/boston/opportunity-zones/healey-nominates-new-opportunity-zones-targeting-major-project-sites
+  selection_criteria_quote: >-
+    "prioritized areas with pipeline projects, demonstrated developer interest, supportive local
+    zoning" (search-result summary of the mass.gov program page; verbatim wording unconfirmed)
+  selection_criteria_url: https://www.mass.gov/info-details/2026-massachusetts-opportunity-zone-program
+  records_request:
+    agency: Executive Office of Economic Development / Massachusetts Office of Business Development (form hosted under EOHLC)
+    route_url: unknown
+    statute: Massachusetts Public Records Law (M.G.L. c. 66, § 10; c. 4, § 7(26))
+  hosts_needed: [www.mass.gov (site WAF 403), forms.mass.gov, www.bisnow.com, www.connectcre.com, www.wrrb.org]
+  notes: >-
+    Second-best harvest target after DC. Read the "Explore the OZ 2.0 Selections" map for per-tract
+    commentary. The Worcester Regional Research Bureau report (June 2026) covers Worcester County's
+    13 nominated tracts. Bisnow says Boston proper got 18 proposed tracts.
+  last_checked: 2026-12-02
+
+- state: Delaware
+  slug: delaware
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    Online nomination form at de.gov/OppZoneForm (launched March 4, 2026; due May 15), open to
+    investors, economic development professionals and government officials. The DSB director said
+    nominated tracts should have "investable assets that can attract investment from Qualified
+    Opportunity Zone Fund investors" (search snippet). The form fields were not seen. "Twenty-three
+    (23) census tracts have already been nominated as of April 6, 2026."
+  application_urls:
+    - https://news.delaware.gov/2026/03/04/dsb-launches-online-form-to-nominate-new-opportunity-zone-census-tracts/
+    - https://business.delaware.gov/opportunity-zones/
+  published_urls:
+    - url: https://news.delaware.gov/2026/04/15/dsb-launches-delaware-opportunity-zone-2-0-mapping-tool/
+      format: ArcGIS mapping tool (FirstMap)
+      fields: eligible tracts, rural/non-rural layer; unknown whether nominations appear
+      description: Shows the 61 eligible tracts. No project data found.
+  named_projects: []
+  selection_criteria_quote: unknown (no rubric published; "This will allow time for the Delaware Opportunity Zone Team to fully vet each nomination")
+  selection_criteria_url: https://news.delaware.gov/2026/04/15/dsb-launches-delaware-opportunity-zone-2-0-mapping-tool/
+  records_request:
+    agency: Delaware Division of Small Business (oppzones@delaware.gov)
+    route_url: unknown
+    statute: Delaware Freedom of Information Act (29 Del. C. ch. 100)
+  hosts_needed: [news.delaware.gov, business.delaware.gov (site WAF), enterprise.firstmap.delaware.gov, www.capegazette.com]
+  notes: >-
+    Nominations were collected by tract through a public form; the submissions (nominator, tract,
+    any project description) are with DSB. No governor announcement naming projects was found.
+  last_checked: 2026-12-02
+
+- state: New York
+  slug: new-york
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    Law-firm alert (Harris Beach Murtha): "June 1 – Nomination Submission Date to Regional Economic
+    Development Council. July 1 – Nomination Submission Date to NYS Governor Hochul's Office." The
+    governor relies on input from ESD, HCR, the Department of State and the REDCs (search snippet).
+    No ESD-published process or form was found.
+  application_urls: []
+  published_urls:
+    - url: https://esd.ny.gov/sites/default/files/media/document/NY-OZ-2-0-Census-Tracts.pdf
+      format: PDF
+      fields: Census Tract Number, QOZID, County, DED Region
+      description: List of the 430 designated tracts (ESD page updated 11/5/26). No project info.
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: https://esd.ny.gov/opportunity-zones
+  records_request:
+    agency: Empire State Development (and the 10 Regional Economic Development Councils, staffed by ESD regional offices)
+    route_url: unknown
+    statute: New York Freedom of Information Law (Public Officers Law Art. 6, §§ 84-90)
+  hosts_needed: [www.governor.ny.gov, www.harrisbeachmurtha.com, www.bisnow.com, www.credaily.com, commercialobserver.com]
+  notes: >-
+    If the REDC intake is confirmed, FOIL to ESD for REDC-submitted nominations is the route; ask by
+    region. Commercial Observer and CRE Daily covered the process and may name projects.
+  last_checked: 2026-12-02
+
+- state: New Jersey
+  slug: new-jersey
+  disclosure_tier: requestable
+  confidence: high
+  asked_for_projects: yes
+  asked_quote: >-
+    "The stakeholder input process will ask members of the public to identify particular tracts for
+    designation, describe the development potential and pipeline in those tracts, provide letters of
+    support, and evaluate how designation of the particular tract aligns with the following
+    priorities" (DCA/NJEDA release, July 31, 2026; input due August 28 via Survey123).
+  application_urls:
+    - https://survey123.arcgis.com/share/d996f660178145fda93e8191c6f02134?portalUrl=https://njdca.maps.arcgis.com
+    - https://www.nj.gov/dca/news/news/2026/20260731.shtml
+  published_urls:
+    - url: https://www.nj.gov/dca/dlps/pdf/Opportunity_Zone_Selections.pdf
+      format: PDF
+      fields: FIPS, Name, County, Municipality, Rural Status
+      description: '"2026 Nominated Opportunity Zones", 130 rows. No project info.' 
+    - url: https://experience.arcgis.com/experience/1f30e2e9dc954b6eaafb510c170a3234
+      format: ArcGIS Experience
+      fields: unknown (host blocked); described as "current and 2026 nominated Opportunity Zone Census Tracts along with other mapped features"
+      description: DCA map of nominated tracts plus overlapping incentives, transit and community assets.
+    - url: https://www.nj.gov/dca/news/news/2026/20261029.shtml
+      format: web press release (2026-10-29)
+      fields: n/a
+      description: >-
+        "the State received letters recommending over 200 tracts for Opportunity Zone designation";
+        quotes from Camden and Woodbine mayors.
+  named_projects:
+    - name: Woodbine municipal airport revitalization
+      place: Woodbine Borough, Cape May County
+      quote: '"...attract private investment, encourage redevelopment, and stimulate long-term economic growth across the Borough and especially at our municipal airport which is the focus of our revitalization efforts"'
+      url: https://www.nj.gov/dca/news/news/2026/20261029.shtml
+  selection_criteria_quote: >-
+    "Stakeholder feedback was evaluated based on alignment with the following priorities. Particular
+    emphasis was given to communities that indicated meaningful public, private-sector, and elected
+    support for particular tracts. Economic Opportunity and Investment Potential ... Housing
+    Development ... Economic Need and Community Engagement." Also "prioritized revitalizing legacy
+    cities, promoting transit-oriented development, and increasing housing access ... The selection
+    process also considered displacement risk."
+  selection_criteria_url: https://www.nj.gov/dca/dlps/home/opp_zones.shtml
+  records_request:
+    agency: NJ Department of Community Affairs (njopportunityzones@dca.nj.gov), with NJEDA and Dept. of State
+    route_url: unknown
+    statute: New Jersey Open Public Records Act (N.J.S.A. 47:1A-1 et seq.)
+  hosts_needed: [experience.arcgis.com, njdca.maps.arcgis.com, survey123.arcgis.com]
+  notes: >-
+    Strong records-request target: Survey123 responses describing "development potential and
+    pipeline" plus letters recommending 200+ tracts (so ~70 non-designated tracts as a control set).
+    Governor Sherrill's statement (2026-11-06) names Trenton and Atlantic City as focus places only.
+  last_checked: 2026-12-02
+
+- state: District of Columbia
+  slug: district-of-columbia
+  disclosure_tier: partial
+  confidence: high
+  asked_for_projects: yes
+  asked_quote: >-
+    Public webinar deck (July 15, 2026): "To share your thoughts on Opportunity Zones 2.0, please
+    visit ozmarketplace.dc.gov ... What census tracts or neighborhoods should be considered ... How
+    would an Opportunity Zones designation for these census tracts address investment hurdles? What
+    types of investments might they attract?" DMPED's own evaluation used "Pipeline commercial
+    developments; Pipeline residential developments; Planned Unit Developments (PUDs); District
+    development projects".
+  application_urls:
+    - https://dmped.dc.gov/publication/opportunity-zones-20-public-webinar-and-presentation-july-15th-2026
+  published_urls:
+    - url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+      format: PDF slide deck
+      fields: tract, ward, neighborhood(s), new-addition flag; per-ward "OZ 2.0 Opportunities" narrative with named corridors/sites
+      description: >-
+        DMPED preliminary recommendation of 25 tracts with the evaluation criteria and ward-by-ward
+        rationale. Effectively a selection memo. Final designated list (25) should be compared to it.
+  named_projects:
+    - name: Repurpose underutilized commercial space around DC USA
+      place: Columbia Heights, Ward 1 (tract 28.02)
+      quote: '"Repurpose underutilized commercial spaces surrounding DC USA to attract and retain neighborhood-serving retailers and community amenities"'
+      url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+    - name: Georgia and Missouri Avenues infill mixed-use
+      place: Brightwood, Ward 4 (tract 18.04)
+      quote: '"Provide gap financing pathways for infill mixed-use developments along Georgia and Missouri Avenues"'
+      url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+    - name: Rhode Island and New York Avenues vacant/legacy industrial sites
+      place: Ward 5 (Ivy City/Union Market 88.03, Langdon/Gateway 111, Brentwood, Edgewood)
+      quote: '"Redevelop vacant and underutilized sites along Rhode Island and New York Avenues to provide mixed-income housing and community amenities"; "Provide gap financing pathways to ''unstick'' pipeline development projects"'
+      url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+    - name: Disposed federal properties, SW Federal Center
+      place: Ward 6 (tract 105, Greenleaf/Federal Center SW; tract 64 Buzzard Point)
+      quote: '"Provide gap financing pathways for pipeline development projects and disposed federal properties"'
+      url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+    - name: Martin Luther King Jr. Ave and Alabama Ave sites
+      place: Ward 8 (incl. tract 104, Congress Heights / St. Elizabeths)
+      quote: '"Redevelop vacant and underutilized sites along Martin Luther King Jr. Boulevard and Alabama Avenue to deliver mixed-income housing, neighborhood-serving retail, and community amenities"'
+      url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+  selection_criteria_quote: >-
+    "DMPED also evaluated the investment potential of each eligible census tract based on existing OZ
+    investments, economic development opportunities, and real estate development activity" (capital
+    attracted, jobs, unemployment, persistent poverty, District-owned properties, federal buildings
+    up for disposition, vacant/blighted properties, incentive districts, pipeline commercial and
+    residential developments, PUDs, District development projects).
+  selection_criteria_url: https://dmped.dc.gov/sites/default/files/dc/sites/dmped/publication/attachments/OZ%202.0%20Public%20Webinar%20Presentation%20-%20July%2015%202026.pdf
+  records_request:
+    agency: Office of the Deputy Mayor for Planning and Economic Development (DMPED); contact Pasan Perera, DCQOF@dc.gov
+    route_url: https://dc.gov/page/freedom-information-act-foia
+    statute: DC Freedom of Information Act (D.C. Code §§ 2-531 et seq.)
+  hosts_needed: [ozmarketplace.dc.gov]
+  notes: >-
+    Best harvest target here. DMPED's tract evaluation lists pipeline developments and PUDs; a
+    FOIA for the underlying evaluation workbook would give project-level records for all 66
+    eligible tracts. ozmarketplace.dc.gov hosts project listings for investors (OZ 1.0 era and
+    possibly 2.0) and the public comments; blocked here. The DC Development Pipeline (DMPED's
+    real-time project-status tool) is another structured source.
+  last_checked: 2026-12-02
+
+- state: Connecticut
+  slug: connecticut
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: unknown (no OZ 2.0 nomination process, form or deadline found on DECD pages or by search)
+  application_urls: []
+  published_urls:
+    - url: https://portal.ct.gov/-/media/decd/community-development/04_incentives_liabilityrelief/location-based-incentives/opportunity-zones/ct-oz-20-designations.xlsx
+      format: XLSX
+      fields: Census Tract Number, County or County-Equivalent Entity (planning region), Rural QOZ
+      description: 61 designated tracts. No project info.
+    - url: https://portal.ct.gov/decd/content/community-development/04_incentives_liabilityrelief/location-based-incentives/opportunity-zones
+      format: web page
+      fields: n/a
+      description: Says Treasury approved 61 tracts on Nov 5, 2026; DECD revising its OZ pages "late-Fall 2026".
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: unknown
+  records_request:
+    agency: Connecticut Dept. of Economic and Community Development (DECD.ozprojects@ct.gov)
+    route_url: unknown
+    statute: Connecticut Freedom of Information Act (Conn. Gen. Stat. §§ 1-200 et seq.)
+  hosts_needed: []
+  notes: >-
+    Likely chosen internally by DECD; a records request for any municipal correspondence or the
+    internal ranking would establish whether projects drove it. Recheck when DECD republishes its
+    OZ pages.
+  last_checked: 2026-12-02
+
+- state: Rhode Island
+  slug: rhode-island
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    unknown. A search summary of the Commerce RI page says it "solicited municipal and stakeholder
+    input", but the page could not be read to confirm.
+  application_urls: []
+  published_urls:
+    - url: https://commerceri.com/site-selection/opportunity-zones/
+      format: web page
+      fields: tracts listed by city (per search snippet)
+      description: Says Treasury designated 25 RI-nominated tracts on Nov 6, 2026. Not read (site WAF 403).
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: unknown
+  records_request:
+    agency: Rhode Island Commerce Corporation
+    route_url: unknown
+    statute: Rhode Island Access to Public Records Act (R.I. Gen. Laws §§ 38-2-1 et seq.)
+  hosts_needed: [commerceri.com (site WAF 403), pbn.com, governor.ri.gov]
+  notes: Only 55 eligible tracts for 25 slots; low priority.
+  last_checked: 2026-12-02
+
+- state: Vermont
+  slug: vermont
+  disclosure_tier: unknown
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    unknown. A search summary of a Vermont Business Magazine item (said to be dated July 15, 2026)
+    says ACCD posted recommendations for public input through July 24; the date and figures (25
+    tracts / 17 communities) look like the 2018 round and are unconfirmed.
+  application_urls: []
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: unknown
+  selection_criteria_url: unknown
+  records_request:
+    agency: Vermont Agency of Commerce and Community Development (ACCD)
+    route_url: unknown
+    statute: Vermont Public Records Act (1 V.S.A. §§ 315-320)
+  hosts_needed: [accd.vermont.gov (site WAF 403), outside.vermont.gov, vermontbiz.com, governor.vermont.gov]
+  notes: >-
+    All 24 eligible tracts were designated (state_metadata.yaml designation block; cap 25), so there
+    was no selection to explain. Skip for pipeline purposes.
+  last_checked: 2026-12-02
+
+- state: New Hampshire
+  slug: new-hampshire
+  disclosure_tier: requestable
+  confidence: medium
+  asked_for_projects: unknown
+  asked_quote: >-
+    "Communities across New Hampshire are encouraged to submit recommendations for eligible census
+    tracts ... Recommendations can be submitted through BEA's Opportunity Zone webpage." Commissioner
+    Lange: "we're working directly with local officials and regional partners to identify projects
+    and communities where Opportunity Zone designation can have the greatest impact." Form fields
+    not seen.
+  application_urls:
+    - https://www.nheconomy.com/news-press/new-hampshire-launches-opportunity-zone-2-0-nomina
+    - https://www.choosenh.com/choosenh/work/business-resources/opportunity-zones
+  published_urls: []
+  named_projects: []
+  selection_criteria_quote: >-
+    Governor Ayotte: "help us identify places where this program can expand economic opportunity,
+    support workforce housing, and drive long-term growth." No criteria document found.
+  selection_criteria_url: https://www.nheconomy.com/news-press/new-hampshire-launches-opportunity-zone-2-0-nomina
+  records_request:
+    agency: NH Department of Business and Economic Affairs (BEA)
+    route_url: unknown
+    statute: New Hampshire Right-to-Know Law (RSA ch. 91-A)
+  hosts_needed: [www.choosenh.com, www.governor.nh.gov]
+  notes: >-
+    BEA collected tract recommendations and held sessions with municipalities and RPCs through July
+    2026. No nomination or certification announcement naming places was found.
+  last_checked: 2026-12-02
+
+- state: Maine
+  slug: maine
+  disclosure_tier: requestable
+  confidence: low
+  asked_for_projects: unknown
+  asked_quote: >-
+    No formal portal. Per the project's earlier record (Portland Press Herald, April 30, 2026, cited
+    in state_metadata.yaml), municipalities made their case to DECD ahead of an informal April 30
+    deadline. Not re-verified this session.
+  application_urls: []
+  published_urls:
+    - url: https://www.bangordailynews.com/2026/11/12/state/new-maine-federal-opportunity-zones/
+      format: news article
+      fields: n/a
+      description: Gov. Mills "selected the 25 areas from a list of 78 options" (search snippet). Body not read.
+  named_projects: []
+  selection_criteria_quote: unknown (DECD has not published criteria)
+  selection_criteria_url: unknown
+  records_request:
+    agency: Maine Dept. of Economic and Community Development (DECD), Commissioner's office
+    route_url: unknown
+    statute: Maine Freedom of Access Act (1 M.R.S. §§ 400-414)
+  hosts_needed: [www.maine.gov (site WAF 403), www.bangordailynews.com, www.pressherald.com]
+  notes: >-
+    The 2018 Bangor Daily News series ("the big deals that won LePage's favor") showed Maine's
+    picks were project-driven last round; the Nov 2026 BDN piece may name towns and projects.
+  last_checked: 2026-12-02

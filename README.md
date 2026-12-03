@@ -1,5 +1,10 @@
 # OZ 2.0 — State-Specific Resource
 
+> **A personal project.** Built by Jason Vargo on his own time to explore the
+> Opportunity Zone landscape and learn the research. It is independent of his
+> employer and any organization he works with, and does not represent their
+> views. Not legal, tax or investment advice.
+
 A state-by-state resource for local planners, EDD staff, and community
 development directors trying to figure out which Opportunity Zone 2.0
 tracts in their jurisdiction are eligible and how to organize a nomination

@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getAllStates, getDesignationAnalysis, getNativeAnalysis } from '@/lib/states';
+import { getAllStates, getDesignationAnalysis, getNativeAnalysis, getSelectionAnalysis } from '@/lib/states';
 import { DATES, fmt } from '@/lib/timeline';
 
 const a = getDesignationAnalysis();
@@ -62,6 +62,73 @@ function fmtTrait(key: string, v: number | null): string {
 
 const states = [...a.states].filter((s: any) => !['AS', 'GU', 'MP', 'VI'].includes(s.abbr))
   .sort((x: any, y: any) => x.name.localeCompare(y.name));
+
+// Who put tracts forward (scripts/analyze_selection_pipeline.py)
+const sel = getSelectionAnalysis();
+const STATE_NAMES: Record<string, string> = { WI: 'Wisconsin', FL: 'Florida', AL: 'Alabama', SC: 'South Carolina', AR: 'Arkansas', WA: 'Washington' };
+const funnel = [...sel.funnel].sort((x: any, y: any) => (y.share_of_designated_put_forward ?? 0) - (x.share_of_designated_put_forward ?? 0));
+const pfTerm = sel.model_with_put_forward.terms.find((t: any) => t.term === 'put_forward_i');
+const p100 = (x: number | null) => (x == null ? '—' : `${Math.round(x * 100)}%`);
+const rateOf = (rows: any[], v: any) => rows?.find((r: any) => r.value === v);
+const firstPick = ['AL', 'SC', 'AR', 'WI'].map((st) => ({
+  st, first: rateOf(sel.stage2_rates.ranked_first_by_submitter[st], true), rest: rateOf(sel.stage2_rates.ranked_first_by_submitter[st], false),
+})).filter((x) => x.first && x.rest);
+const grad = sel.rank_gradient_multi_tract;
+const flCom = { yes: rateOf(sel.fl_submitter_type.fl_commercial, true), no: rateOf(sel.fl_submitter_type.fl_commercial, false) };
+const flComOr = sel.fl_model.terms?.find((t: any) => t.term === 'fl_commercial');
+const scPriv = { yes: rateOf(sel.sc_private_cosubmitter, true), no: rateOf(sel.sc_private_cosubmitter, false) };
+const multi = ['FL', 'SC'].map((st) => ({ st, yes: rateOf(sel.stage2_rates.multi_submitter[st], true), no: rateOf(sel.stage2_rates.multi_submitter[st], false) }));
+const wiTif = { yes: rateOf(sel.wi_readiness.wi_tif, true), no: rateOf(sel.wi_readiness.wi_tif, false) };
+const wiReadyOr = sel.wi_model.terms?.find((t: any) => t.term === 'wi_readiness_count');
+const scA = rateOf(sel.sc_commerce_rec, 'A');
+const scAll = sel.funnel.find((f: any) => f.state === 'SC');
+const ilRec = sel.il_recommenders;
+const ilCook = { yes: rateOf(ilRec.Cook_County_Recommended, true), no: rateOf(ilRec.Cook_County_Recommended, false) };
+const ilChi = { yes: rateOf(ilRec.City_of_Chicago_Recommended, true), no: rateOf(ilRec.City_of_Chicago_Recommended, false) };
+const ilReasons = Object.entries(sel.il_reason_among_designated as Record<string, number>).sort((x, y) => y[1] - x[1]);
+const oz1Stage2 = sel.stage2_model_pooled.terms.find((t: any) => t.term === 'is_oz1');
+const oz1Stage1 = sel.stage1_put_forward.terms.find((t: any) => t.term === 'is_oz1');
+const nmtcStage1 = sel.stage1_put_forward.terms.find((t: any) => t.term === 'has_nmtc');
+const narrN = (sel.narrative_n?.WA ?? 0) + (sel.narrative_n?.WI ?? 0);
+const ic = sel.intercoder ?? {};
+const SPEC_LABELS: Record<string, string> = { '1': '1–2 · general need or opportunity areas', '3': '3 · an identifiable site or project', '4': '4 · named project with scale or stage', '5': '5 · several named projects, scale and partners' };
+const specCell = (st: string, vals: number[]) => {
+  const rows = (sel.narrative_rates?.nar_specificity?.[st] ?? []).filter((r: any) => vals.includes(r.value));
+  const n = rows.reduce((t: number, r: any) => t + r.n, 0), d = rows.reduce((t: number, r: any) => t + Math.round(r.rate * r.n), 0);
+  return n ? { n, rate: d / n } : null;
+};
+const specRows = [[1, 2], [3], [4], [5]].map((vals) => ({ label: SPEC_LABELS[String(vals[0])], cells: ['WI', 'WA'].map((st) => specCell(st, vals)) }));
+const namedWI = { yes: rateOf(sel.narrative_rates?.nar_named_project?.WI, true), no: rateOf(sel.narrative_rates?.nar_named_project?.WI, false) };
+const wiSpec = sel.narrative_model_wi?.terms?.find((t: any) => t.term === 'nar_specificity');
+const wiSpec2 = sel.narrative_model_wi?.terms?.find((t: any) => t.term === 'is_oz1');
+const waSpec = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'nar_specificity');
+const waOz1 = sel.narrative_model_wa?.terms?.find((t: any) => t.term === 'is_oz1');
+const waRural = rateOf(sel.wa_rural_applicants, true);
+const prof = sel.narrative_profile;
+const share = (k: string) => p100(prof?.sector_share?.[k] ?? null);
+const EXAMPLE_PAIRS = [
+  {
+    title: 'Green Bay, Wisconsin: one applicant, one template, two tracts',
+    note: 'Both applications came from the City of Green Bay and follow the same outline, and both checked all five readiness boxes. Neither tract was an OZ 1.0 zone, and their poverty rates are close (24% and 20%). Tract 9 also has a prior NMTC investment.',
+    items: [
+      { tract: 'Tract 9 (55009000900)', chosen: true, spec: 4,
+        quote: "The tract's defining redevelopment opportunity is the 44-acre former Georgia-Pacific mill property at 500 Day Street. … Recognizing the site's transformational potential, the City proactively rezoned portions of the property to allow downtown-oriented mixed-use development, supporting future residential, commercial, hospitality, recreational, and public waterfront uses while preserving industrial development opportunities on the northern portion of the site." },
+      { tract: 'Tract 4.01 (55009000401)', chosen: false, spec: 2,
+        quote: "The City has identified the Military Avenue and Shawano Avenue corridors as priorities for long-term reinvestment. Numerous underutilized commercial properties and infill sites provide opportunities for mixed-use redevelopment, adaptive reuse, neighborhood-serving businesses, healthcare and office uses, and new multifamily housing that will help address Green Bay's growing demand for workforce and market-rate housing." },
+    ],
+  },
+  {
+    title: 'Spokane, Washington: two tracts in the same city',
+    note: "Neither tract was an OZ 1.0 zone. The tract that was not chosen had twice the poverty rate (48% against 24%) and a prior NMTC investment, and its application cites a $160 million public transit project. That is public investment nearby, not a private project in the tract.",
+    items: [
+      { tract: 'Tract 20 (53063002000)', chosen: true, spec: 4,
+        quote: "Anchoring the neighborhood's growth with the $10 million Millennium Monroe project, additional residential development will further support local businesses and build on the community's momentum. This can further leverage and complement the City of Spokane's $7.1 million North Monroe infrastructure project to enhance the commercial corridor …" },
+      { tract: 'Tract 25.01 (53063002501)', chosen: false, spec: 2,
+        quote: "Census tract 25.01 is directly served by the Division Bus Rapid Transit (BRT) project, a transformative investment of over $160 million in major transit service. The BRT will create new pressure for redevelopment in a vibrant, transit-oriented area near major jobs and housing centers. … Mirroring its sister tracts, this tract features a depressed MFI $48,493 and a high poverty rate of 48.4%." },
+    ],
+  },
+];
+const narrDone = (sel.intercoder?.n ?? 0) >= 15 && sel.narrative_model && !sel.narrative_model.error;
 
 const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
 ---
@@ -143,8 +210,10 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         <li>
           <strong class="text-oz-neutral-900">Most of the choice is not explained by tract data.</strong>{' '}
           Everything above, combined in one model with state fixed effects, explains little of which tracts were
-          picked (pseudo-R² {a.logit.pseudo_r2}). Local advocacy, project pipelines, political geography and
-          county-level spreading — none of which the census measures — did most of the work.
+          picked (pseudo-R² {a.logit.pseudo_r2}). In the six states that published who applied, the missing piece is
+          plain: a tract almost never got in unless a city, county or development group put it forward, and states
+          largely took each applicant's first choice. Where the applications' text is public, the ones that named specific projects won more often.{' '}
+          <a href="#pipeline" class="text-oz-blue underline">Behind the map →</a>
         </li>
       </ol>
     </section>
@@ -295,6 +364,256 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section id="pipeline" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Behind the map: who put tracts forward<a href="#pipeline" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        The model above explains little because the decision it is trying to predict was mostly made
+        upstream. Most states asked cities, counties, regional development groups and tribes to submit
+        tracts, often with a narrative, a ranking and evidence of projects. Six states left the full record
+        of those submissions in public map layers: Wisconsin, Florida, Alabama, South Carolina, Arkansas and
+        Washington. In each, nearly every designated tract had been put forward by someone, and tracts nobody
+        put forward almost never got in.
+      </p>
+      <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto mb-4">
+        <table class="w-full text-sm">
+          <thead class="bg-oz-neutral-100 text-oz-neutral-500 text-xs uppercase tracking-wide">
+            <tr>
+              <th class="px-3 py-2 text-left">State</th>
+              <th class="px-3 py-2 text-right">Eligible</th>
+              <th class="px-3 py-2 text-right">Put forward</th>
+              <th class="px-3 py-2 text-right">Designated</th>
+              <th class="px-3 py-2 text-right">Designated tracts that were put forward</th>
+              <th class="px-3 py-2 text-right">Chosen, if put forward</th>
+              <th class="px-3 py-2 text-right">Chosen, if not</th>
+            </tr>
+          </thead>
+          <tbody>
+            {funnel.map((f: any, i: number) => (
+              <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                <td class="px-3 py-2">{STATE_NAMES[f.state]}{f.state === 'WA' ? '*' : ''}</td>
+                <td class="px-3 py-2 text-right font-mono">{f.eligible.toLocaleString()}</td>
+                <td class="px-3 py-2 text-right font-mono">{f.put_forward.toLocaleString()}</td>
+                <td class="px-3 py-2 text-right font-mono">{f.designated}</td>
+                <td class="px-3 py-2 text-right font-mono text-oz-neutral-900">{p100(f.share_of_designated_put_forward)}</td>
+                <td class="px-3 py-2 text-right font-mono">{p100(f.designated_among_put_forward)}</td>
+                <td class="px-3 py-2 text-right font-mono">{f.designated_rate_not_put_forward != null ? `${(f.designated_rate_not_put_forward * 100).toFixed(1)}%` : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-oz-neutral-500 mb-6">
+        *Washington: tracts whose application narrative appears on the Commerce dashboard, about 123 of 152
+        applications. Florida counts tracts named in public-input submissions, which included developers and
+        businesses as well as governments.
+      </p>
+
+      <p class="text-sm text-oz-neutral-700 mb-6">
+        Adding that one fact to the tract model for these six states raises its explanatory power from a
+        pseudo-R² of {sel.model_tract_only.pseudo_r2.toFixed(2)} to {sel.model_with_put_forward.pseudo_r2.toFixed(2)}; being put
+        forward adds about {Math.round(pfTerm.ame_pp)} percentage points to a tract's chance of designation.
+        The census traits still matter, but mostly through who applied: former OZ 1.0 tracts (odds ratio{' '}
+        {oz1Stage1.odds_ratio}) and tracts with a prior NMTC deal ({nmtcStage1.odds_ratio}) were the ones
+        localities chose to submit, along with renter-heavy, less dense tracts.
+      </p>
+
+      <h3 class="font-semibold mb-2">States took the local first choice</h3>
+      <p class="text-sm text-oz-neutral-700 mb-3">
+        Alabama, South Carolina, Arkansas and some Wisconsin applicants ranked their own submissions. The
+        tract a locality ranked first was designated far more often than the rest:
+      </p>
+      <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto mb-3">
+        <table class="w-full text-sm">
+          <thead class="bg-oz-neutral-100 text-oz-neutral-500 text-xs uppercase tracking-wide">
+            <tr><th class="px-3 py-2 text-left">State</th><th class="px-3 py-2 text-right">Ranked #1 by submitter</th><th class="px-3 py-2 text-right">Ranked lower</th></tr>
+          </thead>
+          <tbody>
+            {firstPick.map((x, i) => (
+              <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                <td class="px-3 py-2">{STATE_NAMES[x.st]}</td>
+                <td class="px-3 py-2 text-right font-mono text-oz-neutral-900">{p100(x.first.rate)}{' '}<span class="text-oz-neutral-400">of {x.first.n}</span></td>
+                <td class="px-3 py-2 text-right font-mono">{p100(x.rest.rate)}{' '}<span class="text-oz-neutral-400">of {x.rest.n}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-oz-neutral-500 mb-3">Wisconsin's ranks cover only the few applicants who submitted more than one tract; read that row as a hint, not a rate.</p>
+      <p class="text-sm text-oz-neutral-700 mb-6">
+        A submitter with one tract ranks it first by default, so the cleaner test is submitters who ranked
+        three or more. In Alabama ({grad.AL.submitters} such submitters) their first choices were designated{' '}
+        {p100(grad.AL.by_position[0].rate)} of the time and their second choices{' '}
+        {p100(grad.AL.by_position[1].rate)}. In Arkansas ({grad.AR.submitters} submitters) the rate falls step by
+        step: {grad.AR.by_position.map((b: any) => `${p100(b.rate)} for #${b.position}`).join(', ')}. The pattern
+        looks like states spreading designations across applicants and honoring each one's priority.
+      </p>
+
+      <h3 class="font-semibold mb-2">Private partners and more than one sponsor helped</h3>
+      <p class="text-sm text-oz-neutral-700 mb-6">
+        In Florida, tracts with at least one commercial submitter — a developer, property owner or business —
+        were designated {p100(flCom.yes.rate)} of the time against {p100(flCom.no.rate)} without
+        {flComOr ? ` (odds ratio ${flComOr.odds_ratio} with other traits held equal)` : ''}. In South Carolina,
+        tracts where a developer, realty firm or fund was listed alongside the local government were designated{' '}
+        {p100(scPriv.yes.rate)} of the time against {p100(scPriv.no.rate)}. Tracts with more than one submitter
+        did better in both states: {multi.map((m) => `${p100(m.yes.rate)} against ${p100(m.no.rate)} in ${STATE_NAMES[m.st]}`).join(', and ')}.
+      </p>
+
+      <h3 class="font-semibold mb-2">Readiness counted in Wisconsin</h3>
+      <p class="text-sm text-oz-neutral-700 mb-6">
+        Wisconsin's application asked five yes-or-no readiness questions: a TIF or redevelopment district, a
+        recent comprehensive plan, a housing or market study, housing incentives or zoning tools, and an
+        active economic development partner. Applicants with a TIF district were designated{' '}
+        {p100(wiTif.yes.rate)} of the time; the {wiTif.no.n} without one, {p100(wiTif.no.rate)}.
+        {wiReadyOr ? ` Each additional readiness item multiplied the odds by about ${wiReadyOr.odds_ratio}.` : ''}
+      </p>
+
+      <h3 class="font-semibold mb-2">Incumbency carried past the application</h3>
+      <p class="text-sm text-oz-neutral-700 mb-6">
+        Among tracts that were put forward, former OZ 1.0 tracts were still chosen more often (odds ratio{' '}
+        {oz1Stage2.odds_ratio} across the six states), as were tracts with a prior NMTC investment. Some of the
+        incumbency effect in the model above is localities resubmitting their old zones; the rest is states
+        preferring them among the submissions.
+      </p>
+
+      <h3 class="font-semibold mb-2">The state agency's list was the governor's list</h3>
+      <p class="text-sm text-oz-neutral-700 mb-3">
+        South Carolina's layer records both steps. Of the {scAll.put_forward} tracts submitted, the Department of
+        Commerce graded {scA.n} as "A"; all {scA.designated} were
+        designated. Only {scAll.designated - scA.designated} of the state's {scAll.designated} designated tracts came from outside that list.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-6">
+        Illinois shows the limits of outside recommendations. A public working map of the Illinois selection —
+        its owner is not identified, but its 240 "selected" tracts match the certified list exactly — records which
+        tracts Cook County, the City of Chicago and a statewide economic development group recommended, and a reason
+        for each pick. Cook County's recommended tracts were designated {p100(ilCook.yes.rate)} of the
+        time, against {p100(ilCook.no.rate)} for the rest of the state's eligible tracts; Chicago's,{' '}
+        {p100(ilChi.yes.rate)} against {p100(ilChi.no.rate)}. The recorded reasons for the{' '}
+        {ilReasons.reduce((t, [, v]) => t + v, 0)} picks split almost evenly:{' '}
+        {ilReasons.map(([k, v]) => `${k.toLowerCase()} (${v})`).join(', ')}.
+      </p>
+
+      {narrDone && (
+        <>
+          <h3 class="font-semibold mb-2">A concrete project made the difference</h3>
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            Washington and Wisconsin published the written case each applicant made. All {narrN} narratives were
+            coded, without knowing which tracts were chosen, for named projects, project stage, dollar figures,
+            named developers, investor interest, public investment and plans, and scored for specificity on a
+            five-point scale, from generic need (1) to several named projects with scale, stage and partners (5).
+            Applications with named, specific projects were chosen more often in both states:
+          </p>
+          <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto mb-3">
+            <table class="w-full text-sm">
+              <thead class="bg-oz-neutral-100 text-oz-neutral-500 text-xs uppercase tracking-wide">
+                <tr><th class="px-3 py-2 text-left">Specificity of the application</th>
+                  {['WI', 'WA'].map((st) => <th class="px-3 py-2 text-right">{STATE_NAMES[st]}</th>)}</tr>
+              </thead>
+              <tbody>
+                {specRows.map((row, i) => (
+                  <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                    <td class="px-3 py-2">{row.label}</td>
+                    {row.cells.map((c: any) => (
+                      <td class="px-3 py-2 text-right font-mono">{c ? <>{p100(c.rate)}{' '}<span class="text-oz-neutral-400">of {c.n}</span></> : '—'}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            In Wisconsin, applications that named at least one specific project or site were designated{' '}
+            {p100(namedWI.yes.rate)} of the time, against {p100(namedWI.no.rate)} for those that did not. Each
+            step up the specificity scale roughly doubled the odds (odds ratio {wiSpec.odds_ratio}), and once
+            specificity is counted, the readiness checklist adds little. In Washington, which chose{' '}
+            {p100(sel.funnel.find((f: any) => f.state === 'WA').designated_among_put_forward)} of the applications
+            on its dashboard, the gradient is shallower but present (odds ratio {waSpec.odds_ratio} per step), and
+            every one of the {waRural.n} rural tracts that applied was designated.
+          </p>
+          <p class="text-sm text-oz-neutral-700 mb-6">
+            Once specificity is counted, a stated dollar figure, a later project stage, distress statistics and
+            community-benefit language added nothing. Taken alone, a later stage did go with selection in Wisconsin,
+            but it travels with naming the project. Naming a developer and saying investors were interested
+            pointed the same way as specificity, but neither was reliable alone. Former OZ 1.0
+            status still mattered after all of this (odds ratio {wiSpec2.odds_ratio} in Wisconsin,{' '}
+            {waOz1.odds_ratio} in Washington).
+          </p>
+
+          <h3 class="font-semibold mb-2">Two pairs, side by side</h3>
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            The tables pool hundreds of applications. These two pairs show the difference in the applicants' own
+            words. In each pair the place, the author and most tract traits are held close, and the application that
+            named a site and what was happening on it was chosen. The excerpts are from public applications, cut for
+            length. Two pairs illustrate the pattern; they do not prove it.
+          </p>
+          {EXAMPLE_PAIRS.map((pair) => (
+            <div class="mb-5">
+              <p class="text-sm font-semibold text-oz-neutral-900 mb-1">{pair.title}</p>
+              <p class="text-xs text-oz-neutral-500 mb-2">{pair.note}</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                {pair.items.map((it) => (
+                  <figure class={`bg-white border rounded p-3 ${it.chosen ? 'border-oz-blue' : 'border-oz-neutral-200'}`}>
+                    <figcaption class="text-xs font-mono uppercase tracking-wide mb-2 flex flex-col gap-0.5">
+                      <span class={it.chosen ? 'text-oz-blue' : 'text-oz-neutral-500'}>{it.chosen ? 'Designated' : 'Not designated'}</span>
+                      <span class="text-oz-neutral-400">{it.tract} · specificity {it.spec}</span>
+                    </figcaption>
+                    <blockquote class="text-sm text-oz-neutral-700 italic">“{it.quote}”</blockquote>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p class="text-xs text-oz-neutral-500 mb-6">
+            Sources: WEDC community application layer (Green Bay) and Washington Commerce OZ dashboard (Spokane),
+            read December 2, 2026. Specificity scores are the blind codes used in the analysis above.
+          </p>
+          {prof && (
+            <p class="text-sm text-oz-neutral-700 mb-3">
+              What the applications proposed leaned toward housing and commercial real estate. Housing appears in{' '}
+              {share('housing')} of the {prof.n} applications (affordable housing specifically in {share('affordable_housing')}),
+              retail or commercial space in {share('commercial_retail')} and mixed use in {share('mixed_use')}, against
+              manufacturing in {share('industrial_manufacturing')}, health care in {share('healthcare')}, energy in{' '}
+              {share('energy')}, child care in {share('childcare')} and agriculture or food in {share('agriculture_food')}.
+              Only {prof.community_benefit_total} of {prof.n} applications said anything about anti-displacement, local
+              hiring, community benefits or residents shaping the projects, and those that did were chosen no more often.
+            </p>
+          )}
+          <p class="text-sm text-oz-neutral-700 mb-3">
+            A named project in an application is a claim made to win designation, not a commitment. Nothing in the
+            record shows whether these projects are financed, or whether they will use OZ capital; the tract-level
+            reports Treasury has proposed under § 6039K are the first source that could answer that. The projects
+            each Washington and Wisconsin applicant named, as coded, are in{' '}
+            <a href="/data/oz2-application-projects-wa-wi.csv" class="text-oz-blue underline">oz2-application-projects-wa-wi.csv</a>{' '}
+            (one row per tract: designated or not, specificity, named projects, stage, and any dollar, job or
+            housing-unit figures the applicant stated, unverified).
+          </p>
+          <p class="text-sm text-oz-neutral-700 mb-6">
+            The map is set until {fmt(DATES.designationsExpire)}, so this is mostly a guide to reading it. In a
+            designated tract, the application is the public record of what the locality told the state it would
+            build: a starting point for a planner pitching investors, and something residents and community groups
+            can ask sponsors to account for. In a tract that applied and was not chosen, it is a list of projects that
+            now need other financing. And if the next designation cycle works like this one, it will favor
+            applications that name a site, show who is behind it, and sit at the top of the locality's own list.
+          </p>
+          <p class="text-xs text-oz-neutral-500 mb-6">
+            Coding: the narratives were coded by AI (four Claude agents) working from a written codebook, blind to outcomes, with items shuffled; no person re-coded them. Twenty
+            narratives were coded twice; the coders agreed on {p100(ic.named_project)} of named-project calls,{' '}
+            {p100(ic.stage)} of stage calls and were within one point on specificity {p100(ic.specificity_within_1)}{' '}
+            of the time. Coders differed on whether a named transit or road project counts as a project, which
+            makes "named project" the noisier measure; specificity is the more stable one. Several Wisconsin cities
+            submitted the same text for multiple tracts, so the effective sample is smaller than the tract count.
+          </p>
+        </>
+      )}
+
+      <p class="text-xs text-oz-neutral-500">
+        These are patterns in what states chose, not a record of their reasons. The six states are the ones
+        that published their submissions; states that kept them private may have chosen differently. Sources:
+        public ArcGIS layers from Wisconsin's WEDC, Florida, Alabama's ADECA, the South Carolina Department of
+        Commerce, the Arkansas Economic Development Commission, Washington Commerce, and the Illinois working map (owner unidentified), read on
+        December 2, 2026. Personal contact details in those layers were not collected.
+      </p>
     </section>
 
     <section id="oz1" class="mb-12">
@@ -546,6 +865,8 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
       <h2 class="text-xl font-semibold mb-3">Data and method<a href="#data" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
       <p class="text-sm text-oz-neutral-700 mb-3">
         <a href="/data/oz2-designations-2027.csv" download class="text-oz-blue underline">Download every eligible tract with its designation status and indicators (CSV)</a>.
+        Projects named in Washington and Wisconsin applications, as coded:{' '}
+        <a href="/data/oz2-application-projects-wa-wi.csv" download class="text-oz-blue underline">oz2-application-projects-wa-wi.csv</a>.
       </p>
       <ul class="text-xs text-oz-neutral-600 space-y-1.5 list-disc list-inside">
         <li>Designations and eligibility: Treasury Office of Tax Policy, 2027 QOZ designations and eligible LICs files, dated {fmt(DATES.designationsPublished)}. Poverty and income ratios are Treasury's own (ACS 2020–2024).</li>
@@ -553,6 +874,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         <li>OZ 1.0: IRS Notice 2018-48 and 2019-42, crosswalked to 2020 tracts with the Census 2020↔2010 tract relationship file; a 2020 tract counts as former OZ 1.0 if at least half its land area was in a 2018 zone. Connecticut's 2022 planning-region GEOIDs are remapped.</li>
         <li>Overlays: EIG Distressed Communities Index, FFIEC CRA income levels, Urban Institute investability tiers, CDFI Fund NMTC data, USDA ERS persistent poverty — all as used elsewhere on this site. These were joined to the April eligible list, so the {n.added_oct} October additions have no overlay values.</li>
         <li>Native lands: Census TIGER/Line 2024 AIANNH boundaries (federal reservations and trust land, Hawaiian Home Lands, statistical areas kept separate) and ACS 2020–2024 race tables, joined to the October eligible list.</li>
+        <li>Who put tracts forward: public state ArcGIS layers for WI, FL, AL, SC, AR, WA and IL (<code>ingest_arcgis_nominations.py</code>, <code>ingest_wa_oz_narratives.py</code>, <code>analyze_selection_pipeline.py</code>). Only tract, status, ranking, organization and narrative fields were read; names, emails and phone numbers were not. A submitter field that combined a person's name with an organization was cut to the organization.</li>
         <li>Scripts: <code>ingest_designated_tracts.py</code>, <code>ingest_acs_tract_demographics.py</code>, <code>ingest_oz1_tracts.py</code>, <code>ingest_native_lands.py</code>, <code>analyze_designations.py</code>, <code>analyze_native_lands.py</code>. Full detail in <code>docs/designation-postmortem-2026-11.md</code>.</li>
       </ul>
     </section>
