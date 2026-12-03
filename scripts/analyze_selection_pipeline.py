@@ -232,6 +232,28 @@ def main() -> None:
     ranked = pf[pf.top_rank.notna()]
     out["stage2_model_ranked_states"] = logit(ranked, "y", ["ranked_first", "multi_submitter", "is_oz1", "is_rural", "poverty_rate_z"])
 
+    # Rank position among submitters who ranked 3+ tracts (a lone tract is #1 by default)
+    gradient = {}
+    al = rec[rec.source == "al_adeca_submissions"].copy()
+    al["y"] = al.is_designated.astype(int)
+    al["n_by"] = al.groupby("submitter").geoid.transform("size")
+    al = al[(al.n_by >= 3) & al.submitter.notna()]
+    ar = rec[(rec.source == "ar_aedc_nominations") & (rec.applied == True)].copy()  # noqa: E712
+    ar["ex"] = ar.extra.map(json.loads)
+    ar["submitter1"] = ar.ex.map(lambda e: e.get("Nominated_by"))
+    ar["rank"] = pd.to_numeric(ar.ex.map(lambda e: e.get("Priority")), errors="coerce")
+    ar["y"] = ar.is_designated.astype(int)
+    ar["n_by"] = ar.groupby("submitter1").geoid.transform("size")
+    ar = ar[ar.n_by >= 3]
+    for st, x, who in [("AL", al, "submitter"), ("AR", ar, "submitter1")]:
+        x = x[x["rank"].notna()].copy()
+        x["pos"] = x["rank"].clip(upper=5).astype(int).map(lambda v: "5+" if v >= 5 else str(v))
+        gradient[st] = {"submitters": int(x[who].nunique()),
+                        "tracts": len(x),
+                        "by_position": [{"position": p, "n": int(len(g)), "rate": r(g.y.mean())}
+                                        for p, g in x.groupby("pos")]}
+    out["rank_gradient_multi_tract"] = gradient
+
     # State-specific
     fl = pf[pf.state == "FL"]
     out["fl_submitter_type"] = {c: rate_by(fl, c) for c in ["fl_commercial", "fl_government", "fl_regional_edo"]}
