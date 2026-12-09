@@ -44,7 +44,7 @@ designated tracts; only 2 of 65 Native CDFIs are NMTC allocatees. **2026-12-09 r
 allows nmtccoalition.org, minneapolisfed.org, the law review, tribal/local news hosts, novoco/eig (20 hosts); every
 case source was read directly and matched to the release (most exact on total project cost). Corrections: Red Lake
 Trading Post is MN0231, mis-geocoded by CDFI Fund to an ineligible Clearwater Co. tract; Laguna utility = NM0037;
-Ho-Chunk 2.0 figures fixed. Still blocked: Gibson PDF, cherokee.org, eda.gov, novoco.com. Sources: references.md §20.
+Ho-Chunk 2.0 figures fixed. Gibson PDF read from a user-supplied copy. Still blocked: cherokee.org, eda.gov, novoco.com. Sources: references.md §20.
 
 ## Native lands lens on the designations (2026-11-21)
 

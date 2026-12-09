@@ -72,11 +72,21 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
       <p class="text-sm text-oz-neutral-700 mb-4">
         The legal literature reaches the same place. Ben Gibson's review of the first round,{' '}
         <a href="https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3" class="text-oz-blue underline" target="_blank" rel="noopener">"Unqualified? Investing in Qualified Opportunity Zones on Reservations"</a>{' '}
-        (9 <em>American Indian Law Journal</em> 242, 2021), finds reservations disproportionately underinvested compared
-        with other designated zones. It concludes that the tax incentive alone has done little for Native Americans, and
-        that Congress must combine it with other incentives to draw business to reservations. Federal guidance for tribes
-        from the Interior Department and the Minneapolis Fed names the costs particular to reservation deals: uncertainty
-        about tribal jurisdiction and taxation, fractionated trust land, and the time BIA lease approval takes (see
+        (9 <em>American Indian Law Journal</em> 242, 2021), went looking for funds. Of 106 multi-project funds operating in
+        states with reservation OZs, 46 listed their tracts and none was on a reservation; of the 60 he surveyed, 15
+        answered, and one said it was investing on a reservation and one that it planned to. He names two obstacles. The
+        likeliest local investors, tribes and many tribal corporations, owe no federal income tax, so deferral and a
+        basis step-up mean little to them. And reservation deals cost more to put together: most land is held in trust,
+        so a fund usually leases rather than buys, leases need BIA or Interior approval (a process he says can take
+        years), fractionated ownership makes even leasing costly, and a business may answer to federal, state and tribal
+        law, including tribal taxes. Remoteness adds to it.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        His prescriptions: tribes should layer the incentives open to
+        reservation businesses, such as the Indian employment credit (§ 45A), reservation accelerated depreciation
+        (§ 168(j)) and energy credits a tribe can pass to a lessee; Congress should consider an expedited BIA review for
+        fund leases of trust land and write incentives for Indian Country's legal setting rather than a one-size-fits-all
+        program. Interior and Minneapolis Fed guidance for tribes covers the same ground (see
         <a href="#resources" class="text-oz-blue underline">resources</a>). Early on there was also a structural gap.
         Until Treasury's April 2019 regulations confirmed that a fund could be organized under tribal law, tribes could not
         set up funds the way territories could. Oklahoma Watch reported in 2019 that tribes had been
@@ -396,7 +406,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
     <section id="resources" class="mb-12">
       <h2 class="text-xl font-semibold mb-3">Resources<a href="#resources" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
       <ul class="text-sm text-oz-neutral-700 space-y-3">
-        <li><a href="https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3" class="text-oz-blue underline" target="_blank" rel="noopener">Gibson, "Unqualified? Investing in Qualified Opportunity Zones on Reservations," 9 Am. Indian L.J. 242 (2021)</a> — the legal and structural reasons reservation OZs went underinvested, and the case for pairing incentives.</li>
+        <li><a href="https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3" class="text-oz-blue underline" target="_blank" rel="noopener">Gibson, "Unqualified? Investing in Qualified Opportunity Zones on Reservations," 9 Am. Indian L.J. 242 (2021)</a> — a survey of first-round funds (one of 15 respondents investing on a reservation), why tax-exempt tribes and trust-land leasing blunt the incentive, and what tribes and Congress could do.</li>
         <li><a href="https://www.minneapolisfed.org/article/2018/making-opportunity-zones-work-for-tribal-economic-development" class="text-oz-blue underline" target="_blank" rel="noopener">Minneapolis Fed, Center for Indian Country Development: Making Opportunity Zones work for tribal economic development (2018)</a> — fund structures for a tax-exempt tribe and the tribal legal infrastructure investors look for.</li>
         <li><a href="https://minneapolisfed.org/article/2023/new-markets-tax-credit-investments-in-indian-country-barriers-and-potential-solutions" class="text-oz-blue underline" target="_blank" rel="noopener">Minneapolis Fed: NMTC investments in Indian Country, barriers and potential solutions (2023)</a> — practitioner interviews on why tax-credit deals on Native land are hard to close.</li>
         <li><a href="https://cdfifund.gov/programs-training/training-ta/nmtc-program-native-initiative" class="text-oz-blue underline" target="_blank" rel="noopener">CDFI Fund: NMTC Native Initiative</a> and its <a href="https://www.cdfifund.gov/system/files/2023-10/CDFI_NMTC_NI_Case_Study_Report_Final.pdf" class="text-oz-blue underline" target="_blank" rel="noopener">case study report</a>, plus Novogradac's <a href="https://www.cdfifund.gov/system/files/2024-04/Novogradac_2024-01-24_GettingNativeDealsDone_Workshop_v.1.pdf" class="text-oz-blue underline" target="_blank" rel="noopener">"Getting Native Deals Done" workshop</a> (2024) — Treasury's training and technical assistance for Native NMTC deals.</li>
@@ -413,7 +423,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         <li>Native-owned CDEs are identified by hand; the CDFI Fund file has no ownership field.</li>
         <li>Native land and designations: as on <a href="/designations#native-lands" class="text-oz-blue underline">/designations</a> (2020 Census block populations on AIANNH areas; Treasury's 2027 designation files).</li>
         <li>Native CDFIs: CDFI Fund certified list of {na.cdfis.list_date}, headquarters geocoded with the Census Geocoder.</li>
-        <li>OZ 1.0 cases: searched tribal, trade and federal sources for qualified opportunity fund investments on reservation or trust land; none found. Case profiles and news sources were fetched and read on 2026-12-09; the law review full text, the Cherokee Nation program page and the EDA release could not be fetched (bot protection or timeout) and rest on their abstract or search results.</li>
+        <li>OZ 1.0 cases: searched tribal, trade and federal sources for qualified opportunity fund investments on reservation or trust land; none found. Case profiles and news sources were fetched and read on 2026-12-09; the law review was read in full from a copy of the PDF; the Cherokee Nation program page and the EDA release could not be fetched (bot protection or timeout) and rest on search results.</li>
         <li>Scripts: <code>ingest_nmtc_projects.py</code>, <code>analyze_native_nmtc.py</code> (cases in <code>data/native_investment_cases.yaml</code>), alongside <code>analyze_native_lands.py</code>. Sources in <a href="/references#20-native-lands-investment-record-added-2026-12-09" class="text-oz-blue underline">references §20</a>.</li>
       </ul>
     </section>

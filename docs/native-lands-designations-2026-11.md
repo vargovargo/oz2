@@ -185,6 +185,7 @@ Clearinghouse as co-lenders, first NMTC + USDA B&I guarantee on trust land), whi
 Clearwater County tract 27029000300 (not eligible), so it sits outside the land totals; Lakota Tech and Fort Peck
 wellness center upgraded to exact total-cost matches; Choctaw early-childhood deal confirmed (Pearl River and Standing
 Pine centers, $15M, Wells Fargo) though the Coalition maps it to Walnut Grove; Laguna utility phase identified as
-NM0037; Ho-Chunk Village 2.0 "$50M" removed (not in source); Colville "1.4M acres" removed. Gibson is cited for
-its abstract only (PDF 403). Cherokee section rewritten from Tribal Business News, Anadisgoi and Cherokee Phoenix,
+NM0037; Ho-Chunk Village 2.0 "$50M" removed (not in source); Colville "1.4M acres" removed. Gibson was first cited for
+its abstract only (PDF 403); later read in full from a user-supplied copy and the page now summarizes his fund survey,
+obstacles and prescriptions. Cherokee section rewritten from Tribal Business News, Anadisgoi and Cherokee Phoenix,
 with one-year results ($14M lent, $13.6M leveraged; tribe's figures).
