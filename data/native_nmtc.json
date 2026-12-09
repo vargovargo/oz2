@@ -1,0 +1,2333 @@
+{
+ "source": "CDFI Fund NMTC Public Data Release, FY 2025 (investments 2001-2023)",
+ "years": [
+  2001,
+  2023
+ ],
+ "national": {
+  "projects": 8439,
+  "usd": 71018792858,
+  "multi_cde": 1812
+ },
+ "native_cdes": [
+  {
+   "name": "Alaska Growth Capital BIDCO, Inc.",
+   "note": "Subsidiary of Arctic Slope Regional Corporation (Alaska Native corporation); also a certified Native CDFI",
+   "native_owned": true,
+   "projects": 31,
+   "usd": 93025286,
+   "years": [
+    2004,
+    2023
+   ],
+   "led": 29,
+   "states": [
+    "AK",
+    "AZ",
+    "HI",
+    "MT",
+    "WA"
+   ],
+   "projects_native_land": 0,
+   "projects_designated": 16,
+   "usd_designated": 22028111,
+   "projects_designated_native": 6
+  },
+  {
+   "name": "Chickasaw Nation Community Development Endeavor LLC",
+   "note": "Chickasaw Nation (OK)",
+   "native_owned": true,
+   "projects": 6,
+   "usd": 50000000,
+   "years": [
+    2016,
+    2020
+   ],
+   "led": 4,
+   "states": [
+    "CA",
+    "HI",
+    "MI",
+    "NE",
+    "OR",
+    "WA"
+   ],
+   "projects_native_land": 3,
+   "projects_designated": 1,
+   "usd_designated": 5000000,
+   "projects_designated_native": 1
+  },
+  {
+   "name": "Lower Brule Community Development Enterprise, LLC",
+   "note": "Lower Brule Sioux Tribe (SD); also a certified Native CDFI",
+   "native_owned": true,
+   "projects": 2,
+   "usd": 21522936,
+   "years": [
+    2012,
+    2014
+   ],
+   "led": 0,
+   "states": [
+    "AK",
+    "MS"
+   ],
+   "projects_native_land": 1,
+   "projects_designated": 1,
+   "usd_designated": 12783936,
+   "projects_designated_native": 1
+  },
+  {
+   "name": "National Tribal Development Association",
+   "note": "Tribal by name; ownership not confirmed",
+   "native_owned": true,
+   "projects": 2,
+   "usd": 29200002,
+   "years": [
+    2007,
+    2011
+   ],
+   "led": 2,
+   "states": [
+    "LA",
+    "MS"
+   ],
+   "projects_native_land": 1,
+   "projects_designated": 1,
+   "usd_designated": 15200002,
+   "projects_designated_native": 1
+  },
+  {
+   "name": "Travois New Markets, LLC",
+   "note": "Native-focused B Corp (housing and economic development in Native communities); not Native-owned",
+   "native_owned": false,
+   "projects": 24,
+   "usd": 245360171,
+   "years": [
+    2009,
+    2018
+   ],
+   "led": 21,
+   "states": [
+    "AK",
+    "AZ",
+    "CA",
+    "CT",
+    "DC",
+    "HI",
+    "MN",
+    "MT",
+    "ND",
+    "NE",
+    "NM",
+    "OK",
+    "WI"
+   ],
+   "projects_native_land": 8,
+   "projects_designated": 6,
+   "usd_designated": 61152000,
+   "projects_designated_native": 5
+  }
+ ],
+ "native_cdfis_as_cde": [
+  "Alaska Growth Capital BIDCO, Inc.",
+  "Lower Brule Community Development Enterprise, LLC"
+ ],
+ "land": {
+  "projects": 68,
+  "usd": 876915367,
+  "tracts": 45,
+  "tracts_designated": 21,
+  "projects_designated": 34,
+  "usd_designated": 507198247,
+  "projects_oz1_lost": 21,
+  "contrast": {
+   "with_nmtc": {
+    "eligible": 45,
+    "designated": 21
+   },
+   "without_nmtc": {
+    "eligible": 156,
+    "designated": 46
+   }
+  },
+  "rows": [
+   {
+    "project_id": "AZ0135",
+    "geoid": "04009940500",
+    "place": "San Carlos",
+    "city": "Peridot",
+    "state": "AZ",
+    "year": 2023,
+    "cdes": "CCG Community Partners, LLC; Clearinghouse Community Development Financial Institution; DAKOTAS AMERICA LLC; Ecotrust CDE, LLC; Pacesetter CDE, Inc.; Wells Fargo Community Development Enterprises, Inc.",
+    "n_cdes": 6,
+    "qlici": 50610000,
+    "total_cost": 66250303,
+    "qalicb_type": "RE",
+    "purposes": "Business Financing; Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "CA0511",
+    "geoid": "06015000203",
+    "place": "Yurok",
+    "city": "Klamath",
+    "state": "CA",
+    "year": 2014,
+    "cdes": "Accion Opportunity Fund Community Development",
+    "n_cdes": 1,
+    "qlici": 23712000,
+    "total_cost": 11631739,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "CA0603",
+    "geoid": "06015000203",
+    "place": "Yurok",
+    "city": "Klamath",
+    "state": "CA",
+    "year": 2018,
+    "cdes": "Accion Opportunity Fund Community Development",
+    "n_cdes": 1,
+    "qlici": 15903000,
+    "total_cost": 16250000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "HI0008",
+    "geoid": "15001021504",
+    "place": "Kealakehe Hawaiian Home Land",
+    "city": "Kailua Kona",
+    "state": "HI",
+    "year": 2013,
+    "cdes": "Chickasaw Nation Community Development Endeavor LLC; Nonprofit Finance Fund; Punawai 'O Pu'uhonua, LLC; USBCDE, LLC; Wells Fargo Community Development Enterprises, Inc.",
+    "n_cdes": 5,
+    "qlici": 32807500,
+    "total_cost": 23384050,
+    "qalicb_type": "SPE",
+    "purposes": "Other Financing Purpose; Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "HI0017",
+    "geoid": "15001021504",
+    "place": "Kealakehe Hawaiian Home Land",
+    "city": "Kailua Kona",
+    "state": "HI",
+    "year": 2021,
+    "cdes": "Punawai 'O Pu'uhonua, LLC",
+    "n_cdes": 1,
+    "qlici": 13750000,
+    "total_cost": 13750000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0332",
+    "geoid": "27007940001",
+    "place": "Red Lake",
+    "city": "Red Lake",
+    "state": "MN",
+    "year": 2023,
+    "cdes": "Civic Builders, Inc.",
+    "n_cdes": 1,
+    "qlici": 12740000,
+    "total_cost": 14605180,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0128",
+    "geoid": "27087940300",
+    "place": "White Earth",
+    "city": "Waubun",
+    "state": "MN",
+    "year": 2007,
+    "cdes": "Midwest Minnesota Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 250000,
+    "total_cost": 270000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MN0278",
+    "geoid": "27087940300",
+    "place": "White Earth",
+    "city": "Mahnomen",
+    "state": "MN",
+    "year": 2022,
+    "cdes": "BREMER CDE, LLC; Midwest Minnesota Community Development Corporation",
+    "n_cdes": 2,
+    "qlici": 15600000,
+    "total_cost": 17904405,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MS0005",
+    "geoid": "28099940100",
+    "place": "Mississippi Choctaw",
+    "city": "Philadelphia",
+    "state": "MS",
+    "year": 2007,
+    "cdes": "National Tribal Development Association",
+    "n_cdes": 1,
+    "qlici": 15200002,
+    "total_cost": 15200000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MS0091",
+    "geoid": "28099940100",
+    "place": "Mississippi Choctaw",
+    "city": "Philadelphia",
+    "state": "MS",
+    "year": 2014,
+    "cdes": "Lower Brule Community Development Enterprise, LLC; MassDevelopment New Markets LLC",
+    "n_cdes": 2,
+    "qlici": 20147929,
+    "total_cost": 6817970,
+    "qalicb_type": "RE",
+    "purposes": "Business Financing; Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MS0166",
+    "geoid": "28099940100",
+    "place": "Mississippi Choctaw",
+    "city": "Philadelphia",
+    "state": "MS",
+    "year": 2020,
+    "cdes": "DAKOTAS AMERICA LLC",
+    "n_cdes": 1,
+    "qlici": 14400000,
+    "total_cost": 15107929,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MT0028",
+    "geoid": "30035940200",
+    "place": "Blackfeet",
+    "city": "Browning",
+    "state": "MT",
+    "year": 2017,
+    "cdes": "Montana Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 7129500,
+    "total_cost": 7583213,
+    "qalicb_type": "SPE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MT0013",
+    "geoid": "30047940500",
+    "place": "Flathead",
+    "city": "Ronan",
+    "state": "MT",
+    "year": 2005,
+    "cdes": "National New Markets Tax Credit Fund, Inc.",
+    "n_cdes": 1,
+    "qlici": 457200,
+    "total_cost": 696900,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MT0042",
+    "geoid": "30047940500",
+    "place": "Flathead",
+    "city": "Ronan",
+    "state": "MT",
+    "year": 2023,
+    "cdes": "Montana Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 6693000,
+    "total_cost": 11263094,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MT0044",
+    "geoid": "30047940500",
+    "place": "Flathead",
+    "city": "Ronan",
+    "state": "MT",
+    "year": 2023,
+    "cdes": "USBCDE, LLC",
+    "n_cdes": 1,
+    "qlici": 2970000,
+    "total_cost": 11263094,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MT0023",
+    "geoid": "30085940002",
+    "place": "Fort Peck",
+    "city": "Poplar",
+    "state": "MT",
+    "year": 2014,
+    "cdes": "Montana Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 7104000,
+    "total_cost": 7447173,
+    "qalicb_type": "SPE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MT0039",
+    "geoid": "30085940002",
+    "place": "Fort Peck",
+    "city": "Poplar",
+    "state": "MT",
+    "year": 2021,
+    "cdes": "Montana Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 21146000,
+    "total_cost": 24782802,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "ND0003",
+    "geoid": "38085940900",
+    "place": "Standing Rock",
+    "city": "Fort Yates",
+    "state": "ND",
+    "year": 2007,
+    "cdes": "DAKOTAS AMERICA LLC",
+    "n_cdes": 1,
+    "qlici": 9500000,
+    "total_cost": 17575000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "ND0013",
+    "geoid": "38079941800",
+    "place": "Turtle Mountain",
+    "city": "Belcourt",
+    "state": "ND",
+    "year": 2022,
+    "cdes": "BREMER CDE, LLC",
+    "n_cdes": 1,
+    "qlici": 8000000,
+    "total_cost": 19549933,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0016",
+    "geoid": "35006946100",
+    "place": "Laguna",
+    "city": "Laguna",
+    "state": "NM",
+    "year": 2012,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 7154000,
+    "total_cost": 7300000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0018",
+    "geoid": "35006946100",
+    "place": "Laguna",
+    "city": "Laguna",
+    "state": "NM",
+    "year": 2014,
+    "cdes": "Finance New Mexico, LLC",
+    "n_cdes": 1,
+    "qlici": 30070000,
+    "total_cost": 7760000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0035",
+    "geoid": "35006946100",
+    "place": "Laguna",
+    "city": "Casa Blanca",
+    "state": "NM",
+    "year": 2020,
+    "cdes": "Finance New Mexico, LLC",
+    "n_cdes": 1,
+    "qlici": 9700000,
+    "total_cost": 10864995,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0037",
+    "geoid": "35006946100",
+    "place": "Laguna",
+    "city": "Casa Blanca",
+    "state": "NM",
+    "year": 2020,
+    "cdes": "Clearinghouse Community Development Financial Institution; Ecotrust CDE, LLC",
+    "n_cdes": 2,
+    "qlici": 20200250,
+    "total_cost": 20200250,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0009",
+    "geoid": "35039940700",
+    "place": "Santa Clara",
+    "city": "Espanola",
+    "state": "NM",
+    "year": 2010,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 17150000,
+    "total_cost": 29360651,
+    "qalicb_type": "NRE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "NM0024",
+    "geoid": "35049940900",
+    "place": "Santa Clara",
+    "city": "Espanola",
+    "state": "NM",
+    "year": 2017,
+    "cdes": "Finance New Mexico, LLC",
+    "n_cdes": 1,
+    "qlici": 8245000,
+    "total_cost": 8795000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "SD0006",
+    "geoid": "46102941000",
+    "place": "Pine Ridge",
+    "city": "Batesland",
+    "state": "SD",
+    "year": 2011,
+    "cdes": "DAKOTAS AMERICA LLC",
+    "n_cdes": 1,
+    "qlici": 20020000,
+    "total_cost": 22020000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "SD0014",
+    "geoid": "46102941000",
+    "place": "Pine Ridge",
+    "city": "Pine Ridge",
+    "state": "SD",
+    "year": 2019,
+    "cdes": "DAKOTAS AMERICA LLC; USBCDE, LLC",
+    "n_cdes": 2,
+    "qlici": 22665000,
+    "total_cost": 26213023,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "SD0015",
+    "geoid": "46102941000",
+    "place": "Pine Ridge",
+    "city": "Pine Ridge",
+    "state": "SD",
+    "year": 2023,
+    "cdes": "DAKOTAS AMERICA LLC; USBCDE, LLC",
+    "n_cdes": 2,
+    "qlici": 16410000,
+    "total_cost": 19010074,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "WA0120",
+    "geoid": "53047940100",
+    "place": "Colville",
+    "city": "Nespelem",
+    "state": "WA",
+    "year": 2014,
+    "cdes": "Ecotrust CDE, LLC; Local Initiatives Support Corporation; Waveland Community Development, LLC",
+    "n_cdes": 3,
+    "qlici": 33838866,
+    "total_cost": 30773867,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "WA0152",
+    "geoid": "53019940000",
+    "place": "Colville",
+    "city": "Keller",
+    "state": "WA",
+    "year": 2019,
+    "cdes": "Craft3; Ecotrust CDE, LLC",
+    "n_cdes": 2,
+    "qlici": 16005000,
+    "total_cost": 19655679,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "WA0069",
+    "geoid": "53053940007",
+    "place": "Puyallup",
+    "city": "Tacoma",
+    "state": "WA",
+    "year": 2009,
+    "cdes": "USBCDE, LLC",
+    "n_cdes": 1,
+    "qlici": 4950000,
+    "total_cost": 6950000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": false,
+    "is_oz1": true
+   },
+   {
+    "project_id": "WA0133",
+    "geoid": "53077940002",
+    "place": "Yakama Nation",
+    "city": "Toppenish",
+    "state": "WA",
+    "year": 2015,
+    "cdes": "DAKOTAS AMERICA LLC",
+    "n_cdes": 1,
+    "qlici": 9600000,
+    "total_cost": 14119002,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "WI0210",
+    "geoid": "55125940000",
+    "place": "Lac du Flambeau",
+    "city": "Lac Du Flambeau",
+    "state": "WI",
+    "year": 2012,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 11270000,
+    "total_cost": 11500000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "WY0004",
+    "geoid": "56013940100",
+    "place": "Wind River",
+    "city": "Lander",
+    "state": "WY",
+    "year": 2017,
+    "cdes": "Midwest Minnesota Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 1800000,
+    "total_cost": 3500000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": true,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "AZ0081",
+    "geoid": "04017940301",
+    "place": "Fort Apache",
+    "city": "Whiteriver",
+    "state": "AZ",
+    "year": 2013,
+    "cdes": "Coastal Enterprises, Inc.; Rural Development Partners LLC",
+    "n_cdes": 2,
+    "qlici": 41600000,
+    "total_cost": 67920750,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing; Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "AZ0001",
+    "geoid": "04001944201",
+    "place": "Navajo Nation",
+    "city": "Chinle",
+    "state": "AZ",
+    "year": 2010,
+    "cdes": "Stonehenge Community Development, LLC",
+    "n_cdes": 1,
+    "qlici": 9500000,
+    "total_cost": 9500000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "AZ0084",
+    "geoid": "04001945001",
+    "place": "Navajo Nation",
+    "city": "Saint Michaels",
+    "state": "AZ",
+    "year": 2013,
+    "cdes": "Brownfield Revitalization, LLC; Clearinghouse Community Development Financial Institution",
+    "n_cdes": 2,
+    "qlici": 12544000,
+    "total_cost": 14533647,
+    "qalicb_type": "SPE",
+    "purposes": "Other Financing Purpose; Real Estate\u2013Rehabilitation\u2013Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "AZ0094",
+    "geoid": "04017942500",
+    "place": "Navajo Nation",
+    "city": "Kayenta",
+    "state": "AZ",
+    "year": 2018,
+    "cdes": "Ecotrust CDE, LLC",
+    "n_cdes": 1,
+    "qlici": 4534750,
+    "total_cost": 8589497,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "AZ0069",
+    "geoid": "04019941000",
+    "place": "Pascua Pueblo Yaqui",
+    "city": "Tucson",
+    "state": "AZ",
+    "year": 2011,
+    "cdes": "Wells Fargo Community Development Enterprises, Inc.",
+    "n_cdes": 1,
+    "qlici": 8700000,
+    "total_cost": 8700000,
+    "qalicb_type": "RE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": false,
+    "is_oz1": true
+   },
+   {
+    "project_id": "AZ0097",
+    "geoid": "04007940400",
+    "place": "San Carlos",
+    "city": "San Carlos",
+    "state": "AZ",
+    "year": 2018,
+    "cdes": "Clearinghouse Community Development Financial Institution",
+    "n_cdes": 1,
+    "qlici": 5390000,
+    "total_cost": 6193000,
+    "qalicb_type": "NRE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "HI0005",
+    "geoid": "15003009608",
+    "place": "Hawaiian Home Land (unnamed)",
+    "city": "Waianae",
+    "state": "HI",
+    "year": 2012,
+    "cdes": "Punawai 'O Pu'uhonua, LLC",
+    "n_cdes": 1,
+    "qlici": 11700000,
+    "total_cost": 18747958,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": false,
+    "is_oz1": false
+   },
+   {
+    "project_id": "HI0006",
+    "geoid": "15009031801",
+    "place": "Hoolehua-Palaau Hawaiian Home Land",
+    "city": "Maunaloa",
+    "state": "HI",
+    "year": 2012,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 7448000,
+    "total_cost": 7600000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "HI0011",
+    "geoid": "15009031801",
+    "place": "Hoolehua-Palaau Hawaiian Home Land",
+    "city": "Kualapuu",
+    "state": "HI",
+    "year": 2017,
+    "cdes": "Ecotrust CDE, LLC",
+    "n_cdes": 1,
+    "qlici": 6790000,
+    "total_cost": 6897682,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "MI0140",
+    "geoid": "26073940400",
+    "place": "Isabella",
+    "city": "Mount Pleasant",
+    "state": "MI",
+    "year": 2020,
+    "cdes": "Cinnaire New Markets LLC; PNC Community Partners, Inc.",
+    "n_cdes": 2,
+    "qlici": 15280000,
+    "total_cost": 16106190,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0186",
+    "geoid": "27021940002",
+    "place": "Leech Lake",
+    "city": "Cass Lake",
+    "state": "MN",
+    "year": 2015,
+    "cdes": "Midwest Minnesota Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 1007000,
+    "total_cost": 1063574,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0091",
+    "geoid": "27095970200",
+    "place": "Mille Lacs",
+    "city": "Onamia",
+    "state": "MN",
+    "year": 2008,
+    "cdes": "Midwest Minnesota Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 14250000,
+    "total_cost": 17000000,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0175",
+    "geoid": "27095970200",
+    "place": "Mille Lacs",
+    "city": "Onamia",
+    "state": "MN",
+    "year": 2014,
+    "cdes": "Midwest Minnesota Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 11520000,
+    "total_cost": 20951849,
+    "qalicb_type": "NRE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0046",
+    "geoid": "27087940100",
+    "place": "White Earth",
+    "city": "Mahnomen",
+    "state": "MN",
+    "year": 2007,
+    "cdes": "Local Initiatives Support Corporation",
+    "n_cdes": 1,
+    "qlici": 6650000,
+    "total_cost": 8441718,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0201",
+    "geoid": "27087940100",
+    "place": "White Earth",
+    "city": "Mahnomen",
+    "state": "MN",
+    "year": 2016,
+    "cdes": "Midwest Minnesota Community Development Corporation",
+    "n_cdes": 1,
+    "qlici": 3500000,
+    "total_cost": 3572330,
+    "qalicb_type": "NRE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MN0326",
+    "geoid": "27087940100",
+    "place": "White Earth",
+    "city": "Waubun",
+    "state": "MN",
+    "year": 2023,
+    "cdes": "BREMER CDE, LLC",
+    "n_cdes": 1,
+    "qlici": 3400300,
+    "total_cost": 5578922,
+    "qalicb_type": "NRE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "MT0009",
+    "geoid": "30003940600",
+    "place": "Crow",
+    "city": "Crow Agency",
+    "state": "MT",
+    "year": 2011,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 8624000,
+    "total_cost": 10300000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "ND0005",
+    "geoid": "38005940100",
+    "place": "Spirit Lake",
+    "city": "Minnewaukan",
+    "state": "ND",
+    "year": 2012,
+    "cdes": "Chase New Markets Corporation; Travois New Markets, LLC",
+    "n_cdes": 2,
+    "qlici": 12864000,
+    "total_cost": 12884000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NE0013",
+    "geoid": "31173940200",
+    "place": "Winnebago",
+    "city": "Winnebago",
+    "state": "NE",
+    "year": 2013,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 11286000,
+    "total_cost": 11400000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NE0025",
+    "geoid": "31173940200",
+    "place": "Winnebago",
+    "city": "Thurston",
+    "state": "NE",
+    "year": 2016,
+    "cdes": "Advantage Capital Community Development Fund, LLC",
+    "n_cdes": 1,
+    "qlici": 7450000,
+    "total_cost": 3725000,
+    "qalicb_type": "SPE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NE0032",
+    "geoid": "31173940200",
+    "place": "Winnebago",
+    "city": "Winnebago",
+    "state": "NE",
+    "year": 2016,
+    "cdes": "Chickasaw Nation Community Development Endeavor LLC; USBCDE, LLC",
+    "n_cdes": 2,
+    "qlici": 4000000,
+    "total_cost": 4123106,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NE0047",
+    "geoid": "31173940200",
+    "place": "Winnebago",
+    "city": "Thurston",
+    "state": "NE",
+    "year": 2018,
+    "cdes": "Advantage Capital Community Development Fund, LLC",
+    "n_cdes": 1,
+    "qlici": 1650000,
+    "total_cost": 1650000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NE0054",
+    "geoid": "31173940200",
+    "place": "Winnebago",
+    "city": "Winnebago",
+    "state": "NE",
+    "year": 2019,
+    "cdes": "Waveland Community Development, LLC",
+    "n_cdes": 1,
+    "qlici": 6700000,
+    "total_cost": 7052632,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NE0080",
+    "geoid": "31173940200",
+    "place": "Winnebago",
+    "city": "Winnebago",
+    "state": "NE",
+    "year": 2023,
+    "cdes": "USBCDE, LLC",
+    "n_cdes": 1,
+    "qlici": 2000000,
+    "total_cost": 2506747,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0010",
+    "geoid": "35045942801",
+    "place": "Navajo Nation",
+    "city": "Shiprock",
+    "state": "NM",
+    "year": 2009,
+    "cdes": "Travois New Markets, LLC",
+    "n_cdes": 1,
+    "qlici": 6272000,
+    "total_cost": 6272000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "NM0036",
+    "geoid": "35031946003",
+    "place": "Navajo Nation",
+    "city": "Thoreau",
+    "state": "NM",
+    "year": 2020,
+    "cdes": "Capital One Community Renewal Fund, LLC; Finance New Mexico, LLC",
+    "n_cdes": 2,
+    "qlici": 10700000,
+    "total_cost": 10700000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0039",
+    "geoid": "35031946003",
+    "place": "Navajo Nation",
+    "city": "Thoreau",
+    "state": "NM",
+    "year": 2021,
+    "cdes": "Finance New Mexico, LLC",
+    "n_cdes": 1,
+    "qlici": 11640000,
+    "total_cost": 11640000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "NM0038",
+    "geoid": "35043940200",
+    "place": "Santo Domingo",
+    "city": "Santo Domingo Pueblo",
+    "state": "NM",
+    "year": 2020,
+    "cdes": "DAKOTAS AMERICA LLC",
+    "n_cdes": 1,
+    "qlici": 12480000,
+    "total_cost": 13354487,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "SD0007",
+    "geoid": "46102941200",
+    "place": "Pine Ridge",
+    "city": "Porcupine",
+    "state": "SD",
+    "year": 2011,
+    "cdes": "Citibank NMTC Corporation; DAKOTAS AMERICA LLC",
+    "n_cdes": 2,
+    "qlici": 22140000,
+    "total_cost": 22140000,
+    "qalicb_type": "RE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "SD0012",
+    "geoid": "46102941100",
+    "place": "Pine Ridge",
+    "city": "Pine Ridge",
+    "state": "SD",
+    "year": 2018,
+    "cdes": "DAKOTAS AMERICA LLC; USBCDE, LLC",
+    "n_cdes": 2,
+    "qlici": 16600000,
+    "total_cost": 17856782,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "SD0004",
+    "geoid": "46031941100",
+    "place": "Standing Rock",
+    "city": "Mc Laughlin",
+    "state": "SD",
+    "year": 2007,
+    "cdes": "DAKOTAS AMERICA LLC",
+    "n_cdes": 1,
+    "qlici": 8930000,
+    "total_cost": 16000000,
+    "qalicb_type": "NRE",
+    "purposes": "Business Financing",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "WA0126",
+    "geoid": "53009940000",
+    "place": "Makah",
+    "city": "Neah Bay",
+    "state": "WA",
+    "year": 2014,
+    "cdes": "HEDC New Markets, Inc",
+    "n_cdes": 1,
+    "qlici": 7620320,
+    "total_cost": 13737981,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate\u2013Rehabilitation\u2013Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   },
+   {
+    "project_id": "WA0151",
+    "geoid": "53027940000",
+    "place": "Quinault",
+    "city": "Taholah",
+    "state": "WA",
+    "year": 2019,
+    "cdes": "Chickasaw Nation Community Development Endeavor LLC",
+    "n_cdes": 1,
+    "qlici": 11550000,
+    "total_cost": 16289389,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": false
+   },
+   {
+    "project_id": "WI0437",
+    "geoid": "55113940001",
+    "place": "Lac Courte Oreilles",
+    "city": "Hayward",
+    "state": "WI",
+    "year": 2023,
+    "cdes": "Forward Community Investments, Inc.; IFF; Impact Seven, Incorporated; Local Initiatives Support Corporation; USBCDE, LLC",
+    "n_cdes": 5,
+    "qlici": 43396750,
+    "total_cost": 48712539,
+    "qalicb_type": "SPE",
+    "purposes": "Real Estate \u2013 Construction/Permanent/Acquisition w/o Rehab \u2013 Commercial",
+    "is_designated": false,
+    "is_rural": true,
+    "is_oz1": true
+   }
+  ],
+  "by_reservation": [
+   {
+    "place": "Pine Ridge",
+    "projects": 5,
+    "usd": 97835000,
+    "tracts": 3,
+    "designated_tracts": 1,
+    "states": [
+     "SD"
+    ]
+   },
+   {
+    "place": "Laguna",
+    "projects": 4,
+    "usd": 67124250,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "NM"
+    ]
+   },
+   {
+    "place": "San Carlos",
+    "projects": 2,
+    "usd": 56000000,
+    "tracts": 2,
+    "designated_tracts": 1,
+    "states": [
+     "AZ"
+    ]
+   },
+   {
+    "place": "Navajo Nation",
+    "projects": 6,
+    "usd": 55190750,
+    "tracts": 5,
+    "designated_tracts": 0,
+    "states": [
+     "AZ",
+     "NM"
+    ]
+   },
+   {
+    "place": "Colville",
+    "projects": 2,
+    "usd": 49843866,
+    "tracts": 2,
+    "designated_tracts": 2,
+    "states": [
+     "WA"
+    ]
+   },
+   {
+    "place": "Mississippi Choctaw",
+    "projects": 3,
+    "usd": 49747931,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "MS"
+    ]
+   },
+   {
+    "place": "Kealakehe Hawaiian Home Land",
+    "projects": 2,
+    "usd": 46557500,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "HI"
+    ]
+   },
+   {
+    "place": "Lac Courte Oreilles",
+    "projects": 1,
+    "usd": 43396750,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "WI"
+    ]
+   },
+   {
+    "place": "Fort Apache",
+    "projects": 1,
+    "usd": 41600000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "AZ"
+    ]
+   },
+   {
+    "place": "Yurok",
+    "projects": 2,
+    "usd": 39615000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "CA"
+    ]
+   },
+   {
+    "place": "Winnebago",
+    "projects": 6,
+    "usd": 33086000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "NE"
+    ]
+   },
+   {
+    "place": "White Earth",
+    "projects": 5,
+    "usd": 29400300,
+    "tracts": 2,
+    "designated_tracts": 1,
+    "states": [
+     "MN"
+    ]
+   },
+   {
+    "place": "Fort Peck",
+    "projects": 2,
+    "usd": 28250000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "MT"
+    ]
+   },
+   {
+    "place": "Mille Lacs",
+    "projects": 2,
+    "usd": 25770000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "MN"
+    ]
+   },
+   {
+    "place": "Santa Clara",
+    "projects": 2,
+    "usd": 25395000,
+    "tracts": 2,
+    "designated_tracts": 2,
+    "states": [
+     "NM"
+    ]
+   },
+   {
+    "place": "Standing Rock",
+    "projects": 2,
+    "usd": 18430000,
+    "tracts": 2,
+    "designated_tracts": 1,
+    "states": [
+     "ND",
+     "SD"
+    ]
+   },
+   {
+    "place": "Isabella",
+    "projects": 1,
+    "usd": 15280000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "MI"
+    ]
+   },
+   {
+    "place": "Hoolehua-Palaau Hawaiian Home Land",
+    "projects": 2,
+    "usd": 14238000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "HI"
+    ]
+   },
+   {
+    "place": "Spirit Lake",
+    "projects": 1,
+    "usd": 12864000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "ND"
+    ]
+   },
+   {
+    "place": "Red Lake",
+    "projects": 1,
+    "usd": 12740000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "MN"
+    ]
+   },
+   {
+    "place": "Santo Domingo",
+    "projects": 1,
+    "usd": 12480000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "NM"
+    ]
+   },
+   {
+    "place": "Hawaiian Home Land (unnamed)",
+    "projects": 1,
+    "usd": 11700000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "HI"
+    ]
+   },
+   {
+    "place": "Quinault",
+    "projects": 1,
+    "usd": 11550000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "WA"
+    ]
+   },
+   {
+    "place": "Lac du Flambeau",
+    "projects": 1,
+    "usd": 11270000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "WI"
+    ]
+   },
+   {
+    "place": "Flathead",
+    "projects": 3,
+    "usd": 10120200,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "MT"
+    ]
+   },
+   {
+    "place": "Yakama Nation",
+    "projects": 1,
+    "usd": 9600000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "WA"
+    ]
+   },
+   {
+    "place": "Pascua Pueblo Yaqui",
+    "projects": 1,
+    "usd": 8700000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "AZ"
+    ]
+   },
+   {
+    "place": "Crow",
+    "projects": 1,
+    "usd": 8624000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "MT"
+    ]
+   },
+   {
+    "place": "Turtle Mountain",
+    "projects": 1,
+    "usd": 8000000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "ND"
+    ]
+   },
+   {
+    "place": "Makah",
+    "projects": 1,
+    "usd": 7620320,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "WA"
+    ]
+   },
+   {
+    "place": "Blackfeet",
+    "projects": 1,
+    "usd": 7129500,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "MT"
+    ]
+   },
+   {
+    "place": "Puyallup",
+    "projects": 1,
+    "usd": 4950000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "WA"
+    ]
+   },
+   {
+    "place": "Wind River",
+    "projects": 1,
+    "usd": 1800000,
+    "tracts": 1,
+    "designated_tracts": 1,
+    "states": [
+     "WY"
+    ]
+   },
+   {
+    "place": "Leech Lake",
+    "projects": 1,
+    "usd": 1007000,
+    "tracts": 1,
+    "designated_tracts": 0,
+    "states": [
+     "MN"
+    ]
+   }
+  ],
+  "lead_cdes_designated": [
+   {
+    "cde": "DAKOTAS AMERICA LLC",
+    "projects": 7,
+    "usd": 95760000
+   },
+   {
+    "cde": "Finance New Mexico, LLC",
+    "projects": 3,
+    "usd": 48015000
+   },
+   {
+    "cde": "Montana Community Development Corporation",
+    "projects": 4,
+    "usd": 42072500
+   },
+   {
+    "cde": "Accion Opportunity Fund Community Development",
+    "projects": 2,
+    "usd": 39615000
+   },
+   {
+    "cde": "Travois New Markets, LLC",
+    "projects": 3,
+    "usd": 35574000
+   },
+   {
+    "cde": "Ecotrust CDE, LLC",
+    "projects": 4,
+    "usd": 26505250
+   },
+   {
+    "cde": "Punawai 'O Pu'uhonua, LLC",
+    "projects": 2,
+    "usd": 23207500
+   },
+   {
+    "cde": "Clearinghouse Community Development Financial Institution",
+    "projects": 2,
+    "usd": 23180000
+   },
+   {
+    "cde": "Waveland Community Development, LLC",
+    "projects": 1,
+    "usd": 20545116
+   },
+   {
+    "cde": "USBCDE, LLC",
+    "projects": 5,
+    "usd": 17105000
+   },
+   {
+    "cde": "National Tribal Development Association",
+    "projects": 1,
+    "usd": 15200002
+   },
+   {
+    "cde": "BREMER CDE, LLC",
+    "projects": 2,
+    "usd": 14000000
+   },
+   {
+    "cde": "Wells Fargo Community Development Enterprises, Inc.",
+    "projects": 2,
+    "usd": 13000000
+   },
+   {
+    "cde": "Lower Brule Community Development Enterprise, LLC",
+    "projects": 1,
+    "usd": 12783936
+   },
+   {
+    "cde": "Civic Builders, Inc.",
+    "projects": 1,
+    "usd": 12740000
+   },
+   {
+    "cde": "Midwest Minnesota Community Development Corporation",
+    "projects": 3,
+    "usd": 11650000
+   },
+   {
+    "cde": "Pacesetter CDE, Inc.",
+    "projects": 1,
+    "usd": 9800000
+   },
+   {
+    "cde": "Craft3",
+    "projects": 1,
+    "usd": 9700000
+   },
+   {
+    "cde": "Nonprofit Finance Fund",
+    "projects": 1,
+    "usd": 9600000
+   },
+   {
+    "cde": "Local Initiatives Support Corporation",
+    "projects": 1,
+    "usd": 8443750
+   },
+   {
+    "cde": "MassDevelopment New Markets LLC",
+    "projects": 1,
+    "usd": 7363993
+   },
+   {
+    "cde": "CCG Community Partners, LLC",
+    "projects": 1,
+    "usd": 5880000
+   },
+   {
+    "cde": "Chickasaw Nation Community Development Endeavor LLC",
+    "projects": 1,
+    "usd": 5000000
+   },
+   {
+    "cde": "National New Markets Tax Credit Fund, Inc.",
+    "projects": 1,
+    "usd": 457200
+   }
+  ]
+ },
+ "pop_only": {
+  "projects": 34,
+  "usd": 290934986,
+  "projects_designated": 15,
+  "usd_designated": 88911528
+ },
+ "cdfis": {
+  "native": 65,
+  "hq_designated": 14,
+  "hq_designated_list": [
+   {
+    "name": "Cook Inlet Lending Center, Inc.",
+    "cdfi_type": "Loan Fund",
+    "city": "Anchorage",
+    "state": "AK",
+    "area": "",
+    "website": "www.cookinletlending.com"
+   },
+   {
+    "name": "Yurok Alliance for Northern California Housing",
+    "cdfi_type": "Loan Fund",
+    "city": "Klamath",
+    "state": "CA",
+    "area": "",
+    "website": "www.yurokalliancecdfi.org"
+   },
+   {
+    "name": "Choctaw Federal Credit Union",
+    "cdfi_type": "Credit Union",
+    "city": "Choctaw",
+    "state": "MS",
+    "area": "Mississippi Choctaw",
+    "website": "http://www.choctaw.org"
+   },
+   {
+    "name": "NACDC Financial Services Inc.",
+    "cdfi_type": "Loan Fund",
+    "city": "Browning",
+    "state": "MT",
+    "area": "Blackfeet",
+    "website": "www.nacdcfinancialservices.com"
+   },
+   {
+    "name": "Native Community Capital",
+    "cdfi_type": "Loan Fund",
+    "city": "Laguna",
+    "state": "NM",
+    "area": "Laguna",
+    "website": "www.nativecap.org"
+   },
+   {
+    "name": "Akiptan, Inc.",
+    "cdfi_type": "Loan Fund",
+    "city": "Eagle Butte",
+    "state": "SD",
+    "area": "Cheyenne River",
+    "website": "akiptan.org"
+   },
+   {
+    "name": "Four Bands Community Fund, Incorporated",
+    "cdfi_type": "Loan Fund",
+    "city": "Eagle Butte",
+    "state": "SD",
+    "area": "Cheyenne River",
+    "website": "www.fourbands.org"
+   },
+   {
+    "name": "Mazaska Owecaso Otipi Financial, Inc",
+    "cdfi_type": "Loan Fund",
+    "city": "Pine Ridge",
+    "state": "SD",
+    "area": "Pine Ridge",
+    "website": "www.mazaskacdfi.org"
+   },
+   {
+    "name": "Tigua Community Development Corporation",
+    "cdfi_type": "Loan Fund",
+    "city": "El Paso",
+    "state": "TX",
+    "area": "Ysleta del Sur",
+    "website": "Non given"
+   },
+   {
+    "name": "Northwest Native Development Fund",
+    "cdfi_type": "Loan Fund",
+    "city": "Coulee Dam",
+    "state": "WA",
+    "area": "Colville",
+    "website": "www.thenndf.org"
+   },
+   {
+    "name": "Bay Bancorporation",
+    "cdfi_type": "Bank Holding Company",
+    "city": "Green Bay",
+    "state": "WI",
+    "area": "",
+    "website": "Non given"
+   },
+   {
+    "name": "Bay Bank",
+    "cdfi_type": "Bank or Thrift",
+    "city": "Green Bay",
+    "state": "WI",
+    "area": "",
+    "website": "Non given"
+   },
+   {
+    "name": "Wisconsin Native Loan Fund, Inc.",
+    "cdfi_type": "Loan Fund",
+    "city": "Lac Du Flambeau",
+    "state": "WI",
+    "area": "Lac du Flambeau",
+    "website": "www.winlf.org"
+   },
+   {
+    "name": "Wind River Development Fund",
+    "cdfi_type": "Loan Fund",
+    "city": "Fort Washakie",
+    "state": "WY",
+    "area": "Wind River",
+    "website": "http://www.wrdf.org"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "lakota-tech",
+   "title": "Lakota Tech High School and its expansion",
+   "tribe": "Oglala Sioux Tribe",
+   "place": "Pine Ridge Reservation, Pine Ridge",
+   "state": "SD",
+   "sector": "Education",
+   "summary": "The first public high school on the Pine Ridge Reservation, opened in August 2020 by the Oglala Lakota County School District with career and technical programs. USBCDE and Dakotas America combined NMTC allocation for the building, and the same pair financed an expansion in 2023. Dakotas America and USBCDE are regional and bank CDEs; neither is Native-owned.",
+   "nmtc_project_ids": [
+    "SD0014",
+    "SD0015"
+   ],
+   "match": "2023 expansion: total project cost $19,010,074 is identical in the CDFI Fund release and the NMTC Coalition's GROW CTE profile. 2019 building: U.S. Bank and the Coalition both cite $23.5 million in NMTC; the release shows a $22.7 million QLICI.",
+   "sources": [
+    {
+     "name": "U.S. Bank: Lakota Tech helps Native high school students fulfill their career passion",
+     "url": "https://www.usbank.com/about-us-bank/company-blog/article-library/lakota-tech-helps-native-high-school-students-fulfill-their-career-passion.html"
+    },
+    {
+     "name": "NMTC Coalition: Lakota Tech",
+     "url": "https://nmtccoalition.org/project/lakota-tech"
+    },
+    {
+     "name": "NMTC Coalition: GROW CTE School",
+     "url": "https://nmtccoalition.org/project/grow-cte-school/"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "SD0014",
+     "geoid": "46102941000",
+     "year": 2019,
+     "qlici": 22665000,
+     "total_cost": 26213023,
+     "cdes": "DAKOTAS AMERICA LLC; USBCDE, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": false
+    },
+    {
+     "project_id": "SD0015",
+     "geoid": "46102941000",
+     "year": 2023,
+     "qlici": 16410000,
+     "total_cost": 19010074,
+     "cdes": "DAKOTAS AMERICA LLC; USBCDE, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": false
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "red-lake-charter",
+   "title": "Endazhi-Nitaawiging Charter School",
+   "tribe": "Red Lake Nation",
+   "place": "Red Lake Reservation, Red Lake",
+   "state": "MN",
+   "sector": "Education",
+   "summary": "A K-8 Ojibwe-language immersion charter school, the first charter school at Red Lake. It opened its permanent building in November 2023. Civic Builders, a national nonprofit charter school lender and developer, allocated about $13 million in NMTC in August 2023 toward the roughly 30,000 sq. ft. facility. Red Lake has also used NMTC for the Red Lake Trading Post grocery and retail hub, which does not appear in the 2001\u20132023 public release.",
+   "nmtc_project_ids": [
+    "MN0332"
+   ],
+   "match": "Only 2023 NMTC project in Red Lake. Lender (Civic Builders), year and amount ($12.7M QLICI; the Coalition gives about $13M and a $15M total cost) match.",
+   "sources": [
+    {
+     "name": "NMTC Coalition: Endazhi-Nitaawiging Charter School",
+     "url": "https://nmtccoalition.org/project/endazhi-nitaawiging-charter-school/"
+    },
+    {
+     "name": "MPR News: Red Lake unveils permanent location of its first charter school (Nov. 7, 2023)",
+     "url": "https://www.mprnews.org/story/2023/11/07/bemidji-pioneer-red-lake-unveils-permanent-location-of-its-first-charter-school"
+    },
+    {
+     "name": "Minneapolis Fed: How the Red Lake Nation has used the New Markets Tax Credit (2023)",
+     "url": "https://www.minneapolisfed.org/article/2023/how-the-red-lake-nation-has-used-the-new-markets-tax-credit"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "MN0332",
+     "geoid": "27007940001",
+     "year": 2023,
+     "qlici": 12740000,
+     "total_cost": 14605180,
+     "cdes": "Civic Builders, Inc.",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "colville-government-center",
+   "title": "Lucy F. Covington Government Center",
+   "tribe": "Confederated Tribes of the Colville Reservation",
+   "place": "Colville Reservation, Nespelem",
+   "state": "WA",
+   "sector": "Tribal government / community facility",
+   "summary": "A tribal government center that brought services spread across a 1.4-million-acre reservation under one roof. Travois arranged the financing; Ecotrust CDE, LISC and Waveland supplied NMTC allocation, and U.S. Bancorp's community development corporation was the tax-credit investor. The Coalition lists 30 full-time jobs.",
+   "nmtc_project_ids": [
+    "WA0120"
+   ],
+   "match": "Exact: $33,838,866 QLICI in both the CDFI Fund release and the NMTC Coalition profile.",
+   "sources": [
+    {
+     "name": "NMTC Coalition: Colville Tribal Building",
+     "url": "https://nmtccoalition.org/project/colville-tribal-building/"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "WA0120",
+     "geoid": "53047940100",
+     "year": 2014,
+     "qlici": 33838866,
+     "total_cost": 30773867,
+     "cdes": "Ecotrust CDE, LLC; Local Initiatives Support Corporation; Waveland Community Development, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "fort-peck",
+   "title": "Fort Peck tribal administration building and wellness center",
+   "tribe": "Assiniboine and Sioux Tribes of the Fort Peck Reservation",
+   "place": "Fort Peck Reservation, Poplar",
+   "state": "MT",
+   "sector": "Tribal government / health",
+   "summary": "Two NMTC deals in Poplar by Montana Community Development Corporation (now MoFi). The 2014 administration building for the tribal government was its first NMTC transaction in Indian Country, with U.S. Bank as tax-credit investor and construction lender. The 2021 deal financed the Fort Peck Wellness Center, a roughly $23 million facility.",
+   "nmtc_project_ids": [
+    "MT0023",
+    "MT0039"
+   ],
+   "match": "Administration building: total project cost $7,447,173 is identical in both sources. Wellness center: same CDE and town, and close in size ($21.1M QLICI, $24.8M total cost against \"$23 million\"). Matched by inference.",
+   "sources": [
+    {
+     "name": "NMTC Coalition: Fort Peck, Montana",
+     "url": "https://nmtccoalition.org/project/fort-peck-montana/"
+    },
+    {
+     "name": "NMTC Coalition: Fort Peck Wellness Center",
+     "url": "https://nmtccoalition.org/project/fort-peck-wellness-center/"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "MT0023",
+     "geoid": "30085940002",
+     "year": 2014,
+     "qlici": 7104000,
+     "total_cost": 7447173,
+     "cdes": "Montana Community Development Corporation",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "MT0039",
+     "geoid": "30085940002",
+     "year": 2021,
+     "qlici": 21146000,
+     "total_cost": 24782802,
+     "cdes": "Montana Community Development Corporation",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "choctaw-techparc",
+   "title": "Choctaw TechParc manufacturing and early-childhood centers",
+   "tribe": "Mississippi Band of Choctaw Indians",
+   "place": "Mississippi Choctaw Reservation, Philadelphia",
+   "state": "MS",
+   "sector": "Manufacturing / education",
+   "summary": "Three NMTC deals in one reservation tract. In 2014, Lower Brule Community Development Enterprise, a CDE owned by the Lower Brule Sioux Tribe, co-invested with MassDevelopment to bring KemPosits, a manufacturer, to the tribe's on-reservation TechParc. In 2020, Dakotas America financed new early-childhood centers and an elementary school expansion, with Wells Fargo as tax-credit investor. A 2007 business financing came from the National Tribal Development Association.",
+   "nmtc_project_ids": [
+    "MS0005",
+    "MS0091",
+    "MS0166"
+   ],
+   "match": "KemPosits: $20,147,929 is identical in both sources. Early-childhood centers: CDE, tract and year match the Meridian Star and Coalition accounts; the release's $14.4M is not stated in either, so this is matched by inference.",
+   "sources": [
+    {
+     "name": "NMTC Coalition: KemPosits Manufacturing Company",
+     "url": "https://nmtccoalition.org/project/kemposits-manufacturing-company/"
+    },
+    {
+     "name": "NMTC Coalition: Choctaw Community Facilities",
+     "url": "https://nmtccoalition.org/project/choctaw-community-facilities/"
+    },
+    {
+     "name": "Meridian Star: Choctaw tribe's educational efforts boosted by tax credit",
+     "url": "https://meridianstar.com/?p=37328"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "MS0005",
+     "geoid": "28099940100",
+     "year": 2007,
+     "qlici": 15200002,
+     "total_cost": 15200000,
+     "cdes": "National Tribal Development Association",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "MS0091",
+     "geoid": "28099940100",
+     "year": 2014,
+     "qlici": 20147929,
+     "total_cost": 6817970,
+     "cdes": "Lower Brule Community Development Enterprise, LLC; MassDevelopment New Markets LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "MS0166",
+     "geoid": "28099940100",
+     "year": 2020,
+     "qlici": 14400000,
+     "total_cost": 15107929,
+     "cdes": "DAKOTAS AMERICA LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "san-carlos-healthcare",
+   "title": "San Carlos Apache Healthcare facility",
+   "tribe": "San Carlos Apache Tribe",
+   "place": "San Carlos Reservation, Peridot",
+   "state": "AZ",
+   "sector": "Health",
+   "summary": "A tribally owned healthcare facility financed with $50.6 million in NMTC from six CDEs, the largest single NMTC project on reservation land in the release. The San Carlos Apache Healthcare Corporation later issued $46.25 million in taxable bonds for a 100-bed long-term care facility, and the NMTC financing was factored into that bond rating.",
+   "nmtc_project_ids": [
+    "AZ0135"
+   ],
+   "match": "Exact: total project cost $66,250,303 in both the CDFI Fund release and the NMTC Coalition profile (the Coalition gives NMTC of $52M against the release's $50.6M QLICI).",
+   "sources": [
+    {
+     "name": "NMTC Coalition: San Carlos Apache Healthcare (2024 profile)",
+     "url": "https://nmtccoalition.org/2024-profile/san-carlos-apache-healthcare"
+    },
+    {
+     "name": "ImpactAlpha: KeyBanc backs $46.5 million bond for tribally owned healthcare facilities",
+     "url": "https://impactalpha.com/keybanc-backs-46-5-million-bond-for-tribally-owned-healthcare-facilities/"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "AZ0135",
+     "geoid": "04009940500",
+     "year": 2023,
+     "qlici": 50610000,
+     "total_cost": 66250303,
+     "cdes": "CCG Community Partners, LLC; Clearinghouse Community Development Financial Institution; DAKOTAS AMERICA LLC; Ecotrust CDE, LLC; Pacesetter CDE, Inc.; Wells Fargo Community Development Enterprises, Inc.",
+     "designated": true,
+     "rural": true,
+     "oz1": false
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "laguna",
+   "title": "Pueblo of Laguna water and wastewater system",
+   "tribe": "Pueblo of Laguna",
+   "place": "Laguna Pueblo, Laguna and Casa Blanca",
+   "state": "NM",
+   "sector": "Infrastructure",
+   "summary": "One reservation tract with four NMTC projects totaling about $67 million (2012\u20132020), from Travois, Finance New Mexico, Clearinghouse CDFI and Ecotrust. The best-documented piece is a $14 million NMTC allocation for the final phase of a $70 million rebuild of the pueblo's whole water and wastewater system. The release does not say which of the 2020 Casa Blanca projects that is, so the deals are shown together.",
+   "nmtc_project_ids": [
+    "NM0016",
+    "NM0018",
+    "NM0035",
+    "NM0037"
+   ],
+   "match": "Tract-level only. The Coalition's wastewater profile (Casa Blanca address) is one of the 2020 projects; the release does not identify which.",
+   "sources": [
+    {
+     "name": "NMTC Coalition: Pueblo of Laguna Waste Water Utility Project 2",
+     "url": "https://nmtccoalition.org/project/pueblo-of-laguna-waste-water-utility-project-2/"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "NM0016",
+     "geoid": "35006946100",
+     "year": 2012,
+     "qlici": 7154000,
+     "total_cost": 7300000,
+     "cdes": "Travois New Markets, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "NM0018",
+     "geoid": "35006946100",
+     "year": 2014,
+     "qlici": 30070000,
+     "total_cost": 7760000,
+     "cdes": "Finance New Mexico, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "NM0035",
+     "geoid": "35006946100",
+     "year": 2020,
+     "qlici": 9700000,
+     "total_cost": 10864995,
+     "cdes": "Finance New Mexico, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "NM0037",
+     "geoid": "35006946100",
+     "year": 2020,
+     "qlici": 20200250,
+     "total_cost": 20200250,
+     "cdes": "Clearinghouse Community Development Financial Institution; Ecotrust CDE, LLC",
+     "designated": true,
+     "rural": true,
+     "oz1": true
+    }
+   ],
+   "designated": true
+  },
+  {
+   "id": "ho-chunk-village",
+   "title": "Ho-Chunk Village",
+   "tribe": "Winnebago Tribe of Nebraska (Ho-Chunk, Inc.)",
+   "place": "Winnebago Reservation, Winnebago",
+   "state": "NE",
+   "sector": "Mixed-use / housing",
+   "summary": "Ho-Chunk, Inc., the tribe's economic development corporation, has built Ho-Chunk Village, a planned mixed-use town center, with a string of NMTC deals since 2013. The Chickasaw Nation's CDE co-financed one of them. Ho-Chunk Village 2.0, a $50 million phase of apartments, townhomes, elder homes and single-family houses, followed. The tribe and Ho-Chunk, Inc. sought OZ designation in 2018 and got it. The tract was not redesignated for 2027, so it stops being an Opportunity Zone after the OZ 1.0 expiry.",
+   "nmtc_project_ids": [
+    "NE0013",
+    "NE0032",
+    "NE0054",
+    "NE0080"
+   ],
+   "match": "Tract-level: four NMTC projects in the Winnebago reservation tract; the release does not name buildings.",
+   "sources": [
+    {
+     "name": "NMTC Coalition: Ho-Chunk Village 2.0",
+     "url": "https://nmtccoalition.org/project/ho-chunk-village-2-0/"
+    },
+    {
+     "name": "Indianz: Winnebago Tribe takes advantage of new 'Opportunity Zone' designation (Apr. 27, 2018)",
+     "url": "https://indianz.com/News/2018/04/27/winnebago-tribe-takes-advantage-of-new-o.asp"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "tracts": [
+    {
+     "project_id": "NE0013",
+     "geoid": "31173940200",
+     "year": 2013,
+     "qlici": 11286000,
+     "total_cost": 11400000,
+     "cdes": "Travois New Markets, LLC",
+     "designated": false,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "NE0032",
+     "geoid": "31173940200",
+     "year": 2016,
+     "qlici": 4000000,
+     "total_cost": 4123106,
+     "cdes": "Chickasaw Nation Community Development Endeavor LLC; USBCDE, LLC",
+     "designated": false,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "NE0054",
+     "geoid": "31173940200",
+     "year": 2019,
+     "qlici": 6700000,
+     "total_cost": 7052632,
+     "cdes": "Waveland Community Development, LLC",
+     "designated": false,
+     "rural": true,
+     "oz1": true
+    },
+    {
+     "project_id": "NE0080",
+     "geoid": "31173940200",
+     "year": 2023,
+     "qlici": 2000000,
+     "total_cost": 2506747,
+     "cdes": "USBCDE, LLC",
+     "designated": false,
+     "rural": true,
+     "oz1": true
+    }
+   ],
+   "designated": false
+  }
+ ]
+}

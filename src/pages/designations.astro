@@ -750,8 +750,9 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         {nc.reservations_without_local_cdfi_designated} of {nc.reservations_without_local_cdfi} without one. A deal record
         did: {nc.nmtc_land_tracts_with_project_designated} of the {nc.nmtc_land_tracts_with_project} reservation and trust
         land tracts with a prior New Markets Tax Credit investment were designated, about half, against a third of land
-        tracts overall. Three Native-affiliated CDEs have placed NMTC investments in eligible tracts
+        tracts overall. {nc.native_cdes.length} Native-owned CDEs have placed NMTC investments in eligible tracts
         ({nc.native_cde_projects} projects, ${Math.round(nc.native_cde_usd / 1e6)} million).
+        <a href="/native" class="text-oz-blue underline">The full NMTC record on Native land, the cases and the tribe-led alternative →</a>
       </p>
       <p class="text-sm text-oz-neutral-700 mb-4">
         {nn.land_designated_rural} of the {nn.land.designated} designated reservation and trust land tracts are rural, so
@@ -784,7 +785,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         ({nn.land_area.eligible} tracts), the lift is {ns.land_area.lift}. Population: ACS 2020–2024 (B02001;
         alone-or-in-combination counts from B02010 and B02012 are in the data for sensitivity checks). Native CDFIs: CDFI Fund
         certified list of {nc.list_date}, headquarters geocoded with the Census Geocoder; {nc.match.Place + (nc.match.ZIP ?? 0)}
-        PO-box addresses are placed at their town's Census point. NMTC: CDFI Fund public data release. Scripts:{' '}
+        PO-box addresses are placed at their town's Census point. NMTC: CDFI Fund public data release, FY 2025 (2001–2023), all CDEs per project. Scripts:{' '}
         <code>ingest_native_lands.py</code>, <code>ingest_native_cdfis.py</code>, <code>analyze_native_lands.py</code>.
         Notes in <code>docs/native-lands-designations-2026-11.md</code>.
       </p>

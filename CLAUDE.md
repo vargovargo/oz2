@@ -30,6 +30,19 @@ states largely took each submitter's #1; commercial co-submitters and multiple s
 narratives coded blind (`data/pipeline/coding/`) — specificity OR 2.24/step in WI, 1.84 in WA. Notes:
 `docs/selection-pipeline-2026-12.md`. Re-run the analysis script after any change to the ingests or codes.
 
+## Native lands page `/native` (2026-12-09)
+
+Nav tab "Native Lands". `ingest_nmtc_projects.py` → `data/nmtc_projects.parquet` + `nmtc_notes.parquet`
+(full CDFI Fund NMTC release FY2025, 8,439 projects 2001–2023, **all CDEs per project** rebuilt from the notes
+sheet; the old `cdfi_nmtc.parquet` kept one CDE per project and stopped at 2022). `analyze_native_nmtc.py` →
+`data/native_nmtc.json` (loader `getNativeNmtc()`); hand-curated cases in `data/native_investment_cases.yaml`, keyed
+to NMTC project IDs (script fails if an ID is missing). Native-owned CDE list lives in `native_rules.py`
+(`NATIVE_OWNED_CDES`; NTDA ownership unconfirmed). `analyze_native_lands.py` now reads the full release too.
+Findings: no OZ 1.0 fund investment on reservation/trust land could be documented; 68 NMTC projects ($877M) on
+Native land in 45 tracts, 21 designated (47% vs 29% without NMTC); Navajo Nation has 6 NMTC projects, 0 in
+designated tracts; only 2 of 65 Native CDFIs are NMTC allocatees. Case profiles verified via search snippets +
+exact CDFI Fund matches (nmtccoalition.org etc. not on the env allowlist). Sources: references.md §20.
+
 ## Native lands lens on the designations (2026-11-21)
 
 Pipeline (after step 4 below): `ingest_native_lands.py` → `data/native_lands.parquet` (area shares from

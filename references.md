@@ -495,3 +495,51 @@ page, and the map's Native-land layer. Census files were downloaded directly fro
 **Census Geocoder, batch address geocoding.** https://geocoding.geo.census.gov/geocoder/ — Benchmark Public_AR_Current, vintage Current_Current. 31 of 65 Native CDFI addresses matched to a street; PO-box addresses placed at the town's point from the 2024 Gazetteer places file (https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip) or the ZCTA file. last_checked: 2026-11-21
 
 **HEARTH Act of 2012, 25 U.S.C. § 415(h).** https://www.law.cornell.edu/uscode/text/25/415 — Leases of trust land require Secretary of the Interior (BIA) approval unless the tribe has leasing regulations approved under the HEARTH Act, in which case the tribe approves. Cited on `/designations#native-lands` for QOF deal mechanics. last_checked: 2026-11-21 (from knowledge; confirm with a fetch)
+
+## 20. Native lands investment record (added 2026-12-09)
+
+Sources for `/native`. The case-study hosts (nmtccoalition.org, minneapolisfed.org, usbank.com,
+digitalcommons.law.seattleu.edu, cherokeephoenix.org, tribalbusinessnews.com) are not reachable
+from the build sandbox; those entries were verified by cross-referencing search results against
+the CDFI Fund release (place, year, QLICI, total project cost), as noted per entry in
+`data/native_investment_cases.yaml`. The CDFI Fund file was downloaded directly.
+
+**CDFI Fund, "FY 2025 NMTC Public Data Release: 2003-2023 Data File" (posted August 2026).** https://www.cdfifund.gov/system/files/2026-08/NMTC_Public_Data_Release_includes_FY2003_FY_2023_Data_Final_08062026.xlsx — 8,439 projects and 21,202 financial notes, originations 2001–2023, 2020 tracts. Linked from https://www.cdfifund.gov/research-data. Ingested by `scripts/ingest_nmtc_projects.py`; supersedes the older eligible-tract extract (`data/cdfi_nmtc.parquet`, through 2022, one CDE per project) for the Native analyses. last_checked: 2026-12-09
+
+**Gibson, Ben, "Unqualified? Investing in Qualified Opportunity Zones on Reservations," 9 American Indian Law Journal 242 (2021).** https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3 — Reservations disproportionately underinvested relative to other designated zones; tribal jurisdiction and tax uncertainty, fractionated trust land and BIA lease review as barriers; argues for pairing OZs with other incentives. Citation confirmed via NARF National Indian Law Library 2021 bulletin (https://narf.org/nill/bulletins/lawreviews/2021.html). last_checked: 2026-12-09
+
+**Oklahoma Watch, "Tribes Shut Out of 'Opportunity Zone' Deals" (Mar. 15, 2019).** https://oklahomawatch.org/2019/03/15/tribes-shut-out-of-opportunity-zone-deals/ — Pre-April-2019 fund-structure gap for tribes. last_checked: 2026-12-09
+
+**Cherokee Nation, Opportunity Zone Program.** https://www.cherokee.org/all-services/commerce-services/opportunity-zone-program/ — Tribe-led program; loans up to $5M, projects up to $20M; open to any U.S. citizen residing or doing business in a zone. last_checked: 2026-12-09
+
+**Anadisgoi (Cherokee Nation), "Chief Hoskin to sign executive order establishing new 'opportunity zones' that support Cherokee entrepreneurs" (Dec. 18, 2025).** https://anadisgoi.com/index.php/government-stories/chief-hoskin-to-sign-executive-order-establishing-new-opportunity-zones-that-support-cherokee-entrepreneurs — Order signed Dec. 19, 2025; concept announced at the Aug. 30, 2025 State of the Nation; launch 2026, up to $2M in new microloan funds, zones in every reservation county plus contiguous counties. last_checked: 2026-12-09
+
+**Tribal Business News, "Cherokee Nation launches opportunity zone program to boost investment in distressed reservation communities."** https://tribalbusinessnews.com/sections/economic-development/15447-cherokee-nation-launches-opportunity-zone-program-to-boost-investment-in-distressed-reservation-communities — Funding through the Cherokee Nation Economic Development Trust Authority and the tribe's SSBCI allocation; pilot infrastructure at the Stilwell-area industrial park and Marble City. last_checked: 2026-12-09
+
+**Hoskin, Chuck Jr., "Cherokee Nation disrupts poverty through opportunity," Indianz (Feb. 2, 2026).** https://indianz.com/News/2026/02/02/chuck-hoskin-cherokee-nation-disrupts-poverty-through-opportunity/ — First loans closed, including Jay's Place in Wagoner. last_checked: 2026-12-09
+
+**Indianz, "Winnebago Tribe takes advantage of new 'Opportunity Zone' designation" (Apr. 27, 2018).** https://indianz.com/News/2018/04/27/winnebago-tribe-takes-advantage-of-new-o.asp — Ho-Chunk, Inc., the tribe and Ho-Chunk CDC applied for reservation designation. last_checked: 2026-12-09
+
+**EDA, "$1.8 Million to Make Infrastructure Improvements to Support Tribal Business Development in Spokane, Washington, Opportunity Zone" (July 24, 2020).** https://www.eda.gov/archives/2021/news/press-releases/2020/07/24/wellpinit-wa.htm — Wellpinit, Spokane Reservation. last_checked: 2026-12-09
+
+**Minneapolis Fed, "New Markets Tax Credit investments in Indian Country: barriers and potential solutions" (2023).** https://minneapolisfed.org/article/2023/new-markets-tax-credit-investments-in-indian-country-barriers-and-potential-solutions — and the policy paper by Kokodoko and Downing (March 2023). last_checked: 2026-12-09
+
+**Minneapolis Fed, "How the Red Lake Nation has used the New Markets Tax Credit" (May 22, 2023).** https://www.minneapolisfed.org/article/2023/how-the-red-lake-nation-has-used-the-new-markets-tax-credit — Red Lake Trading Post. last_checked: 2026-12-09
+
+**CDFI Fund, NMTC Native Initiative** (https://cdfifund.gov/programs-training/training-ta/nmtc-program-native-initiative) and **case study report** (https://www.cdfifund.gov/system/files/2023-10/CDFI_NMTC_NI_Case_Study_Report_Final.pdf). last_checked: 2026-12-09
+
+**NMTC Coalition project profiles** (case evidence; see `data/native_investment_cases.yaml` for the match on each):
+Lakota Tech (https://nmtccoalition.org/project/lakota-tech), GROW CTE School (https://nmtccoalition.org/project/grow-cte-school/),
+Endazhi-Nitaawiging Charter School (https://nmtccoalition.org/project/endazhi-nitaawiging-charter-school/),
+Colville Tribal Building (https://nmtccoalition.org/project/colville-tribal-building/),
+Fort Peck, Montana (https://nmtccoalition.org/project/fort-peck-montana/), Fort Peck Wellness Center (https://nmtccoalition.org/project/fort-peck-wellness-center/),
+KemPosits Manufacturing (https://nmtccoalition.org/project/kemposits-manufacturing-company/), Choctaw Community Facilities (https://nmtccoalition.org/project/choctaw-community-facilities/),
+San Carlos Apache Healthcare (https://nmtccoalition.org/2024-profile/san-carlos-apache-healthcare),
+Pueblo of Laguna Waste Water Utility Project 2 (https://nmtccoalition.org/project/pueblo-of-laguna-waste-water-utility-project-2/),
+Ho-Chunk Village 2.0 (https://nmtccoalition.org/project/ho-chunk-village-2-0/). last_checked: 2026-12-09
+
+**Other case sources:** U.S. Bank, "Lakota Tech helps Native high school students fulfill their career passion" (https://www.usbank.com/about-us-bank/company-blog/article-library/lakota-tech-helps-native-high-school-students-fulfill-their-career-passion.html); MPR News, "Red Lake unveils permanent location of its first charter school" (Nov. 7, 2023; https://www.mprnews.org/story/2023/11/07/bemidji-pioneer-red-lake-unveils-permanent-location-of-its-first-charter-school); Meridian Star, "Choctaw tribe's educational efforts boosted by tax credit" (https://meridianstar.com/?p=37328); ImpactAlpha, "KeyBanc backs $46.5 million bond for tribally-owned healthcare facilities" (https://impactalpha.com/keybanc-backs-46-5-million-bond-for-tribally-owned-healthcare-facilities/). last_checked: 2026-12-09
+
+**CDFA, "Leveraging NMTCs and Opportunity Zones for Tribal Projects" (Tribal Finance Webinar Series slide deck).** https://www.cdfa.net/cdfa/cdfaweb.nsf/ord/CDFATFWSLeveragingNMTCsandOZsforTribalProjectsSlides.html/$file/TFWS%20-%20Leveraging%20NMTCs%20and%20Opportunity%20Zones%20for%20Tribal%20Projects%20Slide%20Deck.pdf — Practitioner guidance on pairing the two credits in tribal deals. Located via search; not fetched. last_checked: 2026-12-09
+
+**Novogradac, "Getting Native Deals Done" workshop (Jan. 24, 2024), hosted by the CDFI Fund.** https://www.cdfifund.gov/system/files/2024-04/Novogradac_2024-01-24_GettingNativeDealsDone_Workshop_v.1.pdf — NMTC Native Initiative training. last_checked: 2026-12-09
