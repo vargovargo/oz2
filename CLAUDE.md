@@ -40,8 +40,11 @@ to NMTC project IDs (script fails if an ID is missing). Native-owned CDE list li
 (`NATIVE_OWNED_CDES`; NTDA ownership unconfirmed). `analyze_native_lands.py` now reads the full release too.
 Findings: no OZ 1.0 fund investment on reservation/trust land could be documented; 68 NMTC projects ($877M) on
 Native land in 45 tracts, 21 designated (47% vs 29% without NMTC); Navajo Nation has 6 NMTC projects, 0 in
-designated tracts; only 2 of 65 Native CDFIs are NMTC allocatees. Case profiles verified via search snippets +
-exact CDFI Fund matches (nmtccoalition.org etc. not on the env allowlist). Sources: references.md §20.
+designated tracts; only 2 of 65 Native CDFIs are NMTC allocatees. **2026-12-09 re-verification:** oz2 env now
+allows nmtccoalition.org, minneapolisfed.org, the law review, tribal/local news hosts, novoco/eig (20 hosts); every
+case source was read directly and matched to the release (most exact on total project cost). Corrections: Red Lake
+Trading Post is MN0231, mis-geocoded by CDFI Fund to an ineligible Clearwater Co. tract; Laguna utility = NM0037;
+Ho-Chunk 2.0 figures fixed. Still blocked: Gibson PDF, cherokee.org, eda.gov, novoco.com. Sources: references.md §20.
 
 ## Native lands lens on the designations (2026-11-21)
 

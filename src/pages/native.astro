@@ -70,12 +70,14 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         fund or agency has put forward an example either.
       </p>
       <p class="text-sm text-oz-neutral-700 mb-4">
-        The legal literature explains why. Ben Gibson's review of the first round,{' '}
+        The legal literature reaches the same place. Ben Gibson's review of the first round,{' '}
         <a href="https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3" class="text-oz-blue underline" target="_blank" rel="noopener">"Unqualified? Investing in Qualified Opportunity Zones on Reservations"</a>{' '}
         (9 <em>American Indian Law Journal</em> 242, 2021), finds reservations disproportionately underinvested compared
-        with other designated zones. It argues the incentive alone cannot overcome the costs particular to reservation deals.
-        Those costs include uncertainty about tribal jurisdiction and taxation, fractionated trust land, and slow BIA lease
-        approval. Its prescription is pairing OZ treatment with other incentives. Early on there was also a structural gap.
+        with other designated zones. It concludes that the tax incentive alone has done little for Native Americans, and
+        that Congress must combine it with other incentives to draw business to reservations. Federal guidance for tribes
+        from the Interior Department and the Minneapolis Fed names the costs particular to reservation deals: uncertainty
+        about tribal jurisdiction and taxation, fractionated trust land, and the time BIA lease approval takes (see
+        <a href="#resources" class="text-oz-blue underline">resources</a>). Early on there was also a structural gap.
         Until Treasury's April 2019 regulations confirmed that a fund could be organized under tribal law, tribes could not
         set up funds the way territories could. Oklahoma Watch reported in 2019 that tribes had been
         <a href="https://oklahomawatch.org/2019/03/15/tribes-shut-out-of-opportunity-zone-deals/" class="text-oz-blue underline" target="_blank" rel="noopener">"shut out"</a> of early deals.
@@ -180,7 +182,9 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         Tribe's CDE never led a deal; it co-invested in Mississippi Choctaw's TechParc and in Anchorage. The Chickasaw
         Nation's CDE led a deal at Quinault and co-invested at Winnebago and on Hawaiian Home Land at Kailua-Kona. Of the {x.cdfis.native} certified Native CDFIs,{' '}
         {x.native_cdfis_as_cde.length} are also NMTC allocatees ({x.native_cdfis_as_cde.join(' and ')}). The rest take part,
-        if at all, as leverage lenders or borrowers, which the public release does not record. Travois, a Native-focused
+        if at all, as leverage lenders or borrowers, which the public release does not record. Red Lake's Trading Post shows
+        what that looks like. Native American Bank and Clearinghouse CDFI were co-lenders alongside a USDA loan guarantee, but
+        only Travois, the allocatee, appears in the CDFI Fund data (see <a href="#cases" class="text-oz-blue underline">cases</a>). Travois, a Native-focused
         but not Native-owned CDE, is shown for comparison.
       </p>
       <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto mb-2">
@@ -220,7 +224,8 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
     <section id="cases" class="mb-12">
       <h2 class="text-xl font-semibold mb-3">Cases: NMTC deals on Native land<a href="#cases" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
       <p class="text-sm text-oz-neutral-700 mb-5">
-        Each case is tied to the CDFI Fund's project records, matched on place, year, amount and total cost. The badge
+        Each case is tied to the CDFI Fund's project records, matched on place, year, CDEs, amount and total cost against
+        the cited profile, which was read directly. The badge
         shows whether the tract is an Opportunity Zone from {fmt(DATES.designationsEffective)}.
       </p>
       <div class="grid sm:grid-cols-2 gap-4">
@@ -248,7 +253,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
                 <summary class="cursor-pointer text-oz-neutral-500">CDFI Fund records and match</summary>
                 <ul class="mt-2 space-y-1">
                   {k.tracts.map((t: any) => (
-                    <li><span class="font-mono">{t.project_id}</span> · {t.year} · {M(t.qlici)}{t.total_cost ? ` of ${M(t.total_cost)}` : ''} · tract <span class="font-mono">{t.geoid}</span> · {t.cdes}</li>
+                    <li><span class="font-mono">{t.project_id}</span> · {t.year} · {M(t.qlici)}{t.total_cost ? ` of ${M(t.total_cost)}` : ''} · tract <span class="font-mono">{t.geoid}</span>{!t.eligible && ' (not on the eligible list)'} · {t.cdes}</li>
                   ))}
                 </ul>
                 <p class="mt-2">{k.match}</p>
@@ -334,20 +339,28 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
       <p class="text-sm text-oz-neutral-700 mb-4">
         A tribe does not need a governor's nomination to run a place-based investment program. Cherokee Nation Principal
         Chief Chuck Hoskin Jr. proposed tribal "opportunity zones" in his August 2025 State of the Nation address and
-        established them by executive order in December 2025, with lending starting in 2026. This is not the federal tax
-        incentive. It is the tribe steering its own small-business capital toward high-poverty Census tracts across the
-        reservation and contiguous counties. The money comes mainly through the Cherokee Nation Economic Development Trust
-        Authority, a certified Native CDFI, and the tribe's State Small Business Credit Initiative funds, with up to $2
-        million added for microloans. The tribe's program page lists loans of up to $5 million on projects up to $20
-        million. Unlike its standard tribal business loans, the financing is open to any U.S. citizen living or doing
-        business in a zone, not just Cherokee citizens. Pilot infrastructure projects are planned at the tribe's industrial
-        park near Stilwell and in Marble City. The first loans have closed, including a commercial real estate purchase in
-        Wagoner.
+        established them by executive order on December 19, 2025. This is not the federal tax incentive. It is the tribe
+        steering its own small-business capital toward more than 180 Census tracts in and next to the reservation. Each
+        tract has a poverty rate of at least 19%, and selection also weighed concentrations of Cherokee citizens and fluent
+        speakers and existing tribal infrastructure. The lender is the Cherokee Nation Economic Development Trust Authority,
+        a certified Native CDFI. It offers microloans of up to $25,000, at low interest with 100% financing, and larger loans
+        of up to $5 million, drawing on the tribe's $84 million State Small Business Credit Initiative allocation, which
+        matches loan funds dollar for dollar. The order added up to $2 million in new microloan money. Inside a zone,
+        eligibility widens beyond Cherokee citizens to other U.S. citizens, businesses, cooperatives, nonprofits and
+        faith-based organizations. The tribe also planned public investment pilots at its industrial park near Cherry Tree
+        and Stilwell and in Marble City.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        <strong>One year in.</strong> The tribe reports nearly $14 million lent in the zones since December 2025, and
+        $13.6 million more that borrowers leveraged, about $27 million in all. Borrowers include a marina, laundromats, a
+        manufacturer, restaurants, auto repair shops (one, in Wagoner, bought the building it had leased), medical offices,
+        a childcare center and trucking companies. These are the tribe's own figures, reported by the Cherokee Phoenix.
       </p>
       <p class="text-sm text-oz-neutral-700 mb-2">
         The model fits tribes whose land was passed over for 2027 or whose priorities differ from the state's. It uses
         capital the tribe controls, and it can sit alongside a federal OZ designation where there is one. Sources:{' '}
-        <a href="https://www.cherokee.org/all-services/commerce-services/opportunity-zone-program/" class="text-oz-blue underline" target="_blank" rel="noopener">Cherokee Nation program page</a>,{' '}
+        <a href="https://www.cherokeephoenix.org/money/business/opportunity-knocking-year-old-tribal-program-boosting-business/article_bdb7b41e-82d6-4030-8497-c5a801c1e79b.html" class="text-oz-blue underline" target="_blank" rel="noopener">Cherokee Phoenix, "Opportunity knocking" (Dec. 2, 2026)</a>,{' '}
+        <a href="https://www.cherokeephoenix.org/money/business/opportunity-plan-comes-with-infrastructure-incentives/article_5aa5511c-33b3-4279-bd0a-aff7b7807051.html" class="text-oz-blue underline" target="_blank" rel="noopener">Cherokee Phoenix (infrastructure pilots)</a>,{' '}
         <a href="https://anadisgoi.com/index.php/government-stories/chief-hoskin-to-sign-executive-order-establishing-new-opportunity-zones-that-support-cherokee-entrepreneurs" class="text-oz-blue underline" target="_blank" rel="noopener">Anadisgoi (executive order)</a>,{' '}
         <a href="https://tribalbusinessnews.com/sections/economic-development/15447-cherokee-nation-launches-opportunity-zone-program-to-boost-investment-in-distressed-reservation-communities" class="text-oz-blue underline" target="_blank" rel="noopener">Tribal Business News</a>,{' '}
         <a href="https://indianz.com/News/2026/02/02/chuck-hoskin-cherokee-nation-disrupts-poverty-through-opportunity/" class="text-oz-blue underline" target="_blank" rel="noopener">Hoskin, "Disrupting poverty through opportunity" (Feb. 2026)</a>.
@@ -400,7 +413,7 @@ const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
         <li>Native-owned CDEs are identified by hand; the CDFI Fund file has no ownership field.</li>
         <li>Native land and designations: as on <a href="/designations#native-lands" class="text-oz-blue underline">/designations</a> (2020 Census block populations on AIANNH areas; Treasury's 2027 designation files).</li>
         <li>Native CDFIs: CDFI Fund certified list of {na.cdfis.list_date}, headquarters geocoded with the Census Geocoder.</li>
-        <li>OZ 1.0 cases: searched tribal, trade and federal sources for qualified opportunity fund investments on reservation or trust land; none found. Case profiles were read through search results.</li>
+        <li>OZ 1.0 cases: searched tribal, trade and federal sources for qualified opportunity fund investments on reservation or trust land; none found. Case profiles and news sources were fetched and read on 2026-12-09; the law review full text, the Cherokee Nation program page and the EDA release could not be fetched (bot protection or timeout) and rest on their abstract or search results.</li>
         <li>Scripts: <code>ingest_nmtc_projects.py</code>, <code>analyze_native_nmtc.py</code> (cases in <code>data/native_investment_cases.yaml</code>), alongside <code>analyze_native_lands.py</code>. Sources in <a href="/references#20-native-lands-investment-record-added-2026-12-09" class="text-oz-blue underline">references §20</a>.</li>
       </ul>
     </section>
