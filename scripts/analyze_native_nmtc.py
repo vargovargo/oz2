@@ -129,9 +129,10 @@ def main() -> None:
             k["tracts"].append({"project_id": pid, "geoid": r.geoid, "year": int(r.year), "qlici": int(r.qlici),
                                 "total_cost": int(r.total_cost) if pd.notna(r.total_cost) else None,
                                 "cdes": r.cdes, "designated": bool(r.is_designated), "rural": bool(r.is_rural),
-                                "oz1": bool(r.is_oz1)})
+                                "oz1": bool(r.is_oz1), "eligible": bool(r.eligible)})
         g = {x["geoid"] for x in k["tracts"]}
-        k["designated"] = any(t.loc[t.geoid.isin(g), "is_designated"]) if g else None
+        # None when no project tract is on the eligible list (e.g. a CDFI Fund geocoding error)
+        k["designated"] = bool(t.loc[t.geoid.isin(g), "is_designated"].any()) if t.geoid.isin(g).any() else None
 
     out = {
         "source": "CDFI Fund NMTC Public Data Release, FY 2025 (investments 2001-2023)",
