@@ -19,6 +19,19 @@ Input: rows of data/native_lands.parquet (columns as written by ingest_native_la
 
 import pandas as pd
 
+# NMTC allocatees owned by a tribe, tribal entity or Alaska Native corporation (the CDFI Fund file
+# has no ownership flag). Used by analyze_native_lands.py and analyze_native_nmtc.py.
+NATIVE_OWNED_CDES = {
+    "Alaska Growth Capital BIDCO, Inc.": "Subsidiary of Arctic Slope Regional Corporation (Alaska Native corporation); also a certified Native CDFI",
+    "Chickasaw Nation Community Development Endeavor LLC": "Chickasaw Nation (OK)",
+    "Lower Brule Community Development Enterprise, LLC": "Lower Brule Sioux Tribe (SD); also a certified Native CDFI",
+    "National Tribal Development Association": "Tribal by name; ownership not confirmed",
+}
+# Native-focused but not Native-owned.
+NATIVE_FOCUSED_CDES = {
+    "Travois New Markets, LLC": "Native-focused B Corp (housing and economic development in Native communities); not Native-owned",
+}
+
 LAND_FED = 0.5
 LAND_HHL = 0.10
 POP_SUB = 0.20

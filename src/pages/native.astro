@@ -1,0 +1,438 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getNativeAnalysis, getNativeNmtc } from '@/lib/states';
+import { DATES, fmt } from '@/lib/timeline';
+
+const na = getNativeAnalysis();
+const nn = na.national;
+const x = getNativeNmtc();
+const L = x.land;
+const navajo = na.reservations.list.find((r: any) => r.name === 'Navajo Nation');
+
+const M = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)}M`);
+const pct = (a: number, b: number) => Math.round((a / b) * 100);
+const owned = x.native_cdes.filter((c: any) => c.native_owned);
+const focused = x.native_cdes.filter((c: any) => !c.native_owned);
+const ownedProjects = owned.reduce((s: number, c: any) => s + c.projects, 0);
+const ownedUsd = owned.reduce((s: number, c: any) => s + c.usd, 0);
+const ownedOnLand = owned.reduce((s: number, c: any) => s + c.projects_native_land, 0);
+const resRows = L.by_reservation.slice(0, 15);
+const notDesignatedRes = L.by_reservation.filter((r: any) => r.designated_tracts === 0 && r.usd >= 10e6);
+const leads = L.lead_cdes_designated.slice(0, 8);
+const cdfiHq = x.cdfis.hq_designated_list;
+const C = L.contrast;
+
+const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+---
+
+<Layout
+  title="Native Lands and Opportunity Zones"
+  description="What OZ 1.0 did and did not do on reservation and trust land, the NMTC deals that did reach Native land, Native-owned CDEs and CDFIs, and tribe-led alternatives."
+>
+  <div class="max-w-4xl">
+    <h1 class="text-3xl font-bold mb-4">Native lands and Opportunity Zones</h1>
+    <p class="text-oz-neutral-600 mb-3">
+      For tribal governments, tribal enterprises, Native CDFIs and the investors who work with them. This page answers
+      three questions. What did OZ 1.0 do on reservation and trust land? What capital has actually reached Native land
+      through the closest comparable program, the New Markets Tax Credit? And which of those places are Opportunity Zones
+      from 2027? How governors chose Native tracts for 2027 is analyzed on{' '}
+      <a href="/designations#native-lands" class="text-oz-blue underline">Designations → Native lands</a>.
+    </p>
+    <p class="text-xs text-oz-neutral-500 mb-8">
+      "Native land" here means a tract where at least half of 2020 residents live on a federally recognized reservation or
+      off-reservation trust land (in Hawaii, at least a tenth on Hawaiian Home Lands). Oklahoma and Alaska statistical
+      areas are not counted as land; see the <a href="/designations#native-lands" class="text-oz-blue underline">designations page</a> for why.
+    </p>
+
+    <section id="summary" class="mb-12">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {[
+          { v: `${nn.land.designated} / ${nn.land.eligible}`, l: 'reservation, trust or Home Land tracts designated for 2027' },
+          { v: `${L.projects} · ${M(L.usd)}`, l: `NMTC projects on Native land, ${x.years[0]}–${x.years[1]}, in ${L.tracts} tracts` },
+          { v: `${L.tracts_designated} / ${L.tracts}`, l: 'of those NMTC tracts are now Opportunity Zones' },
+          { v: '0', l: 'OZ 1.0 fund investments on Native land that could be documented' },
+        ].map(({ v, l }) => (
+          <div class="bg-white border border-oz-neutral-200 rounded p-5">
+            <p class="font-mono text-2xl font-semibold text-oz-neutral-900 mb-1">{v}</p>
+            <p class="text-xs text-oz-neutral-500">{l}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="oz1" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">What OZ 1.0 did on Native land<a href="#oz1" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        <strong>No Opportunity Zone fund investment on reservation or trust land could be documented.</strong> A search of
+        tribal, trade and federal sources for OZ 1.0 found designations, feasibility studies, guidance and commentary, but no
+        named project that closed with qualified opportunity fund equity. That is not proof that none happened. OZ 1.0
+        required no tract-level reporting, so nobody can say how much equity reached reservation tracts. But no tribe,
+        fund or agency has put forward an example either.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        The legal literature explains why. Ben Gibson's review of the first round,{' '}
+        <a href="https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3" class="text-oz-blue underline" target="_blank" rel="noopener">"Unqualified? Investing in Qualified Opportunity Zones on Reservations"</a>{' '}
+        (9 <em>American Indian Law Journal</em> 242, 2021), finds reservations disproportionately underinvested compared
+        with other designated zones. It argues the incentive alone cannot overcome the costs particular to reservation deals.
+        Those costs include uncertainty about tribal jurisdiction and taxation, fractionated trust land, and slow BIA lease
+        approval. Its prescription is pairing OZ treatment with other incentives. Early on there was also a structural gap.
+        Until Treasury's April 2019 regulations confirmed that a fund could be organized under tribal law, tribes could not
+        set up funds the way territories could. Oklahoma Watch reported in 2019 that tribes had been
+        <a href="https://oklahomawatch.org/2019/03/15/tribes-shut-out-of-opportunity-zone-deals/" class="text-oz-blue underline" target="_blank" rel="noopener">"shut out"</a> of early deals.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        The near-misses are instructive. The Winnebago Tribe and Ho-Chunk, Inc. pushed for OZ designation of their
+        reservation in 2018 and got it. The development that followed, Ho-Chunk Village, was financed with New Markets Tax
+        Credits, not fund equity (see <a href="#cases" class="text-oz-blue underline">cases</a>), and the tract was not
+        redesignated for 2027. Federal OZ money that did reach reservations was mostly grants. In 2020, for example, the
+        Economic Development Administration put $1.8 million into utility and road infrastructure in an OZ on the Spokane
+        Reservation.
+      </p>
+      <div class="border-l-4 border-oz-blue bg-white pl-4 py-3 pr-4 mb-2">
+        <p class="text-sm text-oz-neutral-700">
+          <strong class="text-oz-neutral-900">What changes for 2027.</strong>{' '}
+          {nn.land_designated_rural} of the {nn.land.designated} designated Native land tracts are rural, so investments
+          there qualify for QROF treatment: a 30% basis step-up after five years, and a 50% rather than 100% improvement
+          test for existing buildings. Proposed § 6039K reporting would, for the first time, show how much fund equity
+          reaches each tract. The barriers Gibson describes are unchanged. Trust-land leases still need BIA approval, or
+          the tribe's own approval under HEARTH Act leasing regulations, and the asset is usually a leasehold.
+        </p>
+      </div>
+    </section>
+
+    <section id="nmtc" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">The capital that did arrive: New Markets Tax Credits<a href="#nmtc" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        The CDFI Fund's public data shows {L.projects} NMTC projects on Native land between {x.years[0]} and{' '}
+        {x.years[1]}, worth {M(L.usd)} in qualified investments across {L.tracts} tracts. Most are clinics, schools, tribal
+        government buildings, utilities and community facilities. {L.tracts_designated} of those {L.tracts} tracts are
+        designated for 2027, carrying {L.projects_designated} of the projects ({M(L.usd_designated)}). An NMTC record went
+        with designation: {C.with_nmtc.designated} of {C.with_nmtc.eligible} Native land tracts with an NMTC project were
+        chosen ({pct(C.with_nmtc.designated, C.with_nmtc.eligible)}%), against {C.without_nmtc.designated} of{' '}
+        {C.without_nmtc.eligible} without one ({pct(C.without_nmtc.designated, C.without_nmtc.eligible)}%). These are the
+        places with a closed deal history, a tribal or tribal-enterprise sponsor that has carried a tax-credit structure,
+        and lenders who know the leasing process. That makes them the likeliest first candidates for OZ equity alongside NMTC.
+        Another {x.pop_only.projects} projects ({M(x.pop_only.usd)}) are in tracts with a Native population of 20% or more
+        but not on reservation or trust land. {x.pop_only.projects_designated} of those are in designated tracts.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        Some of the largest NMTC records on Native land are in places that did <em>not</em> get a 2027 designation:{' '}
+        {notDesignatedRes.map((r: any, i: number) => (
+          <span>{i > 0 && (i === notDesignatedRes.length - 1 ? ' and ' : ', ')}{r.place} ({r.projects} {r.projects === 1 ? 'project' : 'projects'}, {M(r.usd)})</span>
+        ))}. The Navajo Nation case stands out. It has {navajo.eligible} eligible tracts but only {navajo.designated} were
+        designated, and none of the tracts with NMTC deals.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-6 mb-5">
+        <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto">
+          <table class="w-full text-xs">
+            <caption class="text-left px-3 pt-3 pb-1 text-oz-neutral-500">Reservations and Home Lands with the most NMTC investment</caption>
+            <thead class="bg-oz-neutral-100 text-oz-neutral-500 uppercase tracking-wide">
+              <tr>
+                <th class="px-2 py-2 text-left">Area</th>
+                <th class="px-2 py-2 text-right">Projects</th>
+                <th class="px-2 py-2 text-right">QLICI</th>
+                <th class="px-2 py-2 text-right" title="Tracts with an NMTC project that are designated for 2027">OZ tracts</th>
+              </tr>
+            </thead>
+            <tbody>
+              {resRows.map((r: any, i: number) => (
+                <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                  <td class="px-2 py-1.5">{r.place} <span class="text-oz-neutral-400">{r.states.join(', ')}</span></td>
+                  <td class="px-2 py-1.5 text-right font-mono">{r.projects}</td>
+                  <td class="px-2 py-1.5 text-right font-mono">{M(r.usd)}</td>
+                  <td class="px-2 py-1.5 text-right font-mono">{r.designated_tracts} / {r.tracts}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto">
+          <table class="w-full text-xs">
+            <caption class="text-left px-3 pt-3 pb-1 text-oz-neutral-500">Who financed the deals now in designated Native land tracts</caption>
+            <thead class="bg-oz-neutral-100 text-oz-neutral-500 uppercase tracking-wide">
+              <tr>
+                <th class="px-2 py-2 text-left">CDE (allocatee)</th>
+                <th class="px-2 py-2 text-right">Projects</th>
+                <th class="px-2 py-2 text-right">QLICI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leads.map((r: any, i: number) => (
+                <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                  <td class="px-2 py-1.5">{r.cde}</td>
+                  <td class="px-2 py-1.5 text-right font-mono">{r.projects}</td>
+                  <td class="px-2 py-1.5 text-right font-mono">{M(r.usd)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="px-3 py-2 text-[11px] text-oz-neutral-400">Top eight by amount. A project with several CDEs counts for each.</p>
+        </div>
+      </div>
+
+      <h3 class="text-base font-semibold mb-2 mt-6">Native-owned CDEs</h3>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        Most NMTC capital on Native land came through regional, bank-affiliated and national CDEs, not Native-owned ones.
+        Four allocatees in the release are Native-owned. For one, the National Tribal Development Association, that rests
+        on its name; its ownership is not confirmed. Together they account for {ownedProjects} projects and {M(ownedUsd)},
+        of which {ownedOnLand} are on Native land. Much of their reach is through co-investment. The Lower Brule Sioux
+        Tribe's CDE never led a deal; it co-invested in Mississippi Choctaw's TechParc and in Anchorage. The Chickasaw
+        Nation's CDE led a deal at Quinault and co-invested at Winnebago and on Hawaiian Home Land at Kailua-Kona. Of the {x.cdfis.native} certified Native CDFIs,{' '}
+        {x.native_cdfis_as_cde.length} are also NMTC allocatees ({x.native_cdfis_as_cde.join(' and ')}). The rest take part,
+        if at all, as leverage lenders or borrowers, which the public release does not record. Travois, a Native-focused
+        but not Native-owned CDE, is shown for comparison.
+      </p>
+      <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto mb-2">
+        <table class="w-full text-xs">
+          <thead class="bg-oz-neutral-100 text-oz-neutral-500 uppercase tracking-wide">
+            <tr>
+              <th class="px-2 py-2 text-left">CDE</th>
+              <th class="px-2 py-2 text-left">Ownership</th>
+              <th class="px-2 py-2 text-right">Projects (led)</th>
+              <th class="px-2 py-2 text-right">QLICI</th>
+              <th class="px-2 py-2 text-right" title="Projects on reservation, trust or Home Land">On Native land</th>
+              <th class="px-2 py-2 text-right" title="Projects in tracts designated for 2027">In 2027 OZs</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...owned, ...focused].map((c: any, i: number) => (
+              <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                <td class="px-2 py-1.5">{c.name}</td>
+                <td class="px-2 py-1.5 text-oz-neutral-500">{c.note}</td>
+                <td class="px-2 py-1.5 text-right font-mono">{c.projects} ({c.led})</td>
+                <td class="px-2 py-1.5 text-right font-mono">{M(c.usd)}</td>
+                <td class="px-2 py-1.5 text-right font-mono">{c.projects_native_land}</td>
+                <td class="px-2 py-1.5 text-right font-mono">{c.projects_designated}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="px-3 py-2 text-[11px] text-oz-neutral-400">
+          QLICI = the CDE's own investments in those projects, {x.years[0]}–{x.years[1]}. Alaska Growth Capital's
+          projects are in Alaska Native communities, but Alaska has almost no reservation land, so none count as Native land here.
+          Native American Bank's more recent NMTC allocations, including the Colville clinic in Omak, are after {x.years[1]}
+          and not yet in the public data.
+        </p>
+      </div>
+    </section>
+
+    <section id="cases" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Cases: NMTC deals on Native land<a href="#cases" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-5">
+        Each case is tied to the CDFI Fund's project records, matched on place, year, amount and total cost. The badge
+        shows whether the tract is an Opportunity Zone from {fmt(DATES.designationsEffective)}.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {x.cases.map((k: any) => {
+          const q = k.tracts.reduce((s: number, t: any) => s + t.qlici, 0);
+          const yrs = [...new Set(k.tracts.map((t: any) => t.year))].sort();
+          const oz1 = k.tracts.some((t: any) => t.oz1);
+          return (
+            <article class="bg-white border border-oz-neutral-200 rounded p-5 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                {k.designated
+                  ? <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-oz-blue text-white">2027 Opportunity Zone</span>
+                  : <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-oz-neutral-200 text-oz-neutral-700">Not designated for 2027</span>}
+                {!k.designated && oz1 && <span class="text-[11px] px-2 py-0.5 rounded border border-oz-neutral-300 text-oz-neutral-600">OZ 1.0 until {fmt(DATES.oz1Expires)}</span>}
+                {k.tracts.some((t: any) => t.rural) && k.designated && <span class="text-[11px] px-2 py-0.5 rounded border border-oz-neutral-300 text-oz-neutral-600">Rural / QROF</span>}
+                <span class="text-[11px] text-oz-neutral-500">{k.sector}</span>
+              </div>
+              <h3 class="font-semibold text-oz-neutral-900">{k.title}</h3>
+              <p class="text-xs text-oz-neutral-500 mb-2">{k.tribe} · {k.place}, {k.state}</p>
+              <p class="font-mono text-sm text-oz-neutral-800 mb-2">
+                {M(q)} NMTC · {k.tracts.length} {k.tracts.length === 1 ? 'project' : 'projects'} · {yrs.join(', ')}
+              </p>
+              <p class="text-sm text-oz-neutral-700 mb-3">{k.summary}</p>
+              <details class="text-xs text-oz-neutral-600 mb-3">
+                <summary class="cursor-pointer text-oz-neutral-500">CDFI Fund records and match</summary>
+                <ul class="mt-2 space-y-1">
+                  {k.tracts.map((t: any) => (
+                    <li><span class="font-mono">{t.project_id}</span> · {t.year} · {M(t.qlici)}{t.total_cost ? ` of ${M(t.total_cost)}` : ''} · tract <span class="font-mono">{t.geoid}</span> · {t.cdes}</li>
+                  ))}
+                </ul>
+                <p class="mt-2">{k.match}</p>
+              </details>
+              <ul class="mt-auto text-xs space-y-1">
+                {k.sources.map((s: any) => (
+                  <li><a href={s.url} class="text-oz-blue hover:underline" target="_blank" rel="noopener">{s.name} →</a></li>
+                ))}
+              </ul>
+              <p class="text-[11px] text-oz-neutral-400 mt-2">checked {k.last_checked}</p>
+            </article>
+          );
+        })}
+      </div>
+
+      <details class="mt-6 bg-white border border-oz-neutral-200 rounded">
+        <summary class="cursor-pointer px-4 py-3 text-sm font-medium">All {L.projects} NMTC projects on Native land</summary>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead class="bg-oz-neutral-100 text-oz-neutral-500 uppercase tracking-wide">
+              <tr>
+                <th class="px-2 py-2 text-left">Area</th>
+                <th class="px-2 py-2 text-left">Town</th>
+                <th class="px-2 py-2 text-right">Year</th>
+                <th class="px-2 py-2 text-right">QLICI</th>
+                <th class="px-2 py-2 text-left">CDEs</th>
+                <th class="px-2 py-2 text-center">2027 OZ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {L.rows.map((r: any, i: number) => (
+                <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                  <td class="px-2 py-1.5">{r.place ?? '—'}</td>
+                  <td class="px-2 py-1.5 whitespace-nowrap">{r.city}, {r.state}</td>
+                  <td class="px-2 py-1.5 text-right font-mono">{r.year}</td>
+                  <td class="px-2 py-1.5 text-right font-mono">{M(r.qlici)}</td>
+                  <td class="px-2 py-1.5 text-oz-neutral-600">{r.cdes}</td>
+                  <td class="px-2 py-1.5 text-center">{r.is_designated ? '●' : ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="cdfis" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Native CDFIs based in 2027 Opportunity Zones<a href="#cdfis" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        {x.cdfis.hq_designated} of the {x.cdfis.native} certified Native CDFIs have their headquarters in a designated tract.
+        A headquarters address is not a service area. Most of these lend across a whole reservation or region, and many
+        CDFIs based outside a designated tract lend inside one. No public data shows which tracts their loans reach. For a
+        fund looking at a designated reservation tract, the local Native CDFI is usually the lender that already knows
+        the land-tenure process and the tribal enterprises with projects in development. State pages list every Native
+        CDFI in the state.
+      </p>
+      <div class="bg-white border border-oz-neutral-200 rounded overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead class="bg-oz-neutral-100 text-oz-neutral-500 uppercase tracking-wide">
+            <tr>
+              <th class="px-2 py-2 text-left">CDFI</th>
+              <th class="px-2 py-2 text-left">Type</th>
+              <th class="px-2 py-2 text-left">Based in</th>
+              <th class="px-2 py-2 text-left">Reservation / Native area</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cdfiHq.map((c: any, i: number) => (
+              <tr class={i % 2 ? 'bg-oz-neutral-50' : ''}>
+                <td class="px-2 py-1.5">{c.website ? <a href={c.website.startsWith('http') ? c.website : `https://${c.website}`} class="text-oz-blue hover:underline" target="_blank" rel="noopener">{c.name}</a> : c.name}</td>
+                <td class="px-2 py-1.5 text-oz-neutral-500">{c.cdfi_type}</td>
+                <td class="px-2 py-1.5 whitespace-nowrap">{c.city}, {c.state}</td>
+                <td class="px-2 py-1.5 text-oz-neutral-500">{c.area || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tribe-led" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">A tribe-led alternative: Cherokee Nation's opportunity zones<a href="#tribe-led" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        A tribe does not need a governor's nomination to run a place-based investment program. Cherokee Nation Principal
+        Chief Chuck Hoskin Jr. proposed tribal "opportunity zones" in his August 2025 State of the Nation address and
+        established them by executive order in December 2025, with lending starting in 2026. This is not the federal tax
+        incentive. It is the tribe steering its own small-business capital toward high-poverty Census tracts across the
+        reservation and contiguous counties. The money comes mainly through the Cherokee Nation Economic Development Trust
+        Authority, a certified Native CDFI, and the tribe's State Small Business Credit Initiative funds, with up to $2
+        million added for microloans. The tribe's program page lists loans of up to $5 million on projects up to $20
+        million. Unlike its standard tribal business loans, the financing is open to any U.S. citizen living or doing
+        business in a zone, not just Cherokee citizens. Pilot infrastructure projects are planned at the tribe's industrial
+        park near Stilwell and in Marble City. The first loans have closed, including a commercial real estate purchase in
+        Wagoner.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-2">
+        The model fits tribes whose land was passed over for 2027 or whose priorities differ from the state's. It uses
+        capital the tribe controls, and it can sit alongside a federal OZ designation where there is one. Sources:{' '}
+        <a href="https://www.cherokee.org/all-services/commerce-services/opportunity-zone-program/" class="text-oz-blue underline" target="_blank" rel="noopener">Cherokee Nation program page</a>,{' '}
+        <a href="https://anadisgoi.com/index.php/government-stories/chief-hoskin-to-sign-executive-order-establishing-new-opportunity-zones-that-support-cherokee-entrepreneurs" class="text-oz-blue underline" target="_blank" rel="noopener">Anadisgoi (executive order)</a>,{' '}
+        <a href="https://tribalbusinessnews.com/sections/economic-development/15447-cherokee-nation-launches-opportunity-zone-program-to-boost-investment-in-distressed-reservation-communities" class="text-oz-blue underline" target="_blank" rel="noopener">Tribal Business News</a>,{' '}
+        <a href="https://indianz.com/News/2026/02/02/chuck-hoskin-cherokee-nation-disrupts-poverty-through-opportunity/" class="text-oz-blue underline" target="_blank" rel="noopener">Hoskin, "Disrupting poverty through opportunity" (Feb. 2026)</a>.
+      </p>
+    </section>
+
+    <section id="using-this" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Using this<a href="#using-this" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        <strong>The tribe decides.</strong> Designation gives outside investors no rights on reservation land. A fund can
+        only build on trust land through a lease the tribe agrees to, approved by the BIA or by the tribe itself under
+        HEARTH Act regulations. Whether OZ equity is wanted at all, for which projects and on what terms is the tribal
+        government's call. Some tribes have chosen their own programs instead.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-4">
+        <strong>Tribal and local economic development staff:</strong> start by checking whether your tracts are
+        designated. Your state page lists them, along with the Native CDFIs in the state. If a designated tract already has
+        an NMTC deal, the CDEs and investors on that deal are the first call. They know the land, the sponsor and the
+        leasing process, and NMTC and OZ equity can be combined in one project. NMTC eligibility does not depend on OZ
+        status, so a tract passed over for 2027 loses none of it. A tribe with its own capital can also follow the
+        Cherokee model above.
+      </p>
+      <p class="text-sm text-oz-neutral-700 mb-2">
+        <strong>Investors and fund managers:</strong> the designated tracts with NMTC records are where reservation
+        deal flow already exists. Most are rural, so the QROF terms apply. Expect a leasehold rather than fee title, a
+        tribal or tribal-enterprise sponsor, and timelines set partly by lease approval. The best-documented pairing
+        guidance comes from practitioners who structure both credits; see CDFA's{' '}
+        <a href="https://www.cdfa.net/cdfa/cdfaweb.nsf/ord/CDFATFWSLeveragingNMTCsandOZsforTribalProjectsSlides.html/$file/TFWS%20-%20Leveraging%20NMTCs%20and%20Opportunity%20Zones%20for%20Tribal%20Projects%20Slide%20Deck.pdf" class="text-oz-blue underline" target="_blank" rel="noopener">Leveraging NMTCs and Opportunity Zones for Tribal Projects</a>{' '}
+        training and the Novogradac and CDFI Fund materials listed below.
+      </p>
+    </section>
+
+    <section id="resources" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Resources<a href="#resources" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <ul class="text-sm text-oz-neutral-700 space-y-3">
+        <li><a href="https://digitalcommons.law.seattleu.edu/ailj/vol9/iss2/3" class="text-oz-blue underline" target="_blank" rel="noopener">Gibson, "Unqualified? Investing in Qualified Opportunity Zones on Reservations," 9 Am. Indian L.J. 242 (2021)</a> — the legal and structural reasons reservation OZs went underinvested, and the case for pairing incentives.</li>
+        <li><a href="https://www.minneapolisfed.org/article/2018/making-opportunity-zones-work-for-tribal-economic-development" class="text-oz-blue underline" target="_blank" rel="noopener">Minneapolis Fed, Center for Indian Country Development: Making Opportunity Zones work for tribal economic development (2018)</a> — fund structures for a tax-exempt tribe and the tribal legal infrastructure investors look for.</li>
+        <li><a href="https://minneapolisfed.org/article/2023/new-markets-tax-credit-investments-in-indian-country-barriers-and-potential-solutions" class="text-oz-blue underline" target="_blank" rel="noopener">Minneapolis Fed: NMTC investments in Indian Country, barriers and potential solutions (2023)</a> — practitioner interviews on why tax-credit deals on Native land are hard to close.</li>
+        <li><a href="https://cdfifund.gov/programs-training/training-ta/nmtc-program-native-initiative" class="text-oz-blue underline" target="_blank" rel="noopener">CDFI Fund: NMTC Native Initiative</a> and its <a href="https://www.cdfifund.gov/system/files/2023-10/CDFI_NMTC_NI_Case_Study_Report_Final.pdf" class="text-oz-blue underline" target="_blank" rel="noopener">case study report</a>, plus Novogradac's <a href="https://www.cdfifund.gov/system/files/2024-04/Novogradac_2024-01-24_GettingNativeDealsDone_Workshop_v.1.pdf" class="text-oz-blue underline" target="_blank" rel="noopener">"Getting Native Deals Done" workshop</a> (2024) — Treasury's training and technical assistance for Native NMTC deals.</li>
+        <li><a href="https://www.doi.gov/sites/doi.gov/files/uploads/8.-spurring-economic-growth-in-indian-country-making-opportunity-zones-work-on-trust-land.pdf" class="text-oz-blue underline" target="_blank" rel="noopener">Interior Department: Making Opportunity Zones work on trust land</a> and the <a href="https://www.bia.gov/service/community-planning/opportunity-zones-hubzones-and-foreign-trade-zones" class="text-oz-blue underline" target="_blank" rel="noopener">BIA's Opportunity Zones page</a> — leasing, eligibility of trust land, and BIA feasibility-study funding.</li>
+        <li><a href="https://oklahomawatch.org/2019/03/15/tribes-shut-out-of-opportunity-zone-deals/" class="text-oz-blue underline" target="_blank" rel="noopener">Oklahoma Watch: Tribes shut out of Opportunity Zone deals (2019)</a> — the early fund-structure gap, before Treasury's April 2019 rules.</li>
+        <li><a href="https://www.nativecdfi.net/" class="text-oz-blue underline" target="_blank" rel="noopener">Native CDFI Network</a> and <a href="https://oweesta.org/" class="text-oz-blue underline" target="_blank" rel="noopener">First Nations Oweesta Corporation</a> — directories and intermediaries for Native CDFIs.</li>
+      </ul>
+    </section>
+
+    <section id="data" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Data and method<a href="#data" class="anchor-link" aria-label="Copy link to section" set:html={linkIcon} /></h2>
+      <ul class="text-xs text-oz-neutral-600 space-y-1.5 list-disc list-inside">
+        <li>NMTC: {x.source}, all {x.national.projects.toLocaleString()} projects, with every CDE on each project rebuilt from the financial-notes sheet ({x.national.multi_cde.toLocaleString()} projects have more than one). Amounts are QLICIs, the CDEs' investments, not total project cost. The release names allocatees only; leverage lenders and tax-credit investors are not in it. Each project is placed in one 2020 tract.</li>
+        <li>Native-owned CDEs are identified by hand; the CDFI Fund file has no ownership field.</li>
+        <li>Native land and designations: as on <a href="/designations#native-lands" class="text-oz-blue underline">/designations</a> (2020 Census block populations on AIANNH areas; Treasury's 2027 designation files).</li>
+        <li>Native CDFIs: CDFI Fund certified list of {na.cdfis.list_date}, headquarters geocoded with the Census Geocoder.</li>
+        <li>OZ 1.0 cases: searched tribal, trade and federal sources for qualified opportunity fund investments on reservation or trust land; none found. Case profiles were read through search results.</li>
+        <li>Scripts: <code>ingest_nmtc_projects.py</code>, <code>analyze_native_nmtc.py</code> (cases in <code>data/native_investment_cases.yaml</code>), alongside <code>analyze_native_lands.py</code>. Sources in <a href="/references#20-native-lands-investment-record-added-2026-12-09" class="text-oz-blue underline">references §20</a>.</li>
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  h2 .anchor-link {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0;
+    margin-left: 0.4rem;
+    color: #9ca3af;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: opacity 0.15s, color 0.15s;
+  }
+  h2:hover .anchor-link { opacity: 1; }
+  .anchor-link:hover { color: #6b7280; }
+  .anchor-link.copied { color: #10b981; opacity: 1; }
+</style>
+
+<script>
+  document.querySelectorAll('.anchor-link').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = (a as HTMLAnchorElement).getAttribute('href') ?? '';
+      const url = location.origin + location.pathname + href;
+      history.replaceState(null, '', href);
+      navigator.clipboard?.writeText(url);
+      a.classList.add('copied');
+      setTimeout(() => a.classList.remove('copied'), 1200);
+    });
+  });
+</script>

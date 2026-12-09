@@ -1,0 +1,199 @@
+# Native-land investment cases shown at /native.
+#
+# These are NMTC deals, not OZ deals: no Opportunity Zone fund investment on reservation or trust
+# land could be documented for OZ 1.0 (see /native and references.md §20). Each entry is tied to
+# CDFI Fund NMTC project IDs (data/nmtc_projects.parquet); scripts/analyze_native_nmtc.py checks
+# the IDs exist and adds tract, amounts, CDEs and 2027 designation status. Edit here, then re-run
+# that script.
+#
+# Verification: project identity matched on place, year, QLICI and total project cost between the
+# CDFI Fund release and the cited profile. Sources were read through search results; the profile
+# hosts are not reachable from the build sandbox. `match` says how close the match is.
+#
+# Fields: id, title, tribe, place, state, sector, summary, nmtc_project_ids, match, sources[{name,url}], last_checked
+
+- id: lakota-tech
+  title: Lakota Tech High School and its expansion
+  tribe: Oglala Sioux Tribe
+  place: Pine Ridge Reservation, Pine Ridge
+  state: SD
+  sector: Education
+  summary: >-
+    The first public high school on the Pine Ridge Reservation, opened in August 2020 by the
+    Oglala Lakota County School District with career and technical programs. USBCDE and Dakotas
+    America combined NMTC allocation for the building, and the same pair financed an expansion in
+    2023. Dakotas America and USBCDE are regional and bank CDEs; neither is Native-owned.
+  nmtc_project_ids: [SD0014, SD0015]
+  match: >-
+    2023 expansion: total project cost $19,010,074 is identical in the CDFI Fund release and the
+    NMTC Coalition's GROW CTE profile. 2019 building: U.S. Bank and the Coalition both cite $23.5
+    million in NMTC; the release shows a $22.7 million QLICI.
+  sources:
+    - name: "U.S. Bank: Lakota Tech helps Native high school students fulfill their career passion"
+      url: https://www.usbank.com/about-us-bank/company-blog/article-library/lakota-tech-helps-native-high-school-students-fulfill-their-career-passion.html
+    - name: "NMTC Coalition: Lakota Tech"
+      url: https://nmtccoalition.org/project/lakota-tech
+    - name: "NMTC Coalition: GROW CTE School"
+      url: https://nmtccoalition.org/project/grow-cte-school/
+  last_checked: 2026-12-09
+
+- id: red-lake-charter
+  title: Endazhi-Nitaawiging Charter School
+  tribe: Red Lake Nation
+  place: Red Lake Reservation, Red Lake
+  state: MN
+  sector: Education
+  summary: >-
+    A K-8 Ojibwe-language immersion charter school, the first charter school at Red Lake. It
+    opened its permanent building in November 2023. Civic Builders, a national nonprofit charter
+    school lender and developer, allocated about $13 million in NMTC in August 2023 toward the
+    roughly 30,000 sq. ft. facility. Red Lake has also used NMTC for the Red Lake Trading Post
+    grocery and retail hub, which does not appear in the 2001–2023 public release.
+  nmtc_project_ids: [MN0332]
+  match: >-
+    Only 2023 NMTC project in Red Lake. Lender (Civic Builders), year and amount ($12.7M QLICI;
+    the Coalition gives about $13M and a $15M total cost) match.
+  sources:
+    - name: "NMTC Coalition: Endazhi-Nitaawiging Charter School"
+      url: https://nmtccoalition.org/project/endazhi-nitaawiging-charter-school/
+    - name: "MPR News: Red Lake unveils permanent location of its first charter school (Nov. 7, 2023)"
+      url: https://www.mprnews.org/story/2023/11/07/bemidji-pioneer-red-lake-unveils-permanent-location-of-its-first-charter-school
+    - name: "Minneapolis Fed: How the Red Lake Nation has used the New Markets Tax Credit (2023)"
+      url: https://www.minneapolisfed.org/article/2023/how-the-red-lake-nation-has-used-the-new-markets-tax-credit
+  last_checked: 2026-12-09
+
+- id: colville-government-center
+  title: Lucy F. Covington Government Center
+  tribe: Confederated Tribes of the Colville Reservation
+  place: Colville Reservation, Nespelem
+  state: WA
+  sector: Tribal government / community facility
+  summary: >-
+    A tribal government center that brought services spread across a 1.4-million-acre reservation
+    under one roof. Travois arranged the financing; Ecotrust CDE, LISC and Waveland supplied NMTC
+    allocation, and U.S. Bancorp's community development corporation was the tax-credit investor.
+    The Coalition lists 30 full-time jobs.
+  nmtc_project_ids: [WA0120]
+  match: >-
+    Exact: $33,838,866 QLICI in both the CDFI Fund release and the NMTC Coalition profile.
+  sources:
+    - name: "NMTC Coalition: Colville Tribal Building"
+      url: https://nmtccoalition.org/project/colville-tribal-building/
+  last_checked: 2026-12-09
+
+- id: fort-peck
+  title: Fort Peck tribal administration building and wellness center
+  tribe: Assiniboine and Sioux Tribes of the Fort Peck Reservation
+  place: Fort Peck Reservation, Poplar
+  state: MT
+  sector: Tribal government / health
+  summary: >-
+    Two NMTC deals in Poplar by Montana Community Development Corporation (now MoFi). The 2014
+    administration building for the tribal government was its first NMTC transaction in Indian
+    Country, with U.S. Bank as tax-credit investor and construction lender. The 2021 deal
+    financed the Fort Peck Wellness Center, a roughly $23 million facility.
+  nmtc_project_ids: [MT0023, MT0039]
+  match: >-
+    Administration building: total project cost $7,447,173 is identical in both sources. Wellness
+    center: same CDE and town, and close in size ($21.1M QLICI, $24.8M total cost against "$23
+    million"). Matched by inference.
+  sources:
+    - name: "NMTC Coalition: Fort Peck, Montana"
+      url: https://nmtccoalition.org/project/fort-peck-montana/
+    - name: "NMTC Coalition: Fort Peck Wellness Center"
+      url: https://nmtccoalition.org/project/fort-peck-wellness-center/
+  last_checked: 2026-12-09
+
+- id: choctaw-techparc
+  title: Choctaw TechParc manufacturing and early-childhood centers
+  tribe: Mississippi Band of Choctaw Indians
+  place: Mississippi Choctaw Reservation, Philadelphia
+  state: MS
+  sector: Manufacturing / education
+  summary: >-
+    Three NMTC deals in one reservation tract. In 2014, Lower Brule Community Development
+    Enterprise, a CDE owned by the Lower Brule Sioux Tribe, co-invested with MassDevelopment to
+    bring KemPosits, a manufacturer, to the tribe's on-reservation TechParc. In 2020, Dakotas
+    America financed new early-childhood centers and an elementary school expansion, with Wells
+    Fargo as tax-credit investor. A 2007 business financing came from the National Tribal
+    Development Association.
+  nmtc_project_ids: [MS0005, MS0091, MS0166]
+  match: >-
+    KemPosits: $20,147,929 is identical in both sources. Early-childhood centers: CDE, tract and
+    year match the Meridian Star and Coalition accounts; the release's $14.4M is not stated in
+    either, so this is matched by inference.
+  sources:
+    - name: "NMTC Coalition: KemPosits Manufacturing Company"
+      url: https://nmtccoalition.org/project/kemposits-manufacturing-company/
+    - name: "NMTC Coalition: Choctaw Community Facilities"
+      url: https://nmtccoalition.org/project/choctaw-community-facilities/
+    - name: "Meridian Star: Choctaw tribe's educational efforts boosted by tax credit"
+      url: https://meridianstar.com/?p=37328
+  last_checked: 2026-12-09
+
+- id: san-carlos-healthcare
+  title: San Carlos Apache Healthcare facility
+  tribe: San Carlos Apache Tribe
+  place: San Carlos Reservation, Peridot
+  state: AZ
+  sector: Health
+  summary: >-
+    A tribally owned healthcare facility financed with $50.6 million in NMTC from six CDEs, the
+    largest single NMTC project on reservation land in the release. The San Carlos Apache
+    Healthcare Corporation later issued $46.25 million in taxable bonds for a 100-bed long-term care
+    facility, and the NMTC financing was factored into that bond rating.
+  nmtc_project_ids: [AZ0135]
+  match: >-
+    Exact: total project cost $66,250,303 in both the CDFI Fund release and the NMTC Coalition
+    profile (the Coalition gives NMTC of $52M against the release's $50.6M QLICI).
+  sources:
+    - name: "NMTC Coalition: San Carlos Apache Healthcare (2024 profile)"
+      url: https://nmtccoalition.org/2024-profile/san-carlos-apache-healthcare
+    - name: "ImpactAlpha: KeyBanc backs $46.5 million bond for tribally owned healthcare facilities"
+      url: https://impactalpha.com/keybanc-backs-46-5-million-bond-for-tribally-owned-healthcare-facilities/
+  last_checked: 2026-12-09
+
+- id: laguna
+  title: Pueblo of Laguna water and wastewater system
+  tribe: Pueblo of Laguna
+  place: Laguna Pueblo, Laguna and Casa Blanca
+  state: NM
+  sector: Infrastructure
+  summary: >-
+    One reservation tract with four NMTC projects totaling about $67 million (2012–2020), from
+    Travois, Finance New Mexico, Clearinghouse CDFI and Ecotrust. The best-documented piece is a
+    $14 million NMTC allocation for the final phase of a $70 million rebuild of the pueblo's whole
+    water and wastewater system. The release does not say which of the 2020 Casa Blanca projects
+    that is, so the deals are shown together.
+  nmtc_project_ids: [NM0016, NM0018, NM0035, NM0037]
+  match: >-
+    Tract-level only. The Coalition's wastewater profile (Casa Blanca address) is one of the 2020
+    projects; the release does not identify which.
+  sources:
+    - name: "NMTC Coalition: Pueblo of Laguna Waste Water Utility Project 2"
+      url: https://nmtccoalition.org/project/pueblo-of-laguna-waste-water-utility-project-2/
+  last_checked: 2026-12-09
+
+- id: ho-chunk-village
+  title: Ho-Chunk Village
+  tribe: Winnebago Tribe of Nebraska (Ho-Chunk, Inc.)
+  place: Winnebago Reservation, Winnebago
+  state: NE
+  sector: Mixed-use / housing
+  summary: >-
+    Ho-Chunk, Inc., the tribe's economic development corporation, has built Ho-Chunk Village, a
+    planned mixed-use town center, with a string of NMTC deals since 2013. The Chickasaw Nation's CDE co-financed
+    one of them. Ho-Chunk Village 2.0, a $50 million phase of apartments,
+    townhomes, elder homes and single-family houses, followed. The tribe and Ho-Chunk, Inc. sought
+    OZ designation in 2018 and got it. The tract was not redesignated for 2027, so it stops being
+    an Opportunity Zone after the OZ 1.0 expiry.
+  nmtc_project_ids: [NE0013, NE0032, NE0054, NE0080]
+  match: >-
+    Tract-level: four NMTC projects in the Winnebago reservation tract; the release does not
+    name buildings.
+  sources:
+    - name: "NMTC Coalition: Ho-Chunk Village 2.0"
+      url: https://nmtccoalition.org/project/ho-chunk-village-2-0/
+    - name: "Indianz: Winnebago Tribe takes advantage of new 'Opportunity Zone' designation (Apr. 27, 2018)"
+      url: https://indianz.com/News/2018/04/27/winnebago-tribe-takes-advantage-of-new-o.asp
+  last_checked: 2026-12-09

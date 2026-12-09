@@ -160,3 +160,21 @@ that is primary research with tribal governments, not a data join.
 - Tribal contacts per reservation; tribe-by-tribe nomination positions.
 - Native CDFI service areas (CDFI Fund target-market data) instead of HQ points.
 - `references.md` HEARTH Act entry is from knowledge; confirm with a fetch (law.cornell.edu not allowed here).
+
+
+## Addendum 2026-12-09 — `/native` page and the full NMTC release
+
+The Native CDFI / NMTC figures in item 8 above came from `data/cdfi_nmtc.parquet` (eligible-tract extract of an
+older release, through 2022, one CDE per project). `analyze_native_lands.py` now reads
+`data/nmtc_projects.parquet` / `nmtc_notes.parquet` (FY2025 release, 2001–2023, every CDE per project):
+45 land tracts with an NMTC project (was 42), 21 designated (unchanged); $877M across 68 projects (was $324M / 60 —
+the old extract undercounted multi-CDE deals). Native-owned CDEs are matched at note level from
+`native_rules.NATIVE_OWNED_CDES` (adds Lower Brule CDE, which only co-invested).
+
+New page `/native` (`src/pages/native.astro`): OZ 1.0 record on Native land (none documented; Gibson 2021),
+NMTC record and who financed it, Native-owned CDEs, eight cases (`data/native_investment_cases.yaml`), Native
+CDFIs headquartered in designated tracts, the Cherokee Nation tribe-led program, resources. Reviewed against the
+three project skills; gaps fixed: added "Using this" (tribal consent and leasing, actions for tribal/local staff,
+NMTC + OZ pairing for investors). Not done: Native American Bank's post-2023 NMTC deals (Colville Omak clinic) and
+Tohono O'odham for-sale housing (U.S. Bank) are not in the public release; the Red Lake Trading Post is not
+in it either. Case-source pages could not be fetched from the sandbox — re-verify from a local CLI.

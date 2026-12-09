@@ -7,7 +7,7 @@ Inputs
     everything analyze_designations.py loads (reused via its load())
 
     data/cdfis_certified.parquet       ingest_native_cdfis.py (Native CDFI flag, HQ tract, HQ AIANNH)
-    data/cdfi_nmtc.parquet             ingest_cdfi_counts.py (NMTC projects by tract and CDE)
+    data/nmtc_projects.parquet, data/nmtc_notes.parquet   ingest_nmtc_projects.py (full NMTC release)
 
 Output
     data/native_lands_analysis.json    national findings, per-reservation and per-state tables
@@ -44,6 +44,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 from analyze_designations import load, r1  # noqa: E402
+import native_rules as R  # noqa: E402
 from native_rules import LAND_FED, LAND_HHL, POP_MAJ, POP_SUB, add_flags  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
@@ -222,9 +223,11 @@ def main() -> None:
     cd["hq_eligible"] = cd.geoid.isin(tr_status.index)
     cd["hq_designated"] = cd.geoid.map(tr_status.y).fillna(0).astype(bool)
     cd["on_land"] = cd.aiannh_class.isin(["federal", "hhl"])
-    nm = pd.read_parquet(DATA / "cdfi_nmtc.parquet")
-    native_cde = nm.cde_name.str.contains(r"Native|Tribal|Chickasaw|Alaska Growth", case=False, regex=True)
+    # Full NMTC release (ingest_nmtc_projects.py): all projects nationally, all CDEs per project.
+    nm = pd.read_parquet(DATA / "nmtc_projects.parquet").rename(columns={"qlici": "qlici_amount"})
+    notes = pd.read_parquet(DATA / "nmtc_notes.parquet")
     nm_land = nm[nm.geoid.isin(df.loc[df.native_land, "geoid"])]
+    nc_notes = notes[notes.cde.isin(R.NATIVE_OWNED_CDES) & notes.geoid.isin(df.geoid)]
     cdfis = {
         "native_cdfis": int(len(cd)),
         "hq_on_land": int(cd.on_land.sum()),
@@ -236,9 +239,9 @@ def main() -> None:
         "nmtc_usd_land_tracts": int(nm_land.qlici_amount.sum()),
         "nmtc_land_tracts_with_project": int(nm_land.geoid.nunique()),
         "nmtc_land_tracts_with_project_designated": int(df.loc[df.geoid.isin(nm_land.geoid), "y"].sum()),
-        "native_cdes": sorted(nm.loc[native_cde, "cde_name"].unique().tolist()),
-        "native_cde_projects": int(native_cde.sum()),
-        "native_cde_usd": int(nm.loc[native_cde, "qlici_amount"].sum()),
+        "native_cdes": sorted(nc_notes.cde.unique().tolist()),
+        "native_cde_projects": int(nc_notes.project_id.nunique()),
+        "native_cde_usd": int(nc_notes.qlici.sum()),
         "list_date": "2026-11-16",
     }
     by_res = cd[cd.aiannh_class == "federal"].groupby("aiannh_name").name.apply(sorted).to_dict()

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-11-21",
+  "generated": "2026-12-09",
   "definitions": {
    "land": "\u226550% of 2020 residents live on federally recognized reservation or off-reservation trust land, or (Hawaii) \u226510% on Hawaiian Home Lands",
    "land_area": "\u226550% of tract area in reservation or trust land (sensitivity check)",
@@ -1474,7 +1474,7 @@
      "designated": 1
     }
    ],
-   "nmtc_projects_land": 6,
+   "nmtc_projects_land": 7,
    "cdfis": [
     {
      "name": "Hopi Credit Association",
@@ -1898,7 +1898,7 @@
    "native_share_eligible": 17.3,
    "native_share_designated": 18.4,
    "reservations": [],
-   "nmtc_projects_land": 4,
+   "nmtc_projects_land": 5,
    "cdfis": [
     {
      "name": "Council for Native Hawaiian Advancement",
@@ -2379,7 +2379,7 @@
      "designated": 1
     }
    ],
-   "nmtc_projects_land": 8,
+   "nmtc_projects_land": 9,
    "cdfis": [
     {
      "name": "Indian Land Capital Company LLC",
@@ -2577,7 +2577,7 @@
      "designated": 0
     }
    ],
-   "nmtc_projects_land": 5,
+   "nmtc_projects_land": 7,
    "cdfis": [
     {
      "name": "Montana Homeownership Network, Inc. The",
@@ -2672,7 +2672,7 @@
      "designated": 0
     }
    ],
-   "nmtc_projects_land": 5,
+   "nmtc_projects_land": 6,
    "cdfis": [
     {
      "name": "Ho-Chunk Community Capital Inc.",
@@ -3569,7 +3569,7 @@
      "designated": 1
     }
    ],
-   "nmtc_projects_land": 5,
+   "nmtc_projects_land": 6,
    "cdfis": [
     {
      "name": "Akiptan, Inc.",
@@ -4113,7 +4113,7 @@
      "designated": 0
     }
    ],
-   "nmtc_projects_land": 1,
+   "nmtc_projects_land": 2,
    "cdfis": [
     {
      "name": "Bay Bancorporation",
@@ -4269,17 +4269,18 @@
    "Non_Exact": 11,
    "ZIP": 3
   },
-  "nmtc_projects_land_tracts": 60,
-  "nmtc_usd_land_tracts": 324121717,
-  "nmtc_land_tracts_with_project": 42,
+  "nmtc_projects_land_tracts": 68,
+  "nmtc_usd_land_tracts": 876915367,
+  "nmtc_land_tracts_with_project": 45,
   "nmtc_land_tracts_with_project_designated": 21,
   "native_cdes": [
    "Alaska Growth Capital BIDCO, Inc.",
    "Chickasaw Nation Community Development Endeavor LLC",
+   "Lower Brule Community Development Enterprise, LLC",
    "National Tribal Development Association"
   ],
-  "native_cde_projects": 21,
-  "native_cde_usd": 114140438,
+  "native_cde_projects": 27,
+  "native_cde_usd": 96807049,
   "list_date": "2026-11-16",
   "reservations_with_local_cdfi": 19,
   "reservations_with_local_cdfi_designated": 12,

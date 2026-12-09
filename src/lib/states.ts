@@ -228,3 +228,12 @@ export function getNativeAnalysis(): any {
   }
   return _native;
 }
+
+let _nativeNmtc: any = null;
+/** NMTC on Native land, Native-owned CDEs, Native CDFIs and curated cases (data/native_nmtc.json, from analyze_native_nmtc.py). */
+export function getNativeNmtc(): any {
+  if (!_nativeNmtc) {
+    _nativeNmtc = JSON.parse(readFileSync(join(process.cwd(), 'data', 'native_nmtc.json'), 'utf8'));
+  }
+  return _nativeNmtc;
+}
